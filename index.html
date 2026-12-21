@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Outdoor-Work Hydration &amp; Electrolyte Calculator (Daylight Edition v1.3)</title>
+  <title>Outdoor-Work Hydration &amp; Electrolyte Calculator (Daylight Edition v1.4)</title>
   <style>
     /* ==========================================================================
        INDUSTRIAL FIELD-MANUAL DESIGN TOKENS (Daylight-Readable, Zero Dependencies)
@@ -396,6 +396,38 @@
 
     .inline-caution li {
       margin-bottom: 3px;
+    }
+
+    .ratio-guide-box {
+      margin-bottom: 10px;
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      border: 1.5px solid var(--border);
+      border-left: 4px solid var(--blue);
+      border-radius: var(--radius-sm);
+      font-size: 0.77rem;
+      color: var(--ink-main);
+      line-height: 1.42;
+    }
+
+    .ratio-guide-box ul {
+      margin: 5px 0 0;
+      padding-left: 16px;
+    }
+
+    .ratio-guide-box li {
+      margin-bottom: 4px;
+    }
+
+    .ratio-guide-box li:last-child {
+      margin-bottom: 0;
+    }
+
+    .helper-note {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      line-height: 1.35;
     }
 
     input[type="range"] {
@@ -1374,7 +1406,7 @@
       <div class="header-meta">
         <div class="header-meta-left">
           <span class="spec-tag" data-i18n="specTag">NIOSH / OSHA FIELD HYDRATION SPEC</span>
-          <span class="spec-rev" data-i18n="specRev">DAYLIGHT EDITION &bull; v1.3</span>
+          <span class="spec-rev" data-i18n="specRev">DAYLIGHT EDITION &bull; v1.4</span>
         </div>
         <div class="lang-toggle no-print" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" id="langEnBtn" data-lang="en">EN</button>
@@ -1577,15 +1609,24 @@
               <label class="control-label" for="saltTypeSelect" data-i18n="saltTypeLabel">Salt Type (Kitchen Density)</label>
             </div>
             <select id="saltTypeSelect" class="select-input">
-              <option value="fine_sea" selected>Fine Table / Sea Salt (2,300 mg Na/tsp &bull; 6.0 g/tsp)</option>
-              <option value="redmond">Redmond Real Salt (2,120 mg Na/tsp &bull; 5.6 g/tsp)</option>
-              <option value="morton_kosher">Morton Kosher Salt (1,920 mg Na/tsp &bull; 4.8 g/tsp)</option>
-              <option value="diamond_kosher">Diamond Crystal Kosher (1,120 mg Na/tsp &bull; 2.8 g/tsp)</option>
+              <option value="fine_sea" selected>Fine Table / Sea Salt (2,300 mg/tsp &bull; 6g)</option>
+              <option value="redmond">Redmond Real Salt (2,120 mg/tsp &bull; 5.6g)</option>
+              <option value="morton_kosher">Morton Kosher (1,920 mg/tsp &bull; 4.8g)</option>
+              <option value="diamond_kosher">Diamond Crystal Kosher (1,120 mg/tsp &bull; 2.8g)</option>
             </select>
           </div>
 
-          <!-- Potassium Source Selector (Shown only in Full DIY mode) -->
+          <!-- Potassium Source & Magnesium Malate (Shown only in Full DIY mode) -->
           <div class="control-group" id="kSourceGroup" style="display:none;">
+            <div class="ratio-guide-box" data-i18n-html="ratioGuideBox">
+              <strong>ELECTROLYTE RATIO &amp; FORM GUIDE (Per 1,000 mg Na):</strong>
+              <ul>
+                <li><strong>Potassium (~200 mg K &bull; ~5:1 Na:K):</strong> Matches natural sweat loss; capped at 1,000 mg/day in jugs (sip &le;300&ndash;400 mg/hr). Normal meals cover the rest.</li>
+                <li><strong>Magnesium (~60 mg Mg &bull; ~16:3:1 Na:K:Mg, optional):</strong> Sweat loses only ~5&ndash;15 mg/L; capped at 200 mg/day in jugs.</li>
+                <li><strong>Best Form for Work Jugs:</strong> Use <strong>Magnesium Malate</strong> (gentle on GI, light tart flavor). Avoid <strong>Citrate or Oxide</strong> in work jugs (laxative/GI risk in heat); <strong>Glycinate</strong> can taste chalky or feel sluggish on shift &mdash; better taken at dinner or bedtime.</li>
+              </ul>
+            </div>
+
             <div class="control-label-row">
               <label class="control-label" for="kSourceSelect" data-i18n="kSourceLabel">Potassium Source</label>
             </div>
@@ -1593,11 +1634,25 @@
               <option value="k_citrate" selected>Potassium Citrate (e.g., NOW) &mdash; 1,792 mg K/tsp (5.6 g)</option>
               <option value="k_chloride">Potassium Chloride (NoSalt / Nu-Salt) &mdash; 2,600 mg K/tsp (5.2 g)</option>
             </select>
+
+            <div style="margin-top:10px;">
+              <label class="toggle-row" style="margin-bottom:0;">
+                <span>
+                  <span class="toggle-text" data-i18n="mgToggleLabel">+Add Magnesium Malate to Jugs (Optional)</span>
+                  <span class="toggle-sub" data-i18n="mgToggleSub">~60 mg elemental Mg per 1,000 mg Na (200 mg/day cap; 15% elem. powder: 675 mg Mg/tsp, 4.5 g/tsp)</span>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="mgToggle" />
+                  <span class="slider-toggle"></span>
+                </span>
+              </label>
+            </div>
+
             <div class="inline-caution" data-i18n-html="kSafetyWarn">
-              <strong>POTASSIUM SAFETY &amp; DOSING WARNING:</strong>
+              <strong>POTASSIUM &amp; MINERAL SAFETY WARNING:</strong>
               <ul>
-                <li><strong>Dosing:</strong> Never swap Potassium Chloride (NoSalt/Nu-Salt) 1:1 with Potassium Citrate tsp measurements &mdash; it is ~45% more concentrated per tsp.</li>
-                <li><strong>Medical / Medications:</strong> Do not supplement potassium without clinician approval if you have kidney disease, heart disease, or hypertension, or take ACE inhibitors, ARBs (e.g., losartan, telmisartan), or potassium-sparing diuretics (e.g., spironolactone, triamterene).</li>
+                <li><strong>Dosing:</strong> Never swap Potassium Chloride (NoSalt/Nu-Salt) 1:1 with Potassium Citrate tsp measurements &mdash; it is ~45% more concentrated per tsp. Keep supplemental magnesium below the 350 mg/day UL.</li>
+                <li><strong>Medical / Medications:</strong> Consult a clinician before supplementing potassium or magnesium if you have kidney disease, heart disease, or hypertension, or take ACE inhibitors, ARBs (e.g., losartan, telmisartan), or potassium-sparing diuretics (e.g., spironolactone, triamterene).</li>
               </ul>
             </div>
           </div>
@@ -1682,6 +1737,19 @@
 
             <!-- Sub-block B: Training, Creatine & Cost -->
             <h3 class="sub-block-title" data-i18n="trainSubTitle">Training, Supplements &amp; Cost</h3>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" data-i18n="offShiftReserveLabel">Off-Shift / After-Work Water Reserve</label>
+              </div>
+              <div class="pill-group cols-3" id="offShiftPills">
+                <button type="button" class="pill-btn" data-val="32" data-i18n-html="reserve32">32 oz<small>Light</small></button>
+                <button type="button" class="pill-btn active" data-val="48" data-i18n-html="reserve48">48 oz<small>Standard</small></button>
+                <button type="button" class="pill-btn" data-val="64" data-i18n-html="reserve64">64 oz<small>Heavy</small></button>
+              </div>
+              <div class="helper-note" data-i18n="offShiftReserveSub">Protected for morning, dinner &amp; evening &mdash; not erased by daytime coffee/sodas.</div>
+            </div>
+
             <div class="control-group">
               <div class="control-label-row">
                 <label class="control-label" data-i18n="liftLabel">Post-Shift Lifting / Workout</label>
@@ -1765,8 +1833,8 @@
 
           <div class="status-grid">
             <div>
-              <div class="status-item-label" data-i18n="workRestLabel">Work / Rest Schedule</div>
-              <div class="status-item-val" id="workRestVal">--</div>
+              <div class="status-item-label" data-i18n="containerPaceLabel">Jug / Bottle Pace</div>
+              <div class="status-item-val" id="containerPaceVal">--</div>
             </div>
             <div>
               <div class="status-item-label" data-i18n="sipCadenceLabel">Sip Cadence</div>
@@ -1924,7 +1992,7 @@
         <li><strong>NIOSH Heat Stress Hydration (Pub. 2017-126):</strong> Drink cool water at regular intervals in hot environments; never exceed <strong>48 oz (1.5 qt) per hour</strong> or <strong>12 quarts (384 oz) per day</strong> to prevent exertional hyponatremia. Avoid raw salt tablets.</li>
         <li><strong>OSHA Water-Rest-Shade &amp; 2-Hour Rule:</strong> For shifts &ge; 2 hours in moderate-to-high heat (&ge;80&deg;F HI) or heavy labor, pair plain water with balanced electrolyte replacement and scheduled shade/cooling breaks.</li>
         <li><strong>NWS Heat Index Equation:</strong> Uses the National Weather Service Steadman/Rothfusz regression with radiant sunlight (+15&deg;F) and heavy PPE (+10&deg;F) adjustments.</li>
-        <li><strong>Medical Disclaimer:</strong> This calculator provides educational field estimates only and is not medical advice. Consult a clinician before supplementing potassium or high-dose sodium if you have hypertension, kidney or heart disease, or take ACE inhibitors, ARBs (e.g., losartan, telmisartan), or potassium-sparing diuretics (e.g., spironolactone, triamterene).</li>
+        <li><strong>Medical Disclaimer:</strong> This calculator provides educational field estimates only and is not medical advice. Consult a clinician before supplementing potassium, magnesium, or high-dose sodium if you have hypertension, kidney or heart disease, or take ACE inhibitors, ARBs (e.g., losartan, telmisartan), or potassium-sparing diuretics (e.g., spironolactone, triamterene).</li>
       </ul>
     </footer>
   </div>
@@ -1956,12 +2024,12 @@
     const I18N = {
       en: {
         locale: "en-US",
-        pageTitle: "Outdoor-Work Hydration & Electrolyte Calculator (Daylight Edition v1.3)",
+        pageTitle: "Outdoor-Work Hydration & Electrolyte Calculator (Daylight Edition v1.4)",
         txtFilename: "Jobsite_Hydration_Mix_Plan.txt",
         tspUnit: "tsp",
         pinchLabel: "pinch (<1/8 tsp)",
         specTag: "NIOSH / OSHA FIELD HYDRATION SPEC",
-        specRev: "DAYLIGHT EDITION • v1.3",
+        specRev: "DAYLIGHT EDITION • v1.4",
         appTitle: "Outdoor-Work Hydration & Electrolyte Calculator",
         appSubtitle: "Heat-stress fluid caps (48 oz/hr & 12 qt/day), sweat-rate sodium & potassium targets, exact jug-by-jug kitchen measurements, other daily beverages, and DIY bulk savings.",
 
@@ -2010,10 +2078,10 @@
         formFullDiy: "Full DIY Mix<small>Salt + Potassium</small>",
         saltTypeLabel: "Salt Type (Kitchen Density)",
         saltOpts: {
-          fine_sea: "Fine Table / Sea Salt (2,300 mg Na/tsp • 6.0 g/tsp)",
-          redmond: "Redmond Real Salt (2,120 mg Na/tsp • 5.6 g/tsp)",
-          morton_kosher: "Morton Kosher Salt (1,920 mg Na/tsp • 4.8 g/tsp)",
-          diamond_kosher: "Diamond Crystal Kosher (1,120 mg Na/tsp • 2.8 g/tsp)"
+          fine_sea: "Fine Table / Sea Salt (2,300 mg/tsp • 6g)",
+          redmond: "Redmond Real Salt (2,120 mg/tsp • 5.6g)",
+          morton_kosher: "Morton Kosher (1,920 mg/tsp • 4.8g)",
+          diamond_kosher: "Diamond Crystal Kosher (1,120 mg/tsp • 2.8g)"
         },
         saltNames: {
           fine_sea: "Fine Table / Sea Salt",
@@ -2036,10 +2104,20 @@
           k_citrate: "Potassium Citrate",
           k_chloride: "Potassium Chloride (NoSalt)"
         },
-        kSafetyWarn: `<strong>POTASSIUM SAFETY &amp; DOSING WARNING:</strong>
+        ratioGuideBox: `<strong>ELECTROLYTE RATIO &amp; FORM GUIDE (Per 1,000 mg Na):</strong>
           <ul>
-            <li><strong>Dosing:</strong> Never swap Potassium Chloride (NoSalt/Nu-Salt) 1:1 with Potassium Citrate tsp measurements &mdash; it is ~45% more concentrated per tsp.</li>
-            <li><strong>Medical / Medications:</strong> Do not supplement potassium without clinician approval if you have kidney disease, heart disease, or hypertension, or take ACE inhibitors, ARBs (e.g., losartan, telmisartan), or potassium-sparing diuretics (e.g., spironolactone, triamterene).</li>
+            <li><strong>Potassium (~200 mg K &bull; ~5:1 Na:K):</strong> Matches natural sweat loss; capped at 1,000 mg/day in jugs (sip &le;300&ndash;400 mg/hr). Normal meals cover the rest.</li>
+            <li><strong>Magnesium (~60 mg Mg &bull; ~16:3:1 Na:K:Mg, optional):</strong> Sweat loses only ~5&ndash;15 mg/L; capped at 200 mg/day in jugs.</li>
+            <li><strong>Best Form for Work Jugs:</strong> Use <strong>Magnesium Malate</strong> (gentle on GI, light tart flavor). Avoid <strong>Citrate or Oxide</strong> in work jugs (laxative/GI risk in heat); <strong>Glycinate</strong> can taste chalky or feel sluggish on shift &mdash; better taken at dinner or bedtime.</li>
+          </ul>`,
+        mgToggleLabel: "+Add Magnesium Malate to Jugs (Optional)",
+        mgToggleSub: "~60 mg elemental Mg per 1,000 mg Na (200 mg/day cap; 15% elem. powder: 675 mg Mg/tsp, 4.5 g/tsp)",
+        mgName: "Magnesium Malate (15% elem.)",
+        mgTinyTip: "Tip: Small Mg dose (<1/8 tsp) — weigh on a 0.1 g scale, premix a bulk batch, or take Mg with dinner.",
+        kSafetyWarn: `<strong>POTASSIUM &amp; MINERAL SAFETY WARNING:</strong>
+          <ul>
+            <li><strong>Dosing:</strong> Never swap Potassium Chloride (NoSalt/Nu-Salt) 1:1 with Potassium Citrate tsp measurements &mdash; it is ~45% more concentrated per tsp. Keep supplemental magnesium below the 350 mg/day UL.</li>
+            <li><strong>Medical / Medications:</strong> Consult a clinician before supplementing potassium or magnesium if you have kidney disease, heart disease, or hypertension, or take ACE inhibitors, ARBs (e.g., losartan, telmisartan), or potassium-sparing diuretics (e.g., spironolactone, triamterene).</li>
           </ul>`,
         flavorLabel: "+Light Flavor Powder per Salted Container",
         flavorSub: "Scaled to container size (~1.5 tsp, ~45 mg Na & ~$0.05 per 64 oz)",
@@ -2062,6 +2140,11 @@
         unitGl: "gl",
         unitDrk: "drk",
         trainSubTitle: "Training, Supplements & Cost",
+        offShiftReserveLabel: "Off-Shift / After-Work Water Reserve",
+        offShiftReserveSub: "Protected for morning, dinner & evening — not erased by daytime coffee/sodas.",
+        reserve32: "32 oz<small>Light</small>",
+        reserve48: "48 oz<small>Standard</small>",
+        reserve64: "64 oz<small>Heavy</small>",
         liftLabel: "Post-Shift Lifting / Workout",
         creatineLabel: "Daily Creatine (5–10 g/day)",
         creatineSub: "Adds +16 oz daily baseline fluid",
@@ -2077,7 +2160,7 @@
         // Dashboard
         effHiLabel: "Effective Heat Index",
         baseHiFmt: (v) => `Base ${v}°F`,
-        workRestLabel: "Work / Rest Schedule",
+        containerPaceLabel: "Jug / Bottle Pace",
         sipCadenceLabel: "Sip Cadence",
         tiers: {
           normal: "NORMAL",
@@ -2086,18 +2169,13 @@
           veryHigh: "VERY HIGH RISK",
           extreme: "EXTREME DANGER"
         },
-        workRest: {
-          normal: "Continuous work (standard breaks)",
-          cautionHeavy: "45m work / 15m rest",
-          cautionStd: "Continuous w/ water breaks",
-          highLight: "Continuous w/ shade breaks",
-          highMod: "45m work / 15m shade rest",
-          highHeavy: "30m work / 30m shade rest",
-          vhighLight: "45m work / 15m cool rest",
-          vhighMod: "30m work / 30m cool rest",
-          vhighHeavy: "15m work / 45m cool rest",
-          extreme: "Essential only: 15m work / 45m cool rest or halt"
-        },
+        paceCapZero: "0 jugs (384 oz cap reached)",
+        paceSingleShiftFmt: (oz, hrs) => `~${oz} oz total (${hrs}h shift)`,
+        paceUnitBottle: "bottle",
+        paceUnitJug: "jug",
+        paceEveryMinFmt: (u, m) => `1 ${u} every ~${m}m`,
+        paceEveryHrFmt: (u, h) => `1 ${u} every ~${h}h`,
+        paceEveryHrMinFmt: (u, h, m) => `1 ${u} every ~${h}h ${m}m`,
         sipThirst: "Drink to baseline / thirst",
         sipCappedZero: "Daily 384 oz fluid ceiling already reached by logged drinks",
         sipEveryFmt: (m, cap) => `~8 oz every ${m} min${cap ? " (48 oz/hr ceiling)" : ""}`,
@@ -2120,16 +2198,16 @@
         mHourlyCapSub: (v) => `Daily-capped from ${v} oz/hr`,
         mHourlySweatSub: (v) => `Sweat rate: ${v} L/hr`,
         mDailyLabel: "Total Daily Fluid",
-        mDailyShift: "Shift",
+        mDailyShift: "On-Shift",
+        mDailyOffShift: "Off-Shift",
         mDailyOther: "Other",
-        mDailyPlain: "Plain",
         mDailyLift: "Lift",
         mDrinkNaLabel: "DIY Drink Sodium",
         mSweatNaBev: (sw, bev) => `Sweat: ${sw} mg (−${bev} mg bev)`,
         mSweatNaOnly: (sw) => `Shift sweat loss: ${sw} mg`,
         mDrinkKLabel: "DIY Drink Potassium",
         mSweatKNaOnly: (sw) => `Na-Only mode (sweat K: ${sw} mg)`,
-        mSweatKFull: (sw) => `Sweat K loss: ${sw} mg`,
+        mSweatKFull: (sw, mg) => mg > 0 ? `+ ${mg} mg Mg • Sweat K: ${sw} mg` : `Sweat K loss: ${sw} mg`,
 
         // Jug Plan
         jugCardTitle: "Jug-by-Jug Shift Mix Plan",
@@ -2159,10 +2237,17 @@
         palatabilityWarn: "<strong>Palatability Note:</strong> Mix exceeds 55 mg Na/oz. Consider shifting part of your sodium target into salty meals or snacks to keep drinks easy to sip.",
         gymBottleTitle: (v, m) => `Post-Shift Gym Bottle (${v} oz • ${m}m Lift)`,
         gymBottleDesc: (tspStr, g, saltName) => `Add <span class="mono">${tspStr}</span> (${g} g) <strong>${saltName}</strong> to your gym bottle.`,
-        offShiftTitle: "Off-Shift Plain Water & Recovery",
-        offShiftBadge: (v) => `+${v} oz plain`,
-        offShiftAlcOnly: (alc, other) => `Drink <strong>${alc} oz</strong> dedicated plain recovery water off-shift to offset alcohol dehydration${other > 0 ? ` (in addition to your ${other} oz of other logged beverages)` : ""}.`,
-        offShiftStd: (tot, reg, alc, other) => `Drink <strong>${tot} oz</strong> plain water off-shift${alc > 0 ? ` (${reg} oz baseline + ${alc} oz alcohol recovery)` : " (with meals / evening)"}${other > 0 ? ` alongside your ${other} oz of other logged beverages` : ""}.`,
+        offShiftTitle: "Off-Shift / After-Work Plain Water Reserve",
+        offShiftBadge: (v) => `+${v} oz reserved`,
+        offShiftReserveDesc: (tot, res, creat, alc, other) => {
+          const parts = [`${res} oz reserve`];
+          if (creat > 0) parts.push(`+${creat} oz creatine`);
+          if (alc > 0) parts.push(`+${alc} oz alcohol recovery`);
+          const otherNote = other > 0
+            ? ` Your ${other} oz of logged daytime beverages are tracked separately and do not erase this reserve.`
+            : " Protected for morning, dinner, and evening.";
+          return `Drink <strong>${tot} oz</strong> plain water off-shift (${parts.join(" ")}).${otherNote}`;
+        },
         btnCopy: "Copy Shift Mix Plan",
         btnCopied: "Copied Shift Mix Plan!",
         btnCopyFail: "Copy blocked — use Download .TXT",
@@ -2204,12 +2289,14 @@
           `<strong>SHIFT CONDITIONS:</strong> ${c.T}&deg;F, ${c.RH}% RH | Sun: ${sunStr} | PPE: ${ppeStr} | ` +
           `Workload: ${I18N.en.wlNames[state.workload]} (${c.shiftHrs}h) | Sweat: ${state.sweatNaConc} mg/L | ` +
           `Jug: ${formatOz(c.jugSize)} oz | Salt: ${I18N.en.saltNames[state.saltType]}` +
-          (state.formula === "full_diy" ? ` + ${I18N.en.kNames[state.kSource]}` : "") + bevStr +
+          (state.formula === "full_diy" ? ` + ${I18N.en.kNames[state.kSource]}` : "") +
+          (c.drinkMgTarget > 0 ? ` + Mg Malate (${c.drinkMgTarget} mg)` : "") +
+          ` | Off-Shift Reserve: ${c.protectedOffShiftOz} oz` + bevStr +
           `<br/><strong>${saveStr}</strong>`,
         printOtherBevPrefix: " | Other Bev: ",
         printSaveFmt: (save, mos, days) => `DIY Seasonal Savings: $${save} vs. LMNT (${mos} mos @ ${days} d/mo)`,
         printSaveZero: "DIY Cost: $0.00 (Plain water & meals)",
-        txtTitle: "OUTDOOR-WORK HYDRATION & ELECTROLYTE PLAN (v1.3)",
+        txtTitle: "OUTDOOR-WORK HYDRATION & ELECTROLYTE PLAN (v1.4)",
         txtTargets: "DAILY TARGETS:",
         txtPlainWater: "Plain water",
 
@@ -2223,18 +2310,18 @@
             <li><strong>NIOSH Heat Stress Hydration (Pub. 2017-126):</strong> Drink cool water at regular intervals in hot environments; never exceed <strong>48 oz (1.5 qt) per hour</strong> or <strong>12 quarts (384 oz) per day</strong> to prevent exertional hyponatremia. Avoid raw salt tablets.</li>
             <li><strong>OSHA Water-Rest-Shade &amp; 2-Hour Rule:</strong> For shifts &ge; 2 hours in moderate-to-high heat (&ge;80&deg;F HI) or heavy labor, pair plain water with balanced electrolyte replacement and scheduled shade/cooling breaks.</li>
             <li><strong>NWS Heat Index Equation:</strong> Uses the National Weather Service Steadman/Rothfusz regression with radiant sunlight (+15&deg;F) and heavy PPE (+10&deg;F) adjustments.</li>
-            <li><strong>Medical Disclaimer:</strong> This calculator provides educational field estimates only and is not medical advice. Consult a clinician before supplementing potassium or high-dose sodium if you have hypertension, kidney or heart disease, or take ACE inhibitors, ARBs (e.g., losartan, telmisartan), or potassium-sparing diuretics (e.g., spironolactone, triamterene).</li>
+            <li><strong>Medical Disclaimer:</strong> This calculator provides educational field estimates only and is not medical advice. Consult a clinician before supplementing potassium, magnesium, or high-dose sodium if you have hypertension, kidney or heart disease, or take ACE inhibitors, ARBs (e.g., losartan, telmisartan), or potassium-sparing diuretics (e.g., spironolactone, triamterene).</li>
           </ul>`
       },
 
       es: {
         locale: "es-US",
-        pageTitle: "Calculadora de Hidratación y Electrolitos para Trabajo Exterior (v1.3)",
+        pageTitle: "Calculadora de Hidratación y Electrolitos para Trabajo Exterior (v1.4)",
         txtFilename: "Plan_Hidratacion_Obra.txt",
         tspUnit: "cdta",
         pinchLabel: "pizca (<1/8 cdta)",
         specTag: "ESPEC. HIDRATACIÓN NIOSH / OSHA",
-        specRev: "EDICIÓN DIURNA • v1.3",
+        specRev: "EDICIÓN DIURNA • v1.4",
         appTitle: "Calculadora de Hidratación y Electrolitos para Trabajo Exterior",
         appSubtitle: "Límites de líquido por calor (48 oz/hr y 12 qt/día), metas de sodio y potasio según sudoración, medidas exactas de cocina por termo, otras bebidas diarias y ahorro casero.",
 
@@ -2283,10 +2370,10 @@
         formFullDiy: "Mezcla Completa<small>Sal + Potasio</small>",
         saltTypeLabel: "Tipo de Sal (Densidad de Cocina)",
         saltOpts: {
-          fine_sea: "Sal Fina de Mesa / Marina (2,300 mg Na/cdta • 6.0 g)",
-          redmond: "Redmond Real Salt (2,120 mg Na/cdta • 5.6 g)",
-          morton_kosher: "Sal Kosher Morton (1,920 mg Na/cdta • 4.8 g)",
-          diamond_kosher: "Sal Kosher Diamond Crystal (1,120 mg Na/cdta • 2.8 g)"
+          fine_sea: "Sal Fina / Marina (2,300 mg/cdta • 6g)",
+          redmond: "Redmond Real Salt (2,120 mg/cdta • 5.6g)",
+          morton_kosher: "Sal Kosher Morton (1,920 mg/cdta • 4.8g)",
+          diamond_kosher: "Diamond Crystal Kosher (1,120 mg/cdta • 2.8g)"
         },
         saltNames: {
           fine_sea: "Sal Fina / Marina",
@@ -2309,10 +2396,20 @@
           k_citrate: "Citrato de Potasio",
           k_chloride: "Cloruro de Potasio (NoSalt)"
         },
-        kSafetyWarn: `<strong>ADVERTENCIA DE SEGURIDAD Y DOSIS DE POTASIO:</strong>
+        ratioGuideBox: `<strong>GU&Iacute;A DE PROPORCI&Oacute;N Y FORMA (Por 1,000 mg Na):</strong>
           <ul>
-            <li><strong>Dosis:</strong> Nunca sustituyas Cloruro de Potasio (NoSalt/Nu-Salt) 1:1 usando las cucharaditas de Citrato de Potasio &mdash; es ~45% m&aacute;s concentrado por cdta.</li>
-            <li><strong>M&eacute;dico / Medicamentos:</strong> No tomes suplementos de potasio sin aprobaci&oacute;n m&eacute;dica si tienes enfermedad renal, enfermedad card&iacute;aca o hipertensi&oacute;n, o si tomas inhibidores de la ECA, ARA-II (p. ej., losart&aacute;n, telmisart&aacute;n) o diur&eacute;ticos ahorradores de potasio (p. ej., espironolactona, triamtereno).</li>
+            <li><strong>Potasio (~200 mg K &bull; ~5:1 Na:K):</strong> Igual a la p&eacute;rdida natural por sudor; tope 1,000 mg/d&iacute;a en termos (beber &le;300&ndash;400 mg/hr). Las comidas cubren el resto.</li>
+            <li><strong>Magnesio (~60 mg Mg &bull; ~16:3:1 Na:K:Mg, opcional):</strong> El sudor solo pierde ~5&ndash;15 mg/L; tope 200 mg/d&iacute;a en termos.</li>
+            <li><strong>Mejor Forma para Termos:</strong> Usa <strong>Malato de Magnesio</strong> (suave para el est&oacute;mago, sabor ligeramente &aacute;cido). Evita <strong>Citrato u &Oacute;xido</strong> en termos (riesgo laxante/GI en calor); el <strong>Glicinato</strong> sabe a gis o puede dar sue&ntilde;o en turno &mdash; mejor t&oacute;malo en la cena o al dormir.</li>
+          </ul>`,
+        mgToggleLabel: "+Agregar Malato de Magnesio a Termos (Opcional)",
+        mgToggleSub: "~60 mg Mg elemental por 1,000 mg Na (tope 200 mg/día; polvo 15% elem.: 675 mg Mg/cdta, 4.5 g/cdta)",
+        mgName: "Malato de Magnesio (15% elem.)",
+        mgTinyTip: "Consejo: Dosis pequeña (<1/8 cdta) — pésala en báscula de 0.1 g, premezcla un lote o toma Mg con la cena.",
+        kSafetyWarn: `<strong>ADVERTENCIA DE SEGURIDAD DE POTASIO Y MINERALES:</strong>
+          <ul>
+            <li><strong>Dosis:</strong> Nunca sustituyas Cloruro de Potasio (NoSalt/Nu-Salt) 1:1 usando las cucharaditas de Citrato de Potasio &mdash; es ~45% m&aacute;s concentrado por cdta. Mant&eacute;n el magnesio suplementario debajo del l&iacute;mite de 350 mg/d&iacute;a.</li>
+            <li><strong>M&eacute;dico / Medicamentos:</strong> Consulta a un m&eacute;dico antes de suplementar potasio o magnesio si tienes enfermedad renal, enfermedad card&iacute;aca o hipertensi&oacute;n, o si tomas inhibidores de la ECA, ARA-II (p. ej., losart&aacute;n, telmisart&aacute;n) o diur&eacute;ticos ahorradores de potasio (p. ej., espironolactona, triamtereno).</li>
           </ul>`,
         flavorLabel: "+Polvo de Sabor Ligero por Termo Salado",
         flavorSub: "Ajustado al tamaño (~1.5 cdta, ~45 mg Na y ~$0.05 por 64 oz)",
@@ -2335,6 +2432,11 @@
         unitGl: "vas",
         unitDrk: "beb",
         trainSubTitle: "Entrenamiento, Suplementos y Costo",
+        offShiftReserveLabel: "Reserva de Agua Fuera de Turno",
+        offShiftReserveSub: "Protegida para mañana, cena y noche — no la borran cafés ni refrescos.",
+        reserve32: "32 oz<small>Ligera</small>",
+        reserve48: "48 oz<small>Estándar</small>",
+        reserve64: "64 oz<small>Alta</small>",
         liftLabel: "Pesas / Entrenamiento Post-Turno",
         creatineLabel: "Creatina Diaria (5–10 g/día)",
         creatineSub: "Agrega +16 oz de agua base diaria",
@@ -2350,7 +2452,7 @@
         // Dashboard
         effHiLabel: "Índice de Calor Efectivo",
         baseHiFmt: (v) => `Base ${v}°F`,
-        workRestLabel: "Ciclo Trabajo / Descanso",
+        containerPaceLabel: "Ritmo por Termo / Botella",
         sipCadenceLabel: "Ritmo de Hidratación",
         tiers: {
           normal: "NORMAL",
@@ -2359,18 +2461,13 @@
           veryHigh: "RIESGO MUY ALTO",
           extreme: "PELIGRO EXTREMO"
         },
-        workRest: {
-          normal: "Trabajo continuo (pausas normales)",
-          cautionHeavy: "45m trabajo / 15m descanso",
-          cautionStd: "Continuo con pausas de agua",
-          highLight: "Continuo con pausas en sombra",
-          highMod: "45m trabajo / 15m sombra",
-          highHeavy: "30m trabajo / 30m sombra",
-          vhighLight: "45m trabajo / 15m área fresca",
-          vhighMod: "30m trabajo / 30m área fresca",
-          vhighHeavy: "15m trabajo / 45m área fresca",
-          extreme: "Solo esencial: 15m trab. / 45m fresco o detener"
-        },
+        paceCapZero: "0 termos (tope 384 oz alcanzado)",
+        paceSingleShiftFmt: (oz, hrs) => `~${oz} oz total (turno ${hrs}h)`,
+        paceUnitBottle: "botella",
+        paceUnitJug: "termo",
+        paceEveryMinFmt: (u, m) => `1 ${u} cada ~${m}m`,
+        paceEveryHrFmt: (u, h) => `1 ${u} cada ~${h}h`,
+        paceEveryHrMinFmt: (u, h, m) => `1 ${u} cada ~${h}h ${m}m`,
         sipThirst: "Beber según base / sed",
         sipCappedZero: "El límite diario de 384 oz ya se cubrió con bebidas registradas",
         sipEveryFmt: (m, cap) => `~8 oz cada ${m} min${cap ? " (tope 48 oz/hr)" : ""}`,
@@ -2393,16 +2490,16 @@
         mHourlyCapSub: (v) => `Limitado al día desde ${v} oz/hr`,
         mHourlySweatSub: (v) => `Sudoración: ${v} L/hr`,
         mDailyLabel: "Líquido Diario Total",
-        mDailyShift: "Turno",
+        mDailyShift: "En Turno",
+        mDailyOffShift: "Fuera de Turno",
         mDailyOther: "Otras",
-        mDailyPlain: "Agua",
         mDailyLift: "Gym",
         mDrinkNaLabel: "Sodio en Bebidas",
         mSweatNaBev: (sw, bev) => `Sudor: ${sw} mg (−${bev} mg beb.)`,
         mSweatNaOnly: (sw) => `Pérdida por sudor: ${sw} mg`,
         mDrinkKLabel: "Potasio en Bebidas",
         mSweatKNaOnly: (sw) => `Modo Solo Sodio (sudor K: ${sw} mg)`,
-        mSweatKFull: (sw) => `Pérdida K sudor: ${sw} mg`,
+        mSweatKFull: (sw, mg) => mg > 0 ? `+ ${mg} mg Mg • Sudor K: ${sw} mg` : `Pérdida K sudor: ${sw} mg`,
 
         // Jug Plan
         jugCardTitle: "Plan de Mezcla por Termo",
@@ -2432,10 +2529,17 @@
         palatabilityWarn: "<strong>Nota de Sabor:</strong> La mezcla supera 55 mg Na/oz. Considera pasar parte del sodio a comidas o botanas saladas para beberlo más fácil.",
         gymBottleTitle: (v, m) => `Botella de Gimnasio (${v} oz • ${m}m Pesas)`,
         gymBottleDesc: (tspStr, g, saltName) => `Agrega <span class="mono">${tspStr}</span> (${g} g) de <strong>${saltName}</strong> a tu botella de entrenamiento.`,
-        offShiftTitle: "Agua Pura Fuera de Turno y Recuperación",
-        offShiftBadge: (v) => `+${v} oz agua`,
-        offShiftAlcOnly: (alc, other) => `Toma <strong>${alc} oz</strong> de agua pura dedicada fuera de turno para compensar la deshidratación por alcohol${other > 0 ? ` (además de tus ${other} oz de otras bebidas registradas)` : ""}.`,
-        offShiftStd: (tot, reg, alc, other) => `Toma <strong>${tot} oz</strong> de agua pura fuera de turno${alc > 0 ? ` (${reg} oz base + ${alc} oz recuperación por alcohol)` : " (con comidas / tarde)"}${other > 0 ? ` junto con tus ${other} oz de otras bebidas registradas` : ""}.`,
+        offShiftTitle: "Reserva de Agua Pura Fuera de Turno",
+        offShiftBadge: (v) => `+${v} oz reservadas`,
+        offShiftReserveDesc: (tot, res, creat, alc, other) => {
+          const parts = [`${res} oz reserva`];
+          if (creat > 0) parts.push(`+${creat} oz creatina`);
+          if (alc > 0) parts.push(`+${alc} oz recuperación por alcohol`);
+          const otherNote = other > 0
+            ? ` Tus ${other} oz de bebidas registradas en el día se cuentan aparte y no borran esta reserva.`
+            : " Protegida para mañana, cena y noche.";
+          return `Toma <strong>${tot} oz</strong> de agua pura fuera de turno (${parts.join(" ")}).${otherNote}`;
+        },
         btnCopy: "Copiar Plan de Mezcla",
         btnCopied: "¡Plan Copiado!",
         btnCopyFail: "Copia bloqueada — usa Descargar .TXT",
@@ -2477,12 +2581,14 @@
           `<strong>CONDICIONES DEL TURNO:</strong> ${c.T}&deg;F, ${c.RH}% HR | Sol: ${sunStr} | EPP: ${ppeStr} | ` +
           `Trabajo: ${I18N.es.wlNames[state.workload]} (${c.shiftHrs}h) | Sudor: ${state.sweatNaConc} mg/L | ` +
           `Termo: ${formatOz(c.jugSize)} oz | Sal: ${I18N.es.saltNames[state.saltType]}` +
-          (state.formula === "full_diy" ? ` + ${I18N.es.kNames[state.kSource]}` : "") + bevStr +
+          (state.formula === "full_diy" ? ` + ${I18N.es.kNames[state.kSource]}` : "") +
+          (c.drinkMgTarget > 0 ? ` + Malato Mg (${c.drinkMgTarget} mg)` : "") +
+          ` | Reserva Fuera de Turno: ${c.protectedOffShiftOz} oz` + bevStr +
           `<br/><strong>${saveStr}</strong>`,
         printOtherBevPrefix: " | Otras Beb.: ",
         printSaveFmt: (save, mos, days) => `Ahorro Casero Temporada: $${save} vs. LMNT (${mos} meses @ ${days} d/mes)`,
         printSaveZero: "Costo Casero: $0.00 (Agua pura y comidas)",
-        txtTitle: "PLAN DE HIDRATACIÓN Y ELECTROLITOS PARA OBRA (v1.3)",
+        txtTitle: "PLAN DE HIDRATACIÓN Y ELECTROLITOS PARA OBRA (v1.4)",
         txtTargets: "METAS DIARIAS:",
         txtPlainWater: "Agua pura",
 
@@ -2496,7 +2602,7 @@
             <li><strong>Hidrataci&oacute;n por Calor NIOSH (Pub. 2017-126):</strong> Bebe agua fresca a intervalos regulares en ambientes calurosos; nunca excedas <strong>48 oz (1.5 qt) por hora</strong> ni <strong>12 cuartos (384 oz) por d&iacute;a</strong> para prevenir hiponatremia por esfuerzo. Evita tabletas de sal pura.</li>
             <li><strong>Regla OSHA Agua-Descanso-Sombra y 2 Horas:</strong> En turnos &ge; 2 horas con calor moderado a alto (&ge;80&deg;F IC) o trabajo pesado, combina agua pura con reposici&oacute;n balanceada de electrolitos y pausas programadas en sombra.</li>
             <li><strong>Ecuaci&oacute;n de &Iacute;ndice de Calor NWS:</strong> Usa la regresi&oacute;n Steadman/Rothfusz del Servicio Meteorol&oacute;gico Nacional con ajustes por sol directo (+15&deg;F) y EPP pesado (+10&deg;F).</li>
-            <li><strong>Aviso M&eacute;dico:</strong> Esta calculadora ofrece estimaciones educativas de campo y no sustituye consejo m&eacute;dico. Consulta a un m&eacute;dico antes de suplementar potasio o dosis altas de sodio si tienes hipertensi&oacute;n, enfermedad renal o card&iacute;aca, o si tomas inhibidores de la ECA, ARA-II (p. ej., losart&aacute;n, telmisart&aacute;n) o diur&eacute;ticos ahorradores de potasio (p. ej., espironolactona, triamtereno).</li>
+            <li><strong>Aviso M&eacute;dico:</strong> Esta calculadora ofrece estimaciones educativas de campo y no sustituye consejo m&eacute;dico. Consulta a un m&eacute;dico antes de suplementar potasio, magnesio o dosis altas de sodio si tienes hipertensi&oacute;n, enfermedad renal o card&iacute;aca, o si tomas inhibidores de la ECA, ARA-II (p. ej., losart&aacute;n, telmisart&aacute;n) o diur&eacute;ticos ahorradores de potasio (p. ej., espironolactona, triamtereno).</li>
           </ul>`
       }
     };
@@ -2521,6 +2627,8 @@
       k_chloride: { mgPerTsp: 2600, gPerTsp: 5.2, costPer200Mg: 0.015 }
     };
 
+    const MG_MALATE = { mgPerTsp: 675, gPerTsp: 4.5, costPer60Mg: 0.032 };
+
     /* ==========================================================================
        APPLICATION STATE & NEUTRAL PUBLIC PRESETS
        ========================================================================== */
@@ -2529,33 +2637,33 @@
         temp: 88, rh: 60, sun: true, ppe: false, workload: "moderate",
         shiftHrs: 8, acclimatized: true, sweatNaConc: 900, jugSize: 64,
         jugStrategy: "plain_first", formula: "na_only",
-        saltType: "fine_sea", kSource: "k_citrate", flavor: false,
+        saltType: "fine_sea", kSource: "k_citrate", includeMg: false, flavor: false,
         coffeeCups: 0, energyCans: 0, sodaCans: 0, milkGlasses: 0, alcoholDrinks: 0,
-        liftMins: 0, creatine: false, dietCoverage: 40, forceCoolElectrolytes: false
+        offShiftReserveOz: 48, liftMins: 0, creatine: false, dietCoverage: 40, forceCoolElectrolytes: false
       },
       july: {
         temp: 96, rh: 65, sun: true, ppe: false, workload: "heavy",
         shiftHrs: 10, acclimatized: true, sweatNaConc: 1400, jugSize: 64,
         jugStrategy: "all_salted", formula: "full_diy",
-        saltType: "fine_sea", kSource: "k_citrate", flavor: false,
+        saltType: "fine_sea", kSource: "k_citrate", includeMg: false, flavor: false,
         coffeeCups: 0, energyCans: 0, sodaCans: 0, milkGlasses: 0, alcoholDrinks: 0,
-        liftMins: 0, creatine: false, dietCoverage: 40, forceCoolElectrolytes: false
+        offShiftReserveOz: 48, liftMins: 0, creatine: false, dietCoverage: 40, forceCoolElectrolytes: false
       },
       cool: {
         temp: 72, rh: 50, sun: false, ppe: false, workload: "moderate",
         shiftHrs: 8, acclimatized: true, sweatNaConc: 900, jugSize: 64,
         jugStrategy: "plain_first", formula: "na_only",
-        saltType: "fine_sea", kSource: "k_citrate", flavor: false,
+        saltType: "fine_sea", kSource: "k_citrate", includeMg: false, flavor: false,
         coffeeCups: 0, energyCans: 0, sodaCans: 0, milkGlasses: 0, alcoholDrinks: 0,
-        liftMins: 0, creatine: false, dietCoverage: 40, forceCoolElectrolytes: false
+        offShiftReserveOz: 48, liftMins: 0, creatine: false, dietCoverage: 40, forceCoolElectrolytes: false
       },
       shiftgym: {
         temp: 88, rh: 60, sun: true, ppe: false, workload: "moderate",
         shiftHrs: 8, acclimatized: true, sweatNaConc: 900, jugSize: 64,
         jugStrategy: "plain_first", formula: "na_only",
-        saltType: "redmond", kSource: "k_citrate", flavor: false,
+        saltType: "redmond", kSource: "k_citrate", includeMg: false, flavor: false,
         coffeeCups: 0, energyCans: 0, sodaCans: 0, milkGlasses: 0, alcoholDrinks: 0,
-        liftMins: 45, creatine: true, dietCoverage: 40, forceCoolElectrolytes: false
+        offShiftReserveOz: 48, liftMins: 45, creatine: true, dietCoverage: 40, forceCoolElectrolytes: false
       }
     };
 
@@ -2594,30 +2702,21 @@
       return hi;
     }
 
-    function getRiskProfile(effHI, workload) {
+    function getRiskProfile(effHI) {
       const t = tr();
       if (effHI < 80) {
-        return { tier: t.tiers.normal, cls: "normal", stickyColor: "#86efac", workRest: t.workRest.normal };
+        return { tier: t.tiers.normal, cls: "normal", stickyColor: "#86efac" };
       }
       if (effHI <= 90) {
-        return {
-          tier: t.tiers.caution, cls: "caution", stickyColor: "#fde047",
-          workRest: workload === "heavy" ? t.workRest.cautionHeavy : t.workRest.cautionStd
-        };
+        return { tier: t.tiers.caution, cls: "caution", stickyColor: "#fde047" };
       }
       if (effHI <= 103) {
-        let wr = t.workRest.highLight;
-        if (workload === "moderate") wr = t.workRest.highMod;
-        if (workload === "heavy")    wr = t.workRest.highHeavy;
-        return { tier: t.tiers.high, cls: "high", stickyColor: "#fdba74", workRest: wr };
+        return { tier: t.tiers.high, cls: "high", stickyColor: "#fdba74" };
       }
       if (effHI <= 115) {
-        let wr = t.workRest.vhighLight;
-        if (workload === "moderate") wr = t.workRest.vhighMod;
-        if (workload === "heavy")    wr = t.workRest.vhighHeavy;
-        return { tier: t.tiers.veryHigh, cls: "very-high", stickyColor: "#fca5a5", workRest: wr };
+        return { tier: t.tiers.veryHigh, cls: "very-high", stickyColor: "#fca5a5" };
       }
-      return { tier: t.tiers.extreme, cls: "extreme", stickyColor: "#fca5a5", workRest: t.workRest.extreme };
+      return { tier: t.tiers.extreme, cls: "extreme", stickyColor: "#fca5a5" };
     }
 
     function formatKitchenTsp(tsp) {
@@ -2663,7 +2762,7 @@
     }
 
     /* ==========================================================================
-       2. CORE CALCULATION ENGINE (v1.3 — 100% v1.2.1 Math Preserved)
+       2. CORE CALCULATION ENGINE (v1.4)
        ========================================================================== */
     function calculateAll() {
       const t = tr();
@@ -2684,7 +2783,7 @@
 
       const baseHI = computeBaseHeatIndex(T, RH);
       const effHI = baseHI + (state.sun ? 15 : 0) + (state.ppe ? 10 : 0);
-      const risk = getRiskProfile(effHI, state.workload);
+      const risk = getRiskProfile(effHI);
 
       // Strictly monotonic smooth sweat rate
       const baseSweat = { light: 0.35, moderate: 0.58, heavy: 0.95 }[state.workload] || 0.58;
@@ -2695,29 +2794,29 @@
       const hourlyCapActive = rawHourlyOz > 48;
       const hourlyDeficitOz = hourlyCapActive ? (rawHourlyOz - 48) : 0;
 
-      // Other daily beverages (dedicated alcohol recovery water kept separate)
+      // Other daily beverages + Protected Off-Shift / After-Work Water Reserve
       const coffeeCups = Math.min(12, Math.max(0, Math.round(Number(state.coffeeCups) || 0)));
       const energyCans = Math.min(12, Math.max(0, Math.round(Number(state.energyCans) || 0)));
       const sodaCans = Math.min(12, Math.max(0, Math.round(Number(state.sodaCans) || 0)));
       const milkGlasses = Math.min(12, Math.max(0, Math.round(Number(state.milkGlasses) || 0)));
       const alcoholDrinks = Math.min(12, Math.max(0, Math.round(Number(state.alcoholDrinks) || 0)));
 
+      const offShiftReserveOz = [32, 48, 64].includes(Number(state.offShiftReserveOz)) ? Number(state.offShiftReserveOz) : 48;
+      const creatineOz = state.creatine ? 16 : 0;
       const alcoholPenaltyOz = alcoholDrinks * 6;
-      const baseHydrationNeedOz = 32 + (state.creatine ? 16 : 0);
+      const protectedOffShiftOz = offShiftReserveOz + creatineOz + alcoholPenaltyOz;
       const otherHydratingOz = coffeeCups * 8 + energyCans * 16 + sodaCans * 12 + milkGlasses * 8;
-      const regularPlainBaseOz = Math.max(0, baseHydrationNeedOz - otherHydratingOz);
-      const extraPlainBaseOz = regularPlainBaseOz + alcoholPenaltyOz;
 
       const liftFluidOz = (state.liftMins / 60) * 24;
       const liftNaMg = (state.liftMins / 60) * 450;
 
-      // Synchronize 384 oz daily cap across shift fluid, hourly intake, meters, and sip cadence
+      // Synchronize 384 oz daily cap while protecting the Off-Shift / After-Work reserve
       const rawShiftFluidOz = safeHourlyOz * shiftHrs;
-      const rawDailyFluidOz = rawShiftFluidOz + otherHydratingOz + extraPlainBaseOz + liftFluidOz;
+      const rawDailyFluidOz = rawShiftFluidOz + otherHydratingOz + protectedOffShiftOz + liftFluidOz;
       const dailyCapActive = rawDailyFluidOz > 384;
       const dailyFluidOz = Math.min(384, rawDailyFluidOz);
       const effectiveShiftFluidOz = dailyCapActive
-        ? Math.max(0, 384 - otherHydratingOz - extraPlainBaseOz - liftFluidOz)
+        ? Math.max(0, 384 - otherHydratingOz - protectedOffShiftOz - liftFluidOz)
         : rawShiftFluidOz;
       const effectiveHourlyOz = dailyCapActive
         ? (effectiveShiftFluidOz / shiftHrs)
@@ -2731,6 +2830,25 @@
         } else {
           const minsPer8Oz = Math.max(10, Math.round(480 / Math.max(8, effectiveHourlyOz)));
           sipCadence = t.sipEveryFmt(minsPer8Oz, hourlyCapActive && !dailyCapActive);
+        }
+      }
+
+      // Dynamic Jug / Bottle Pace synced to container size & effectiveHourlyOz
+      const shiftJugsExact = effectiveShiftFluidOz / jugSize;
+      let containerPace = "";
+      if (effectiveHourlyOz <= 0 || effectiveShiftFluidOz <= 0) {
+        containerPace = t.paceCapZero;
+      } else if (shiftJugsExact < 1) {
+        containerPace = t.paceSingleShiftFmt(Math.round(effectiveShiftFluidOz), shiftHrs);
+      } else {
+        const unit = jugSize <= 32 ? t.paceUnitBottle : t.paceUnitJug;
+        const minsPerContainer = Math.max(5, Math.round((jugSize / effectiveHourlyOz) * 60));
+        if (minsPerContainer < 60) {
+          containerPace = t.paceEveryMinFmt(unit, minsPerContainer);
+        } else {
+          const h = Math.floor(minsPerContainer / 60);
+          const m = minsPerContainer % 60;
+          containerPace = m === 0 ? t.paceEveryHrFmt(unit, h) : t.paceEveryHrMinFmt(unit, h, m);
         }
       }
 
@@ -2755,9 +2873,11 @@
       const drinkKTarget = (state.formula === "na_only" || shiftDrinkNa === 0)
         ? 0
         : Math.min(1000, Math.round(shiftDrinkNa * 0.20));
+      const drinkMgTarget = (state.formula === "full_diy" && state.includeMg && shiftDrinkNa > 0)
+        ? Math.min(200, Math.round(shiftDrinkNa * 0.06))
+        : 0;
 
-      // Jug-by-Jug Concentration Plan & Salt-Bomb Guard + Volume-Scaled Flavor
-      const shiftJugsExact = effectiveShiftFluidOz / jugSize;
+      // Jug-by-Jug Concentration Plan & Salt-Bomb Guard + Volume-Scaled Flavor + Optional Mg Malate
       const jugPlan = [];
       let saltedFluidOzTotal = 0;
       let stickySaltText = `0 ${t.tspUnit}`;
@@ -2817,6 +2937,7 @@
         saltedFluidOzTotal = saltedFluidOz;
         const naPerOz = shiftDrinkNa / saltedFluidOz;
         const kPerOz = drinkKTarget / saltedFluidOz;
+        const mgPerOz = drinkMgTarget / saltedFluidOz;
 
         if (naPerOz > 55) {
           highConcentrationNote = true;
@@ -2856,6 +2977,9 @@
           const kMg = drinkKTarget;
           const kTsp = kMg / kInfo.mgPerTsp;
           const kG = kTsp * kInfo.gPerTsp;
+          const mgElem = drinkMgTarget;
+          const mgTsp = mgElem / MG_MALATE.mgPerTsp;
+          const mgG = mgTsp * MG_MALATE.gPerTsp;
 
           stickySaltText = formatKitchenTsp(saltTsp);
 
@@ -2866,6 +2990,7 @@
             volOz: vol,
             saltTsp, saltG, saltNa: Math.round(saltNa),
             kMg: Math.round(kMg), kTsp, kG,
+            mgElem: Math.round(mgElem), mgTsp, mgG,
             flavorText: fl.text
           });
         } else {
@@ -2879,6 +3004,9 @@
           const fullKMg = effVolPerFull * kPerOz;
           const fullKTsp = fullKMg / kInfo.mgPerTsp;
           const fullKG = fullKTsp * kInfo.gPerTsp;
+          const fullMgElem = effVolPerFull * mgPerOz;
+          const fullMgTsp = fullMgElem / MG_MALATE.mgPerTsp;
+          const fullMgG = fullMgTsp * MG_MALATE.gPerTsp;
 
           stickySaltText = formatKitchenTsp(fullSaltTsp);
           const endNum = nextJugNum + fullSaltedCount - 1;
@@ -2893,6 +3021,7 @@
             volOz: formatOz(jugSize),
             saltTsp: fullSaltTsp, saltG: fullSaltG, saltNa: Math.round(fullSaltNa),
             kMg: Math.round(fullKMg), kTsp: fullKTsp, kG: fullKG,
+            mgElem: Math.round(fullMgElem), mgTsp: fullMgTsp, mgG: fullMgG,
             flavorText: flFull.text
           });
 
@@ -2906,6 +3035,9 @@
             const pKMg = remOz * kPerOz;
             const pKTsp = pKMg / kInfo.mgPerTsp;
             const pKG = pKTsp * kInfo.gPerTsp;
+            const pMgElem = remOz * mgPerOz;
+            const pMgTsp = pMgElem / MG_MALATE.mgPerTsp;
+            const pMgG = pMgTsp * MG_MALATE.gPerTsp;
 
             jugPlan.push({
               type: "partial",
@@ -2914,6 +3046,7 @@
               volOz: pVol,
               saltTsp: pSaltTsp, saltG: pSaltG, saltNa: Math.round(pSaltNa),
               kMg: Math.round(pKMg), kTsp: pKTsp, kG: pKG,
+              mgElem: Math.round(pMgElem), mgTsp: pMgTsp, mgG: pMgG,
               flavorText: flPart.text
             });
           }
@@ -2942,10 +3075,13 @@
       const diyKCost = (state.formula === "full_diy" && drinkKTarget > 0)
         ? (drinkKTarget / 200) * kInfo.costPer200Mg
         : 0;
+      const diyMgCost = (drinkMgTarget > 0)
+        ? (drinkMgTarget / 60) * MG_MALATE.costPer60Mg
+        : 0;
       const diyFlavorCost = (state.flavor && saltedFluidOzTotal > 0)
         ? (saltedFluidOzTotal / 64) * 0.05
         : 0;
-      const diyPerShift = diySaltCost + diyKCost + diyFlavorCost;
+      const diyPerShift = diySaltCost + diyKCost + diyMgCost + diyFlavorCost;
 
       const costs = [
         { name: t.diyRowFmt(saltInfo.shortName), perShift: diyPerShift, isDiy: true, color: "var(--green)" },
@@ -2961,19 +3097,18 @@
 
       return {
         T, RH, shiftHrs, jugSize, saltInfo, kInfo,
-        baseHI, effHI, risk, sipCadence,
+        baseHI, effHI, risk, containerPace, sipCadence,
         sweatRateL, rawHourlyOz, safeHourlyOz, effectiveHourlyOz,
         hourlyCapActive, hourlyDeficitOz,
         coffeeCups, energyCans, sodaCans, milkGlasses, alcoholDrinks,
-        alcoholPenaltyOz, baseHydrationNeedOz, otherHydratingOz,
-        regularPlainBaseOz, extraPlainBaseOz,
+        offShiftReserveOz, creatineOz, alcoholPenaltyOz, protectedOffShiftOz, otherHydratingOz,
         otherDrinkNaMg, otherDrinkKMg, totalCaffeineMg,
         rawShiftFluidOz, effectiveShiftFluidOz, liftFluidOz, liftNaMg,
         rawDailyFluidOz, dailyFluidOz, dailyCapActive, oshaTrigger,
         totalShiftSweatNa: Math.round(totalShiftSweatNa),
         shiftDrinkNa: Math.round(shiftDrinkNa),
         totalDailyDrinkNa, highSodiumWarning,
-        totalSweatK, drinkKTarget,
+        totalSweatK, drinkKTarget, drinkMgTarget,
         shiftJugsExact, jugPlan, liftBottle, stickySaltText,
         autoDistributedNotice, highConcentrationNote,
         costs, workdays, hotMonths
@@ -3055,7 +3190,7 @@
       badge.className = `tier-badge badge-${c.risk.cls}`;
       badge.textContent = c.risk.tier;
 
-      document.getElementById("workRestVal").textContent = c.risk.workRest;
+      document.getElementById("containerPaceVal").textContent = c.containerPace;
       document.getElementById("sipCadenceVal").textContent = c.sipCadence;
 
       // Alerts
@@ -3136,9 +3271,11 @@
 
       const dailyGal = (c.dailyFluidOz / 128).toFixed(2);
       document.getElementById("mDailyOz").textContent = `${Math.round(c.dailyFluidOz)} oz`;
-      const fluidParts = [`${t.mDailyShift} ${Math.round(c.effectiveShiftFluidOz)}`];
+      const fluidParts = [
+        `${t.mDailyShift} ${Math.round(c.effectiveShiftFluidOz)}`,
+        `${t.mDailyOffShift} ${c.protectedOffShiftOz}`
+      ];
       if (c.otherHydratingOz > 0) fluidParts.push(`${t.mDailyOther} ${c.otherHydratingOz}`);
-      if (c.extraPlainBaseOz > 0) fluidParts.push(`${t.mDailyPlain} ${c.extraPlainBaseOz}`);
       if (c.liftFluidOz > 0) fluidParts.push(`${t.mDailyLift} ${Math.round(c.liftFluidOz)}`);
       document.getElementById("mDailySub").textContent = `${dailyGal} gal • ${fluidParts.join(" + ")}`;
 
@@ -3149,8 +3286,8 @@
 
       document.getElementById("mDrinkK").textContent = `${fmtNum(c.drinkKTarget)} mg`;
       document.getElementById("mSweatKSub").textContent = state.formula === "na_only"
-        ? t.mSweatKNaOnly(c.totalSweatK)
-        : t.mSweatKFull(fmtNum(c.totalSweatK));
+        ? t.mSweatKNaOnly(fmtNum(c.totalSweatK))
+        : t.mSweatKFull(fmtNum(c.totalSweatK), c.drinkMgTarget);
 
       // 4. Jug-by-Jug Shift Mixing Card
       document.getElementById("jugCountBadge").textContent = t.jugBadgeFmt(c.shiftJugsExact.toFixed(1), formatOz(c.jugSize));
@@ -3176,6 +3313,10 @@
           const kWarn = j.kMg > 400
             ? `<div class="jug-note">${t.kSlowSipWarn}</div>`
             : "";
+          const mgGStr = j.mgG !== undefined ? (j.mgG < 1 ? j.mgG.toFixed(2) : j.mgG.toFixed(1)) : "0.0";
+          const mgTinyWarn = (state.formula === "full_diy" && j.mgElem > 0 && j.mgTsp < 0.125)
+            ? `<div class="jug-note">${t.mgTinyTip}</div>`
+            : "";
           jugHtml += `
             <div class="jug-item ${j.type === "partial" ? "partial" : "salted"}">
               <div class="jug-title">
@@ -3187,9 +3328,11 @@
                 <ul>
                   <li><strong>${c.saltInfo.name}:</strong> <span class="mono">${formatKitchenTsp(j.saltTsp)}</span> (${j.saltTsp.toFixed(2)} ${t.tspUnit} / ${j.saltG.toFixed(1)} g &bull; ${fmtNum(j.saltNa)} mg Na)</li>
                   ${state.formula === "full_diy" && j.kMg > 0 ? `<li><strong>${c.kInfo.name}:</strong> <span class="mono">${formatKitchenTsp(j.kTsp)}</span> (${j.kTsp.toFixed(2)} ${t.tspUnit} / ${j.kG.toFixed(1)} g &bull; ${j.kMg} mg K)</li>` : ""}
+                  ${state.formula === "full_diy" && j.mgElem > 0 ? `<li><strong>${t.mgName}:</strong> <span class="mono">${formatKitchenTsp(j.mgTsp)}</span> (${j.mgTsp.toFixed(2)} ${t.tspUnit} / ${mgGStr} g &bull; ${j.mgElem} mg Mg)</li>` : ""}
                   ${j.flavorText ? `<li><strong>${t.flavorPowderLbl}:</strong> <span class="mono">${j.flavorText}</span></li>` : ""}
                 </ul>
                 ${kWarn}
+                ${mgTinyWarn}
               </div>
             </div>
           `;
@@ -3214,20 +3357,15 @@
         `;
       }
 
-      if (c.extraPlainBaseOz > 0) {
-        const recDesc = (c.regularPlainBaseOz === 0 && c.alcoholPenaltyOz > 0)
-          ? t.offShiftAlcOnly(c.alcoholPenaltyOz, c.otherHydratingOz)
-          : t.offShiftStd(c.extraPlainBaseOz, c.regularPlainBaseOz, c.alcoholPenaltyOz, c.otherHydratingOz);
-        jugHtml += `
-          <div class="jug-item recovery">
-            <div class="jug-title">
-              <span>${t.offShiftTitle}</span>
-              <span class="mono" style="font-size:0.76rem; color:var(--ink-muted);">${t.offShiftBadge(c.extraPlainBaseOz)}</span>
-            </div>
-            <div class="jug-recipe">${recDesc}</div>
+      jugHtml += `
+        <div class="jug-item recovery">
+          <div class="jug-title">
+            <span>${t.offShiftTitle}</span>
+            <span class="mono" style="font-size:0.76rem; color:var(--ink-muted);">${t.offShiftBadge(c.protectedOffShiftOz)}</span>
           </div>
-        `;
-      }
+          <div class="jug-recipe">${t.offShiftReserveDesc(c.protectedOffShiftOz, c.offShiftReserveOz, c.creatineOz, c.alcoholPenaltyOz, c.otherHydratingOz)}</div>
+        </div>
+      `;
       jugList.innerHTML = jugHtml;
 
       // 5. Cost Comparison Section
@@ -3327,7 +3465,7 @@
         `${isEs ? "Condiciones" : "Conditions"}: ${c.T}°F, ${c.RH}% ${isEs ? "HR" : "RH"} | ${isEs ? "Sol" : "Sun"}: ${state.sun ? t.onLabel : t.offLabel} | ${isEs ? "EPP" : "PPE"}: ${state.ppe ? t.onLabel : t.offLabel}`,
         `${isEs ? "Trabajo" : "Workload"}: ${t.wlNames[state.workload]} (${c.shiftHrs}h) | ${isEs ? "Sudor" : "Sweat"}: ${state.sweatNaConc} mg/L`,
         `${t.effHiLabel}: ${Math.round(c.effHI)}°F (${c.risk.tier})`,
-        `${t.workRestLabel}: ${c.risk.workRest} | ${t.sipCadenceLabel}: ${c.sipCadence}`
+        `${t.containerPaceLabel}: ${c.containerPace} | ${t.sipCadenceLabel}: ${c.sipCadence}`
       ];
 
       if (bevLogParts.length > 0) {
@@ -3341,9 +3479,9 @@
         "",
         t.txtTargets,
         `- ${t.mHourlyLabel}: ${c.effectiveHourlyOz.toFixed(1)} oz/hr (${isEs ? "Tope NIOSH" : "NIOSH Cap"}: 48 oz/hr)`,
-        `- ${t.mDailyLabel}: ${Math.round(c.dailyFluidOz)} oz (${(c.dailyFluidOz/128).toFixed(2)} gal)`,
+        `- ${t.mDailyLabel}: ${Math.round(c.dailyFluidOz)} oz (${(c.dailyFluidOz/128).toFixed(2)} gal | ${t.mDailyShift} ${Math.round(c.effectiveShiftFluidOz)} oz + ${t.mDailyOffShift} ${c.protectedOffShiftOz} oz${c.otherHydratingOz > 0 ? ` + ${t.mDailyOther} ${c.otherHydratingOz} oz` : ""}${c.liftFluidOz > 0 ? ` + ${t.mDailyLift} ${Math.round(c.liftFluidOz)} oz` : ""})`,
         `- ${t.mDrinkNaLabel}: ${fmtNum(c.totalDailyDrinkNa)} mg/${isEs ? "día" : "day"} (${isEs ? "Sudor" : "Shift sweat"}: ${fmtNum(c.totalShiftSweatNa)} mg)`,
-        `- ${t.mDrinkKLabel}: ${fmtNum(c.drinkKTarget)} mg/${isEs ? "día" : "day"}`,
+        `- ${t.mDrinkKLabel}: ${fmtNum(c.drinkKTarget)} mg/${isEs ? "día" : "day"}${c.drinkMgTarget > 0 ? ` + ${c.drinkMgTarget} mg Mg` : ""}`,
         "",
         `${t.jugCardTitle.toUpperCase()} (${formatOz(c.jugSize)} oz | ${c.saltInfo.name}):`
       );
@@ -3356,6 +3494,10 @@
           if (state.formula === "full_diy" && j.kMg > 0) {
             row += ` + ${formatKitchenTsp(j.kTsp)} (${j.kG.toFixed(1)} g) ${c.kInfo.name}`;
           }
+          if (state.formula === "full_diy" && j.mgElem > 0) {
+            const mgGStr = j.mgG < 1 ? j.mgG.toFixed(2) : j.mgG.toFixed(1);
+            row += ` + ${formatKitchenTsp(j.mgTsp)} (${mgGStr} g) ${t.mgName}`;
+          }
           if (j.flavorText) row += ` + ${t.flavorPowderLbl} ${j.flavorText}`;
           lines.push(row);
         }
@@ -3364,14 +3506,10 @@
       if (c.liftBottle) {
         lines.push(`- ${t.gymBottleTitle(c.liftBottle.volOz, state.liftMins)}: ${formatKitchenTsp(c.liftBottle.saltTsp)} (${c.liftBottle.saltG.toFixed(1)} g) ${c.saltInfo.name}`);
       }
-      if (c.extraPlainBaseOz > 0) {
-        const alcNote = c.alcoholPenaltyOz > 0
-          ? (c.regularPlainBaseOz === 0
-              ? (isEs ? " (recuperación dedicada por alcohol)" : " (dedicated alcohol recovery)")
-              : (isEs ? ` (${c.regularPlainBaseOz} oz base + ${c.alcoholPenaltyOz} oz recuperación por alcohol)` : ` (${c.regularPlainBaseOz} oz base + ${c.alcoholPenaltyOz} oz alcohol recovery)`))
-          : "";
-        lines.push(`- ${t.offShiftTitle}: +${c.extraPlainBaseOz} oz${alcNote}`);
-      }
+      const resParts = [`${c.offShiftReserveOz} oz ${isEs ? "reserva" : "reserve"}`];
+      if (c.creatineOz > 0) resParts.push(`+${c.creatineOz} oz ${isEs ? "creatina" : "creatine"}`);
+      if (c.alcoholPenaltyOz > 0) resParts.push(`+${c.alcoholPenaltyOz} oz ${isEs ? "recuperación por alcohol" : "alcohol recovery"}`);
+      lines.push(`- ${t.offShiftTitle}: +${c.protectedOffShiftOz} oz (${resParts.join(" ")})`);
 
       if (c.totalDailyDrinkNa > 0) {
         lines.push(
@@ -3406,6 +3544,7 @@
       document.getElementById("customJugNum").value = state.jugSize;
       document.getElementById("saltTypeSelect").value = state.saltType;
       document.getElementById("kSourceSelect").value = state.kSource;
+      document.getElementById("mgToggle").checked = state.includeMg;
       document.getElementById("flavorToggle").checked = state.flavor;
 
       document.getElementById("coffeeNum").value = state.coffeeCups;
@@ -3426,6 +3565,7 @@
       syncJugPills(state.jugSize);
       setActivePill("jugStrategyPills", state.jugStrategy);
       setActivePill("formulaPills", state.formula);
+      setActivePill("offShiftPills", String(state.offShiftReserveOz));
       setActivePill("liftPills", String(state.liftMins));
     }
 
@@ -3593,6 +3733,7 @@
       bindPills("sweatPills", "sweatNaConc", true);
       bindPills("jugStrategyPills", "jugStrategy", false);
       bindPills("formulaPills", "formula", false);
+      bindPills("offShiftPills", "offShiftReserveOz", true);
       bindPills("liftPills", "liftMins", true);
 
       document.getElementById("saltTypeSelect").addEventListener("change", (e) => {
@@ -3611,6 +3752,7 @@
         ["sunToggle", "sun"],
         ["ppeToggle", "ppe"],
         ["acclimToggle", "acclimatized"],
+        ["mgToggle", "includeMg"],
         ["flavorToggle", "flavor"],
         ["creatineToggle", "creatine"],
         ["forceCoolToggle", "forceCoolElectrolytes"]
