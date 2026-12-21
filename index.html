@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Outdoor-Work Hydration &amp; Electrolyte Calculator (Daylight Edition v1.4)</title>
+  <title>Outdoor-Work Hydration &amp; Electrolyte Calculator (Daylight Edition v2.0)</title>
   <style>
     /* ==========================================================================
        INDUSTRIAL FIELD-MANUAL DESIGN TOKENS (Daylight-Readable, Zero Dependencies)
@@ -61,7 +61,7 @@
 
     .container {
       width: 100%;
-      max-width: 1100px;
+      max-width: 1120px;
       margin: 0 auto;
       padding: 16px 14px 36px;
     }
@@ -72,11 +72,11 @@
     }
 
     /* ==========================================================================
-       HEADER, LANGUAGE TOGGLE & PRESETS BAR
+       HEADER, LANGUAGE TOGGLE & WEATHER SHORTCUTS BAR
        ========================================================================== */
     header {
-      margin-bottom: 16px;
-      padding-bottom: 14px;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
       border-bottom: 2px solid var(--border-strong);
     }
 
@@ -170,20 +170,20 @@
       font-size: 0.88rem;
     }
 
-    .presets-bar {
+    .shortcuts-bar {
       display: grid;
-      grid-template-columns: 1fr;
+      grid-template-columns: repeat(2, 1fr);
       gap: 8px;
       margin-bottom: 18px;
     }
 
-    .preset-btn {
+    .shortcut-btn {
       display: flex;
       flex-direction: column;
       align-items: flex-start;
       text-align: left;
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 11px;
       background: var(--bg-card);
       border: 1.5px solid var(--border);
       border-radius: var(--radius-sm);
@@ -192,28 +192,28 @@
       transition: border-color 0.12s, background-color 0.12s, transform 0.08s;
     }
 
-    .preset-btn:hover {
+    .shortcut-btn:hover {
       border-color: var(--ink-main);
       background: var(--bg-input);
     }
 
-    .preset-btn:active {
+    .shortcut-btn:active {
       transform: translateY(1px);
     }
 
-    .preset-btn.active {
+    .shortcut-btn.active {
       border-color: var(--ink-main);
       border-top: 3px solid var(--blue);
       background: var(--blue-bg);
     }
 
-    .preset-title {
+    .shortcut-title {
       font-size: 0.86rem;
       font-weight: 800;
       color: var(--ink-main);
     }
 
-    .preset-meta {
+    .shortcut-meta {
       font-size: 0.72rem;
       color: var(--ink-muted);
       font-family: var(--font-mono);
@@ -246,7 +246,7 @@
       h1 {
         font-size: 1.82rem;
       }
-      .presets-bar {
+      .shortcuts-bar {
         grid-template-columns: repeat(4, 1fr);
       }
       .main-grid {
@@ -256,7 +256,7 @@
     }
 
     /* ==========================================================================
-       CARDS & TECHNICAL HEADERS
+       CARDS, COLLAPSIBLE DETAILS & TECHNICAL HEADERS
        ========================================================================== */
     .card {
       background: var(--bg-card);
@@ -289,16 +289,72 @@
       color: var(--ink-main);
     }
 
-    .sub-block-title {
-      margin: 0 0 8px;
+    details.card {
+      padding: 0;
+    }
+
+    details.card summary {
+      list-style: none;
+      padding: 14px 16px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       font-family: var(--font-mono);
-      font-size: 0.74rem;
+      font-size: 0.82rem;
       font-weight: 800;
       text-transform: uppercase;
       letter-spacing: 0.06em;
+    }
+
+    details.card summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .summary-left {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 0;
+    }
+
+    .summary-pill {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: none;
+      letter-spacing: 0.02em;
+      color: var(--blue);
+      background: var(--blue-bg);
+      padding: 2px 7px;
+      border-radius: var(--radius-sm);
+      width: fit-content;
+      max-width: 100%;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .summary-pill.green-pill {
+      color: #14532d;
+      background: var(--green-bg);
+    }
+
+    details.card .details-body {
+      padding: 14px 16px 16px;
+      border-top: 1.5px solid var(--bg-subtle);
+    }
+
+    .chevron {
+      transition: transform 0.15s;
       color: var(--ink-muted);
-      padding-bottom: 4px;
-      border-bottom: 1px solid var(--bg-subtle);
+      flex-shrink: 0;
+    }
+
+    details[open] > summary .chevron {
+      transform: rotate(180deg);
     }
 
     /* ==========================================================================
@@ -324,6 +380,13 @@
       font-size: 0.85rem;
       font-weight: 700;
       color: var(--ink-main);
+    }
+
+    .helper-note {
+      font-size: 0.73rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      line-height: 1.35;
     }
 
     .num-input-wrap {
@@ -398,6 +461,63 @@
       margin-bottom: 3px;
     }
 
+    /* Compact Collapsible Sweat Check */
+    details.mini-help {
+      margin-top: 7px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 0.75rem;
+      color: var(--ink-main);
+    }
+
+    details.mini-help summary {
+      list-style: none;
+      padding: 6px 10px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 700;
+      color: var(--ink-muted);
+      user-select: none;
+    }
+
+    details.mini-help summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.mini-help summary::after {
+      content: "▸";
+      font-size: 0.78rem;
+      color: var(--ink-muted);
+      transition: transform 0.15s;
+    }
+
+    details.mini-help[open] summary::after {
+      transform: rotate(90deg);
+    }
+
+    details.mini-help .mini-help-body {
+      padding: 6px 10px 9px;
+      border-top: 1px solid var(--border);
+      line-height: 1.42;
+    }
+
+    details.mini-help .mini-help-body ul {
+      margin: 0;
+      padding-left: 16px;
+    }
+
+    details.mini-help .mini-help-body li {
+      margin-bottom: 4px;
+    }
+
+    details.mini-help .mini-help-body li:last-child {
+      margin-bottom: 0;
+    }
+
     .ratio-guide-box {
       margin-bottom: 10px;
       padding: 10px 12px;
@@ -421,13 +541,6 @@
 
     .ratio-guide-box li:last-child {
       margin-bottom: 0;
-    }
-
-    .helper-note {
-      font-size: 0.73rem;
-      color: var(--ink-muted);
-      margin-top: 4px;
-      line-height: 1.35;
     }
 
     input[type="range"] {
@@ -470,10 +583,11 @@
 
     .pill-group.cols-2 { grid-template-columns: repeat(2, 1fr); }
     .pill-group.cols-3 { grid-template-columns: repeat(3, 1fr); }
-    .pill-group.cols-4 { grid-template-columns: repeat(4, 1fr); }
+    .pill-group.cols-4 { grid-template-columns: repeat(2, 1fr); }
     .pill-group.cols-6 { grid-template-columns: repeat(3, 1fr); }
 
     @media (min-width: 480px) {
+      .pill-group.cols-4 { grid-template-columns: repeat(4, 1fr); }
       .pill-group.cols-6 { grid-template-columns: repeat(6, 1fr); }
     }
 
@@ -597,43 +711,6 @@
       transform: translateX(20px);
     }
 
-    /* Collapsible Details */
-    details.card {
-      padding: 0;
-    }
-
-    details.card summary {
-      list-style: none;
-      padding: 14px 16px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      font-family: var(--font-mono);
-      font-size: 0.82rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-    }
-
-    details.card summary::-webkit-details-marker {
-      display: none;
-    }
-
-    details.card .details-body {
-      padding: 14px 16px 16px;
-      border-top: 1.5px solid var(--bg-subtle);
-    }
-
-    .chevron {
-      transition: transform 0.15s;
-      color: var(--ink-muted);
-    }
-
-    details[open] .chevron {
-      transform: rotate(180deg);
-    }
-
     /* Other Beverages Grid */
     .bev-list {
       display: flex;
@@ -681,7 +758,6 @@
       font-size: 0.74rem;
       font-weight: 700;
       color: #1e3a8a;
-      margin-bottom: 14px;
       line-height: 1.45;
     }
 
@@ -720,6 +796,7 @@
       display: flex;
       align-items: baseline;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .hi-value {
@@ -936,23 +1013,35 @@
     }
 
     /* Buttons (Crisp Offset Shadow) */
+    .btn-row-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    @media (min-width: 480px) {
+      .btn-row-2 {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
     .action-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       width: 100%;
-      padding: 10px 15px;
+      padding: 10px 14px;
       background: var(--ink-main);
       color: #ffffff;
       border: 1.5px solid var(--ink-main);
       border-radius: var(--radius-sm);
       box-shadow: 2px 2px 0 #73726c;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 800;
       cursor: pointer;
       transition: transform 0.08s, box-shadow 0.08s;
-      margin-top: 12px;
     }
 
     .action-btn:hover {
@@ -982,14 +1071,29 @@
       box-shadow: 2px 2px 0 #14532d;
     }
 
+    .action-btn.blue {
+      background: var(--blue);
+      border-color: #1e3a8a;
+      color: #ffffff;
+      box-shadow: 2px 2px 0 #1e3a8a;
+    }
+
     /* ==========================================================================
-       SECTION 4: COST COMPARISON TABLE & BAR CHART
+       BOTTOM SECTIONS: PRINTABLE VISOR CARD & COLLAPSED COST DRAWER
        ========================================================================== */
     .full-width-section {
       margin-top: 20px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
+    }
+
+    .export-card-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
     }
 
     .savings-banner {
@@ -998,10 +1102,26 @@
       border-radius: var(--radius-sm);
       padding: 11px 14px;
       color: #14532d;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       font-weight: 800;
       margin-bottom: 14px;
       text-align: center;
+    }
+
+    .cost-preview-bar {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      background: var(--blue-bg);
+      border: 1.5px solid var(--blue);
+      border-radius: var(--radius-sm);
+      color: #1e3a8a;
+      font-size: 0.82rem;
+      font-weight: 600;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .table-wrap {
@@ -1079,24 +1199,7 @@
     }
 
     /* ==========================================================================
-       SECTION 5: PRINT & EXPORT CARD
-       ========================================================================== */
-    .export-card-inner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      flex-wrap: wrap;
-    }
-
-    .export-btn-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-    }
-
-    /* ==========================================================================
-       SECTION 6: TWO-TIER NIOSH/CDC HEAT-ILLNESS CALLOUT & EVIDENCE FOOTER
+       TWO-TIER NIOSH/CDC HEAT-ILLNESS CALLOUT & EVIDENCE FOOTER
        ========================================================================== */
     .heat-illness-grid {
       display: grid;
@@ -1248,7 +1351,7 @@
     }
 
     /* ==========================================================================
-       PRINT-ONLY SHIFT CONDITIONS HEADER & TRUE 1-PAGE LETTER PRINT LAYOUT
+       PRINT-ONLY 1-PAGE ALL-SEASON VISOR / KITCHEN MATRIX
        ========================================================================== */
     .print-only {
       display: none;
@@ -1257,14 +1360,14 @@
     @media print {
       @page {
         size: letter portrait;
-        margin: 0.42in;
+        margin: 0.38in;
       }
 
       body {
         background: #ffffff !important;
         color: #000000 !important;
-        font-size: 9pt;
-        line-height: 1.28;
+        font-size: 8.6pt;
+        line-height: 1.26;
         padding-bottom: 0 !important;
       }
 
@@ -1273,19 +1376,9 @@
         padding: 0 !important;
       }
 
-      header {
-        margin-bottom: 7px !important;
-        padding-bottom: 5px !important;
-        border-bottom: 2px solid #000000 !important;
-      }
-
-      h1 {
-        font-size: 13.5pt !important;
-        margin: 2px 0 !important;
-      }
-
-      .subtitle, .header-meta, .presets-bar, .no-print,
-      .action-btn, .mobile-sticky-bar, #costSection {
+      /* Hide screen-only UI & single-day dashboard on print */
+      header, .shortcuts-bar, .main-grid, .full-width-section,
+      .no-print, .mobile-sticky-bar {
         display: none !important;
       }
 
@@ -1293,29 +1386,108 @@
         display: block !important;
       }
 
-      .print-conditions {
-        border: 1px solid #000000;
-        border-radius: 3px;
-        padding: 6px 9px;
+      .print-matrix-header {
+        border-bottom: 2.5px solid #000000;
+        padding-bottom: 5px;
         margin-bottom: 7px;
+      }
+
+      .print-matrix-title {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 13pt;
+        font-weight: 800;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+      }
+
+      .print-setup-line {
+        margin-top: 3px;
+        font-size: 7.9pt;
+        color: #111111;
+      }
+
+      .print-lookup-rule {
+        border: 1.5px solid #000000;
+        background: #f2f2f2 !important;
+        padding: 5px 8px;
+        margin-bottom: 8px;
         font-size: 8.2pt;
+        font-weight: 700;
+      }
+
+      table.matrix-table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 7px;
+        font-size: 8pt;
+      }
+
+      table.matrix-table th {
+        background: #141413 !important;
+        color: #ffffff !important;
+        border: 1px solid #000000;
+        padding: 5px 6px;
+        text-align: left;
+        font-family: var(--font-mono);
+        font-size: 7.4pt;
+        text-transform: uppercase;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+
+      table.matrix-table td {
+        border: 1px solid #333333;
+        padding: 5px 6px;
+        vertical-align: top;
+      }
+
+      table.matrix-table tr:nth-child(even) td {
+        background: #f8f8f8 !important;
+      }
+
+      .matrix-tier-name {
+        font-family: var(--font-mono);
+        font-weight: 800;
+        font-size: 8.2pt;
+        display: block;
+      }
+
+      .matrix-tier-range {
+        font-family: var(--font-mono);
+        font-size: 7.4pt;
+        color: #333333;
+      }
+
+      .matrix-recipe-list {
+        margin: 0;
+        padding-left: 13px;
+      }
+
+      .matrix-recipe-list li {
+        margin-bottom: 2px;
+      }
+
+      .print-strip {
+        border: 1px solid #000000;
         background: #f5f5f5 !important;
+        padding: 5px 8px;
+        font-size: 7.8pt;
+        margin-bottom: 7px;
       }
 
-      .main-grid {
-        grid-template-columns: 1fr !important;
+      .heat-illness-grid {
+        grid-template-columns: 1fr 1.15fr !important;
         gap: 7px !important;
+        margin-top: 7px !important;
       }
 
-      .col-stack {
-        gap: 7px !important;
-      }
-
-      .card, .status-banner, .metric-card, .jug-item, .exhaustion-box, .stroke-box {
+      .exhaustion-box, .stroke-box {
         background: #ffffff !important;
         color: #000000 !important;
         border: 1px solid #333333 !important;
-        padding: 7px 9px !important;
+        padding: 6px 8px !important;
+        font-size: 7.7pt !important;
         break-inside: avoid;
       }
 
@@ -1325,76 +1497,37 @@
       }
 
       .stroke-box-body {
-        padding: 7px 9px !important;
+        padding: 6px 8px !important;
       }
 
       .hazard-stripe {
         height: 6px !important;
         background: repeating-linear-gradient(-45deg, #000000, #000000 6px, #ffffff 6px, #ffffff 12px) !important;
         border-bottom: 1px solid #000000 !important;
-      }
-
-      .card-header {
-        margin-bottom: 5px !important;
-        padding-bottom: 3px !important;
-      }
-
-      .hi-value {
-        font-size: 17pt !important;
-        color: #000000 !important;
-      }
-
-      .metric-val {
-        font-size: 11.5pt !important;
-        color: #000000 !important;
-      }
-
-      .metrics-grid {
-        grid-template-columns: repeat(4, 1fr) !important;
-        gap: 6px !important;
-      }
-
-      .tier-badge {
-        border: 1.5px solid #000000 !important;
-        background: #eeeeee !important;
-        color: #000000 !important;
-      }
-
-      .alert-box, .jug-note, .jug-info-banner {
-        background: #f5f5f5 !important;
-        color: #000000 !important;
-        border: 1px solid #333333 !important;
-        padding: 4px 7px !important;
-        margin-top: 5px !important;
-        font-size: 7.8pt !important;
-      }
-
-      .heat-illness-grid {
-        grid-template-columns: 1fr 1.15fr !important;
-        gap: 7px !important;
-        margin-top: 7px !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
       }
 
       .illness-title {
         color: #000000 !important;
-        font-size: 8pt !important;
+        font-size: 7.8pt !important;
+        margin-bottom: 3px !important;
       }
 
       footer.safety-footer {
         margin-top: 6px !important;
         padding-top: 5px !important;
-        font-size: 7.3pt !important;
+        font-size: 7.1pt !important;
         color: #111111 !important;
+        line-height: 1.32 !important;
       }
 
-      .meter-track {
-        border: 1px solid #000000 !important;
-        background: #eeeeee !important;
-        height: 9px !important;
+      footer.safety-footer ul {
+        margin: 3px 0 0 !important;
       }
 
-      .meter-fill {
-        background: #222222 !important;
+      footer.safety-footer li {
+        margin-bottom: 2px !important;
       }
     }
   </style>
@@ -1406,7 +1539,7 @@
       <div class="header-meta">
         <div class="header-meta-left">
           <span class="spec-tag" data-i18n="specTag">NIOSH / OSHA FIELD HYDRATION SPEC</span>
-          <span class="spec-rev" data-i18n="specRev">DAYLIGHT EDITION &bull; v1.4</span>
+          <span class="spec-rev" data-i18n="specRev">DAYLIGHT EDITION &bull; v2.0</span>
         </div>
         <div class="lang-toggle no-print" role="group" aria-label="Language">
           <button type="button" class="lang-btn active" id="langEnBtn" data-lang="en">EN</button>
@@ -1414,64 +1547,76 @@
         </div>
       </div>
       <h1 data-i18n="appTitle">Outdoor-Work Hydration &amp; Electrolyte Calculator</h1>
-      <p class="subtitle" data-i18n="appSubtitle">Heat-stress fluid caps (48 oz/hr &amp; 12 qt/day), sweat-rate sodium &amp; potassium targets, exact jug-by-jug kitchen measurements, other daily beverages, and DIY bulk savings.</p>
+      <p class="subtitle" data-i18n="appSubtitle">10-second 6 AM daily mix prep using your bookmarked personal setup, plus a 1-page all-season printable visor &amp; kitchen chart.</p>
     </header>
 
-    <!-- PRINT-ONLY SHIFT CONDITIONS HEADER -->
-    <section class="print-only print-conditions" id="printConditionsBox"></section>
-
-    <!-- QUICK PRESETS BAR -->
-    <section aria-label="Quick Presets" class="presets-bar">
-      <button type="button" class="preset-btn active" id="preset-hot" data-preset="hot">
-        <span class="preset-title" data-i18n="presetHotTitle">Standard Hot Shift</span>
-        <span class="preset-meta" data-i18n="presetHotMeta">88&deg;F / 60% RH &bull; Sun ON &bull; Mod 8h</span>
+    <!-- WEATHER SHORTCUTS BAR (Updates ONLY Card 01 Weather — Never Touches Card 02 Setup) -->
+    <section aria-label="Weather Shortcuts" class="shortcuts-bar no-print">
+      <button type="button" class="shortcut-btn" id="wx-cool" data-wx="cool">
+        <span class="shortcut-title" data-i18n="wxCoolTitle">Cool</span>
+        <span class="shortcut-meta" data-i18n="wxCoolMeta">72&deg;F / 50% RH &bull; Sun OFF</span>
       </button>
-      <button type="button" class="preset-btn" id="preset-july" data-preset="july">
-        <span class="preset-title" data-i18n="presetJulyTitle">Peak July Heat</span>
-        <span class="preset-meta" data-i18n="presetJulyMeta">96&deg;F / 65% RH &bull; Heavy 10h &bull; Full Na+K</span>
+      <button type="button" class="shortcut-btn" id="wx-warm" data-wx="warm">
+        <span class="shortcut-title" data-i18n="wxWarmTitle">Warm</span>
+        <span class="shortcut-meta" data-i18n="wxWarmMeta">84&deg;F / 55% RH &bull; Sun ON</span>
       </button>
-      <button type="button" class="preset-btn" id="preset-cool" data-preset="cool">
-        <span class="preset-title" data-i18n="presetCoolTitle">Cool / Mild Shift</span>
-        <span class="preset-meta" data-i18n="presetCoolMeta">72&deg;F / 50% RH &bull; Sun OFF &bull; Plain Base</span>
+      <button type="button" class="shortcut-btn active" id="wx-hot" data-wx="hot">
+        <span class="shortcut-title" data-i18n="wxHotTitle">Hot</span>
+        <span class="shortcut-meta" data-i18n="wxHotMeta">92&deg;F / 60% RH &bull; Sun ON</span>
       </button>
-      <button type="button" class="preset-btn" id="preset-shiftgym" data-preset="shiftgym">
-        <span class="preset-title" data-i18n="presetGymTitle">Shift + Gym Stack</span>
-        <span class="preset-meta" data-i18n="presetGymMeta">88&deg;F &bull; 45m Lift &bull; Creatine &bull; Redmond</span>
+      <button type="button" class="shortcut-btn" id="wx-brutal" data-wx="brutal">
+        <span class="shortcut-title" data-i18n="wxBrutalTitle">Brutal</span>
+        <span class="shortcut-meta" data-i18n="wxBrutalMeta">98&deg;F / 65% RH &bull; Sun ON</span>
       </button>
     </section>
+
+    <!-- PRINT-ONLY 1-PAGE ALL-SEASON VISOR / KITCHEN MATRIX -->
+    <section class="print-only" id="printMatrixSheet"></section>
 
     <!-- MAIN TWO-COLUMN GRID -->
     <div class="main-grid">
       <!-- LEFT COLUMN: INPUT CONTROLS -->
       <div class="col-stack no-print">
-        <!-- Card 1: Environmental Heat & Shift -->
+        <!-- CARD 01: TODAY'S FORECAST & SHIFT (Always Open for 6 AM Morning Prep) -->
         <section class="card">
           <div class="card-header">
-            <h2 class="card-title" data-i18n="card1Title">01 // Environmental Heat &amp; Shift</h2>
+            <h2 class="card-title" data-i18n="card1Title">01 // Today's Forecast &amp; Shift</h2>
           </div>
 
-          <!-- Ambient Temp -->
+          <!-- Expected Afternoon High -->
           <div class="control-group">
             <div class="control-label-row">
-              <label class="control-label" for="tempNum" data-i18n="tempLabel">Ambient Temperature</label>
+              <label class="control-label" for="tempNum" data-i18n="tempLabel">Expected Afternoon High</label>
               <div class="num-input-wrap">
-                <input type="number" id="tempNum" min="55" max="115" value="88" />
+                <input type="number" id="tempNum" min="55" max="115" value="92" />
                 <span class="num-unit">&deg;F</span>
               </div>
             </div>
-            <input type="range" id="tempSlider" min="55" max="115" step="1" value="88" />
+            <input type="range" id="tempSlider" min="55" max="115" step="1" value="92" />
+            <div class="helper-note" data-i18n="tempHelper">Use the 1&ndash;4 PM hourly forecast, not 6 AM morning air.</div>
           </div>
 
-          <!-- Relative Humidity -->
+          <!-- Expected Afternoon Humidity -->
           <div class="control-group">
             <div class="control-label-row">
-              <label class="control-label" for="rhNum" data-i18n="rhLabel">Relative Humidity</label>
+              <label class="control-label" for="rhNum" data-i18n="rhLabel">Expected Afternoon Humidity</label>
               <div class="num-input-wrap">
                 <input type="number" id="rhNum" min="10" max="95" value="60" />
                 <span class="num-unit">%</span>
               </div>
             </div>
             <input type="range" id="rhSlider" min="10" max="95" step="1" value="60" />
+          </div>
+
+          <!-- Day Profile -->
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" data-i18n="dayProfileLabel">Day Profile</label>
+            </div>
+            <div class="pill-group cols-2" id="dayProfilePills">
+              <button type="button" class="pill-btn active" data-val="morning_ramp" data-i18n-html="dpMorning">Morning Start<small>Full Day &bull; ~92% ramp</small></button>
+              <button type="button" class="pill-btn" data-val="peak_only" data-i18n-html="dpPeak">Peak Heat Only<small>10 AM+ &bull; 100%</small></button>
+            </div>
           </div>
 
           <!-- Sun & PPE Toggles -->
@@ -1499,193 +1644,275 @@
             </label>
           </div>
 
-          <!-- Workload Intensity -->
+          <!-- Hours Actively Outside -->
           <div class="control-group">
             <div class="control-label-row">
-              <label class="control-label" data-i18n="workloadLabel">Workload Intensity</label>
-            </div>
-            <div class="pill-group cols-3" id="workloadPills">
-              <button type="button" class="pill-btn" data-val="light" data-i18n-html="wlLight">Light<small>Inspect / Drive</small></button>
-              <button type="button" class="pill-btn active" data-val="moderate" data-i18n-html="wlMod">Moderate<small>Carpentry / Maint</small></button>
-              <button type="button" class="pill-btn" data-val="heavy" data-i18n-html="wlHeavy">Heavy<small>Roofing / Digging</small></button>
-            </div>
-          </div>
-
-          <!-- Shift Length -->
-          <div class="control-group">
-            <div class="control-label-row">
-              <label class="control-label" for="shiftNum" data-i18n="shiftLabel">Shift Length</label>
+              <label class="control-label" for="shiftNum" data-i18n="shiftLabel">Hours Actively Outside</label>
               <div class="num-input-wrap">
-                <input type="number" id="shiftNum" min="2" max="14" value="8" />
+                <input type="number" id="shiftNum" min="1" max="14" value="8" />
                 <span class="num-unit" data-i18n="unitHrs">hrs</span>
               </div>
             </div>
-            <input type="range" id="shiftSlider" min="2" max="14" step="1" value="8" />
+            <input type="range" id="shiftSlider" min="1" max="14" step="1" value="8" />
+            <div class="helper-note" data-i18n="shiftHelper">Count only time working in heat &mdash; exclude A/C drive time &amp; indoor breaks.</div>
           </div>
 
-          <!-- Acclimatized -->
+          <!-- Post-Shift Lift Today -->
           <div class="control-group">
-            <label class="toggle-row">
-              <span>
-                <span class="toggle-text" data-i18n="acclimLabel">Acclimatized to Heat?</span>
-                <span class="toggle-sub" data-i18n="acclimSub">Worked in similar heat for 7&ndash;14 consecutive days</span>
-              </span>
-              <span class="switch">
-                <input type="checkbox" id="acclimToggle" checked />
-                <span class="slider-toggle"></span>
-              </span>
-            </label>
+            <div class="control-label-row">
+              <label class="control-label" data-i18n="liftLabel">Post-Shift Lift Today?</label>
+            </div>
+            <div class="pill-group cols-4" id="liftPills">
+              <button type="button" class="pill-btn active" data-val="0">0 min</button>
+              <button type="button" class="pill-btn" data-val="30">30 min</button>
+              <button type="button" class="pill-btn" data-val="45">45 min</button>
+              <button type="button" class="pill-btn" data-val="60">60 min</button>
+            </div>
           </div>
         </section>
 
-        <!-- Card 2: Sweat Profile, Container & Ingredients -->
-        <section class="card">
-          <div class="card-header">
-            <h2 class="card-title" data-i18n="card2Title">02 // Sweat Profile, Container &amp; Mix</h2>
-          </div>
-
-          <!-- Sweat Salt Profile -->
-          <div class="control-group">
-            <div class="control-label-row">
-              <label class="control-label" data-i18n="sweatLabel">Sweat Salt Profile</label>
+        <!-- CARD 02: YOUR USUAL SETUP (Collapsible; Auto-Collapses when Loaded via Setup Link) -->
+        <details class="card" id="setupDetails" open>
+          <summary>
+            <div class="summary-left">
+              <span data-i18n="card2Title">02 // Your Usual Setup</span>
+              <span class="summary-pill" id="setupSummaryPill">64 oz &bull; Fine Salt &bull; Avg &bull; 160&ndash;210 lb</span>
             </div>
-            <div class="pill-group cols-3" id="sweatPills">
-              <button type="button" class="pill-btn" data-val="500" data-i18n-html="sweatLow">Low<small>~500 mg/L</small></button>
-              <button type="button" class="pill-btn active" data-val="900" data-i18n-html="sweatAvg">Average<small>~900 mg/L</small></button>
-              <button type="button" class="pill-btn" data-val="1400" data-i18n-html="sweatSalty">Salty<small>~1,400 mg/L</small></button>
-            </div>
-            <div style="font-size:0.74rem; color:var(--ink-muted); margin-top:5px;" data-i18n-html="sweatCue">
-              Cue: White salt crust on hat/shirt or stinging eyes = <strong>Salty</strong>.
-            </div>
-          </div>
-
-          <!-- Jug / Bottle Size (6 quick pills + custom input) -->
-          <div class="control-group">
-            <div class="control-label-row">
-              <label class="control-label" data-i18n="jugSizeLabel">Jug / Bottle Size</label>
-            </div>
-            <div class="pill-group cols-6" id="jugSizePills">
-              <button type="button" class="pill-btn" data-val="16.9">16.9 oz</button>
-              <button type="button" class="pill-btn" data-val="24">24 oz</button>
-              <button type="button" class="pill-btn" data-val="32">32 oz</button>
-              <button type="button" class="pill-btn" data-val="40">40 oz</button>
-              <button type="button" class="pill-btn active" data-val="64">64 oz</button>
-              <button type="button" class="pill-btn" data-val="128">128 oz</button>
-            </div>
-            <div class="custom-jug-row">
-              <label class="control-label" for="customJugNum" style="font-size:0.78rem;" data-i18n="customJugLabel">Custom Container Size (8&ndash;256 oz)</label>
-              <div class="num-input-wrap">
-                <input type="number" id="customJugNum" min="8" max="256" step="0.1" value="64" />
-                <span class="num-unit">oz</span>
+            <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+          </summary>
+          <div class="details-body">
+            <!-- Body Size -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" data-i18n="bodySizeLabel">Body Size</label>
+              </div>
+              <div class="pill-group cols-3" id="bodySizePills">
+                <button type="button" class="pill-btn" data-val="light" data-i18n-html="bsLight">Light<small>&lt;160 lb</small></button>
+                <button type="button" class="pill-btn active" data-val="average" data-i18n-html="bsAvg">Average<small>160&ndash;210 lb</small></button>
+                <button type="button" class="pill-btn" data-val="large" data-i18n-html="bsLarge">Large<small>210+ lb</small></button>
               </div>
             </div>
-          </div>
 
-          <!-- Jug Strategy -->
-          <div class="control-group">
-            <div class="control-label-row">
-              <label class="control-label" data-i18n="jugStratLabel">Jug Mixing Strategy</label>
-            </div>
-            <div class="pill-group cols-2" id="jugStrategyPills">
-              <button type="button" class="pill-btn active" data-val="plain_first" data-i18n-html="stratPlain">Jug 1 Plain Base<small>+ Jug 2+ Salted</small></button>
-              <button type="button" class="pill-btn" data-val="all_salted" data-i18n-html="stratAll">Salt All Shift Jugs<small>Evenly Distributed</small></button>
-            </div>
-          </div>
-
-          <!-- Drink Formula -->
-          <div class="control-group">
-            <div class="control-label-row">
-              <label class="control-label" data-i18n="formulaLabel">Drink Formula</label>
-            </div>
-            <div class="pill-group cols-2" id="formulaPills">
-              <button type="button" class="pill-btn active" data-val="na_only" data-i18n-html="formNaOnly">Sodium-Only Jugs<small>Salt Only</small></button>
-              <button type="button" class="pill-btn" data-val="full_diy" data-i18n-html="formFullDiy">Full DIY Mix<small>Salt + Potassium</small></button>
-            </div>
-          </div>
-
-          <!-- Salt Type Selector -->
-          <div class="control-group">
-            <div class="control-label-row">
-              <label class="control-label" for="saltTypeSelect" data-i18n="saltTypeLabel">Salt Type (Kitchen Density)</label>
-            </div>
-            <select id="saltTypeSelect" class="select-input">
-              <option value="fine_sea" selected>Fine Table / Sea Salt (2,300 mg/tsp &bull; 6g)</option>
-              <option value="redmond">Redmond Real Salt (2,120 mg/tsp &bull; 5.6g)</option>
-              <option value="morton_kosher">Morton Kosher (1,920 mg/tsp &bull; 4.8g)</option>
-              <option value="diamond_kosher">Diamond Crystal Kosher (1,120 mg/tsp &bull; 2.8g)</option>
-            </select>
-          </div>
-
-          <!-- Potassium Source & Magnesium Malate (Shown only in Full DIY mode) -->
-          <div class="control-group" id="kSourceGroup" style="display:none;">
-            <div class="ratio-guide-box" data-i18n-html="ratioGuideBox">
-              <strong>ELECTROLYTE RATIO &amp; FORM GUIDE (Per 1,000 mg Na):</strong>
-              <ul>
-                <li><strong>Potassium (~200 mg K &bull; ~5:1 Na:K):</strong> Matches natural sweat loss; capped at 1,000 mg/day in jugs (sip &le;300&ndash;400 mg/hr). Normal meals cover the rest.</li>
-                <li><strong>Magnesium (~60 mg Mg &bull; ~16:3:1 Na:K:Mg, optional):</strong> Sweat loses only ~5&ndash;15 mg/L; capped at 200 mg/day in jugs.</li>
-                <li><strong>Best Form for Work Jugs:</strong> Use <strong>Magnesium Malate</strong> (gentle on GI, light tart flavor). Avoid <strong>Citrate or Oxide</strong> in work jugs (laxative/GI risk in heat); <strong>Glycinate</strong> can taste chalky or feel sluggish on shift &mdash; better taken at dinner or bedtime.</li>
-              </ul>
+            <!-- Workload Intensity -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" data-i18n="workloadLabel">Workload Intensity</label>
+              </div>
+              <div class="pill-group cols-3" id="workloadPills">
+                <button type="button" class="pill-btn" data-val="light" data-i18n-html="wlLight">Light<small>Inspect / Drive</small></button>
+                <button type="button" class="pill-btn active" data-val="moderate" data-i18n-html="wlMod">Moderate<small>Carpentry / Maint</small></button>
+                <button type="button" class="pill-btn" data-val="heavy" data-i18n-html="wlHeavy">Heavy<small>Roofing / Digging</small></button>
+              </div>
             </div>
 
-            <div class="control-label-row">
-              <label class="control-label" for="kSourceSelect" data-i18n="kSourceLabel">Potassium Source</label>
+            <!-- Sweat Salt Profile -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" data-i18n="sweatLabel">Sweat Salt Profile</label>
+              </div>
+              <div class="pill-group cols-3" id="sweatPills">
+                <button type="button" class="pill-btn" data-val="500" data-i18n-html="sweatLow">Low<small>~500 mg/L</small></button>
+                <button type="button" class="pill-btn active" data-val="900" data-i18n-html="sweatAvg">Average<small>~900 mg/L</small></button>
+                <button type="button" class="pill-btn" data-val="1400" data-i18n-html="sweatSalty">Salty<small>~1,400 mg/L</small></button>
+              </div>
+              <details class="mini-help">
+                <summary data-i18n="sweatCheckSummary">Not sure? 10-second check</summary>
+                <div class="mini-help-body" data-i18n-html="sweatCheckBody">
+                  <ul>
+                    <li><strong>Low (~500 mg/L):</strong> No white residue on dark hats or shirts even after soaking through them. Sweat tastes nearly like water and rarely stings eyes.</li>
+                    <li><strong>Average (~900 mg/L):</strong> Start here if unsure. Faint white streaks only on brutal shifts; mildly salty taste; occasional eye sting.</li>
+                    <li><strong>Salty (~1,400 mg/L):</strong> Chalky white salt rings/crust on dark hats, collars, or straps once dry; sweat stings eyes sharply; salty grit on skin/lips; prone to heat cramps.</li>
+                    <li><strong>Taste calibration:</strong> If a jug tastes unpleasantly salty mid-shift, drop one tier; if it tastes clean/refreshing and you still cramp or feel flat, bump up one tier.</li>
+                  </ul>
+                </div>
+              </details>
             </div>
-            <select id="kSourceSelect" class="select-input">
-              <option value="k_citrate" selected>Potassium Citrate (e.g., NOW) &mdash; 1,792 mg K/tsp (5.6 g)</option>
-              <option value="k_chloride">Potassium Chloride (NoSalt / Nu-Salt) &mdash; 2,600 mg K/tsp (5.2 g)</option>
-            </select>
 
-            <div style="margin-top:10px;">
-              <label class="toggle-row" style="margin-bottom:0;">
+            <!-- Jug / Bottle Size -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" data-i18n="jugSizeLabel">Jug / Bottle Size</label>
+              </div>
+              <div class="pill-group cols-6" id="jugSizePills">
+                <button type="button" class="pill-btn" data-val="16.9">16.9 oz</button>
+                <button type="button" class="pill-btn" data-val="24">24 oz</button>
+                <button type="button" class="pill-btn" data-val="32">32 oz</button>
+                <button type="button" class="pill-btn" data-val="40">40 oz</button>
+                <button type="button" class="pill-btn active" data-val="64">64 oz</button>
+                <button type="button" class="pill-btn" data-val="128">128 oz</button>
+              </div>
+              <div class="custom-jug-row">
+                <label class="control-label" for="customJugNum" style="font-size:0.78rem;" data-i18n="customJugLabel">Custom Container Size (8&ndash;256 oz)</label>
+                <div class="num-input-wrap">
+                  <input type="number" id="customJugNum" min="8" max="256" step="0.1" value="64" />
+                  <span class="num-unit">oz</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Jug Strategy -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" data-i18n="jugStratLabel">Jug Mixing Strategy</label>
+              </div>
+              <div class="pill-group cols-2" id="jugStrategyPills">
+                <button type="button" class="pill-btn active" data-val="plain_first" data-i18n-html="stratPlain">Jug 1 Plain Base<small>+ Jug 2+ Salted</small></button>
+                <button type="button" class="pill-btn" data-val="all_salted" data-i18n-html="stratAll">Salt All Shift Jugs<small>Evenly Distributed</small></button>
+              </div>
+            </div>
+
+            <!-- Drink Formula -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" data-i18n="formulaLabel">Drink Formula</label>
+              </div>
+              <div class="pill-group cols-2" id="formulaPills">
+                <button type="button" class="pill-btn active" data-val="na_only" data-i18n-html="formNaOnly">Sodium-Only Jugs<small>Salt Only</small></button>
+                <button type="button" class="pill-btn" data-val="full_diy" data-i18n-html="formFullDiy">Full DIY Mix<small>Salt + Potassium</small></button>
+              </div>
+            </div>
+
+            <!-- Salt Type Selector -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="saltTypeSelect" data-i18n="saltTypeLabel">Salt Type (Kitchen Density)</label>
+              </div>
+              <select id="saltTypeSelect" class="select-input">
+                <option value="fine_sea" selected>Fine Table / Sea Salt (2,300 mg/tsp &bull; 6g)</option>
+                <option value="redmond">Redmond Real Salt (2,120 mg/tsp &bull; 5.6g)</option>
+                <option value="morton_kosher">Morton Kosher (1,920 mg/tsp &bull; 4.8g)</option>
+                <option value="diamond_kosher">Diamond Crystal Kosher (1,120 mg/tsp &bull; 2.8g)</option>
+              </select>
+            </div>
+
+            <!-- Potassium Source & Magnesium Malate (Shown only in Full DIY mode) -->
+            <div class="control-group" id="kSourceGroup" style="display:none;">
+              <div class="ratio-guide-box" data-i18n-html="ratioGuideBox">
+                <strong>ELECTROLYTE RATIO &amp; FORM GUIDE (Per 1,000 mg Na):</strong>
+                <ul>
+                  <li><strong>Potassium (~200 mg K &bull; ~5:1 Na:K):</strong> Matches natural sweat loss; capped at 1,000 mg/day in jugs (sip &le;300&ndash;400 mg/hr). Normal meals cover the rest.</li>
+                  <li><strong>Magnesium (~60 mg Mg &bull; ~16:3:1 Na:K:Mg, optional):</strong> Sweat loses only ~5&ndash;15 mg/L; capped at 200 mg/day in jugs.</li>
+                  <li><strong>Best Form for Work Jugs:</strong> Use <strong>Magnesium Malate</strong> (gentle on GI, light tart flavor). Avoid <strong>Citrate or Oxide</strong> in work jugs (laxative/GI risk in heat); <strong>Glycinate</strong> can taste chalky or feel sluggish on shift &mdash; better taken at dinner or bedtime.</li>
+                </ul>
+              </div>
+
+              <div class="control-label-row">
+                <label class="control-label" for="kSourceSelect" data-i18n="kSourceLabel">Potassium Source</label>
+              </div>
+              <select id="kSourceSelect" class="select-input">
+                <option value="k_citrate" selected>Potassium Citrate (NOW &mdash; 1,792 mg K/tsp, 5.6g)</option>
+                <option value="k_chloride">Potassium Chloride (NoSalt / Nu-Salt &mdash; 2,600 mg K/tsp, 5.2g)</option>
+              </select>
+
+              <div style="margin-top:10px;">
+                <label class="toggle-row" style="margin-bottom:0;">
+                  <span>
+                    <span class="toggle-text" data-i18n="mgToggleLabel">+Add Magnesium Malate to Jugs (Optional)</span>
+                    <span class="toggle-sub" data-i18n="mgToggleSub">~60 mg elemental Mg per 1,000 mg Na (200 mg/day cap; 15% elem. powder: 675 mg Mg/tsp, 4.5 g/tsp)</span>
+                  </span>
+                  <span class="switch">
+                    <input type="checkbox" id="mgToggle" />
+                    <span class="slider-toggle"></span>
+                  </span>
+                </label>
+              </div>
+
+              <div class="inline-caution" data-i18n-html="kSafetyWarn">
+                <strong>POTASSIUM &amp; MINERAL SAFETY WARNING:</strong>
+                <ul>
+                  <li><strong>Dosing:</strong> Never swap Potassium Chloride (NoSalt/Nu-Salt) 1:1 with Potassium Citrate tsp measurements &mdash; it is ~45% more concentrated per tsp. Keep supplemental magnesium below the 350 mg/day UL.</li>
+                  <li><strong>Medical / Medications:</strong> Consult a clinician before supplementing potassium or magnesium if you have kidney disease, heart disease, or hypertension, or take ACE inhibitors, ARBs (e.g., losartan, telmisartan), or potassium-sparing diuretics (e.g., spironolactone, triamterene).</li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- Brand-Free Sports Drink Powder -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" data-i18n="sportsPowderLabel">Sports Drink Powder (Per Salted Jug)</label>
+              </div>
+              <div class="pill-group cols-4" id="sportsDrinkPills">
+                <button type="button" class="pill-btn active" data-val="none" data-i18n-html="spNone">None<small>0 mg Na</small></button>
+                <button type="button" class="pill-btn" data-val="light" data-i18n-html="spLight">Light Splash<small>~50 mg Na</small></button>
+                <button type="button" class="pill-btn" data-val="quarter" data-i18n-html="spQuarter">1/4 Strength<small>~215 mg Na</small></button>
+                <button type="button" class="pill-btn" data-val="half" data-i18n-html="spHalf">1/2 Strength<small>~425 mg Na</small></button>
+              </div>
+              <div class="helper-note" data-i18n="sportsPowderSub">Scaled to container size; sodium &amp; potassium are automatically deducted from your DIY salt/K.</div>
+            </div>
+
+            <!-- Off-Shift Water Reserve -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" data-i18n="offShiftReserveLabel">Off-Shift / After-Work Water Reserve</label>
+              </div>
+              <div class="pill-group cols-3" id="offShiftPills">
+                <button type="button" class="pill-btn" data-val="32" data-i18n-html="reserve32">32 oz<small>Light</small></button>
+                <button type="button" class="pill-btn active" data-val="48" data-i18n-html="reserve48">48 oz<small>Standard</small></button>
+                <button type="button" class="pill-btn" data-val="64" data-i18n-html="reserve64">64 oz<small>Heavy</small></button>
+              </div>
+              <div class="helper-note" data-i18n="offShiftReserveSub">Protected for morning, dinner &amp; evening &mdash; not erased by daytime coffee/sodas.</div>
+            </div>
+
+            <!-- Typical Meals — Diet Sodium Coverage -->
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" data-i18n="dietLabel">Typical Meals (Diet Sodium Coverage)</label>
+              </div>
+              <div class="pill-group cols-3" id="dietPills">
+                <button type="button" class="pill-btn" data-val="25" data-i18n-html="dietLow">Low-Salt Meals<small>25% meals</small></button>
+                <button type="button" class="pill-btn active" data-val="40" data-i18n-html="dietNorm">Normal Meals<small>40% meals</small></button>
+                <button type="button" class="pill-btn" data-val="55" data-i18n-html="dietSalty">Salty Meals<small>55% meals</small></button>
+              </div>
+            </div>
+
+            <!-- Creatine & Cool-Day Electrolytes -->
+            <div class="control-group">
+              <label class="toggle-row">
                 <span>
-                  <span class="toggle-text" data-i18n="mgToggleLabel">+Add Magnesium Malate to Jugs (Optional)</span>
-                  <span class="toggle-sub" data-i18n="mgToggleSub">~60 mg elemental Mg per 1,000 mg Na (200 mg/day cap; 15% elem. powder: 675 mg Mg/tsp, 4.5 g/tsp)</span>
+                  <span class="toggle-text" data-i18n="creatineLabel">Daily Creatine (5&ndash;10 g/day)</span>
+                  <span class="toggle-sub" data-i18n="creatineSub">Adds +16 oz to protected off-shift water reserve</span>
                 </span>
                 <span class="switch">
-                  <input type="checkbox" id="mgToggle" />
+                  <input type="checkbox" id="creatineToggle" />
+                  <span class="slider-toggle"></span>
+                </span>
+              </label>
+
+              <label class="toggle-row">
+                <span>
+                  <span class="toggle-text" data-i18n="forceCoolLabel">Include Shift Electrolytes on Cool Days (&lt;80&deg;F)</span>
+                  <span class="toggle-sub" data-i18n="forceCoolSub">OFF by default (meals cover cool-day sweat)</span>
+                </span>
+                <span class="switch">
+                  <input type="checkbox" id="forceCoolToggle" />
                   <span class="slider-toggle"></span>
                 </span>
               </label>
             </div>
 
-            <div class="inline-caution" data-i18n-html="kSafetyWarn">
-              <strong>POTASSIUM &amp; MINERAL SAFETY WARNING:</strong>
-              <ul>
-                <li><strong>Dosing:</strong> Never swap Potassium Chloride (NoSalt/Nu-Salt) 1:1 with Potassium Citrate tsp measurements &mdash; it is ~45% more concentrated per tsp. Keep supplemental magnesium below the 350 mg/day UL.</li>
-                <li><strong>Medical / Medications:</strong> Consult a clinician before supplementing potassium or magnesium if you have kidney disease, heart disease, or hypertension, or take ACE inhibitors, ARBs (e.g., losartan, telmisartan), or potassium-sparing diuretics (e.g., spironolactone, triamterene).</li>
-              </ul>
-            </div>
+            <!-- Bookmarkable Setup Link Button -->
+            <button type="button" class="action-btn blue" id="copySetupBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path></svg>
+              <span id="copySetupText">Copy My Setup Link</span>
+            </button>
           </div>
+        </details>
 
-          <!-- Optional Flavor -->
-          <div class="control-group">
-            <label class="toggle-row">
-              <span>
-                <span class="toggle-text" data-i18n="flavorLabel">+Light Flavor Powder per Salted Container</span>
-                <span class="toggle-sub" data-i18n="flavorSub">Scaled to container size (~1.5 tsp, ~45 mg Na &amp; ~$0.05 per 64 oz)</span>
-              </span>
-              <span class="switch">
-                <input type="checkbox" id="flavorToggle" />
-                <span class="slider-toggle"></span>
-              </span>
-            </label>
-          </div>
-        </section>
-
-        <!-- Card 3: Other Daily Beverages, Training & Cost Settings (Collapsible) -->
-        <details class="card" id="advancedDetails">
+        <!-- CARD 03: TYPICAL DAILY BEVERAGES (OPTIONAL — Collapsed by Default) -->
+        <details class="card" id="bevDetails">
           <summary>
-            <span data-i18n="card3Title">03 // Other Beverages, Training &amp; Cost</span>
+            <div class="summary-left">
+              <span data-i18n="card3Title">03 // Typical Daily Beverages (Optional)</span>
+              <span class="summary-pill" id="bevSummaryPill" style="display:none;"></span>
+            </div>
             <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
           </summary>
           <div class="details-body">
-            <!-- Sub-block A: Other Daily Beverages -->
-            <h3 class="sub-block-title" data-i18n="otherBevTitle">Other Daily Beverages (Optional)</h3>
             <div class="bev-list">
               <div class="bev-row">
                 <div class="bev-info">
                   <span class="bev-name" data-i18n="bevCoffeeName">Coffee / Tea (8 oz cups)</span>
-                  <span class="bev-meta" data-i18n="bevCoffeeMeta">+8 oz fluid &bull; ~95 mg caffeine</span>
+                  <span class="bev-meta" data-i18n="bevCoffeeMeta">+8 oz fluid &bull; ~95 mg caf</span>
                 </div>
                 <div class="num-input-wrap">
                   <input type="number" id="coffeeNum" min="0" max="12" step="1" value="0" />
@@ -1724,7 +1951,7 @@
               </div>
               <div class="bev-row">
                 <div class="bev-info">
-                  <span class="bev-name" data-i18n="bevAlcName">Beer / Alcohol (12 oz drinks)</span>
+                  <span class="bev-name" data-i18n="bevAlcName">Alcohol (Last Night / Typical Evening &mdash; 12 oz)</span>
                   <span class="bev-meta" data-i18n="bevAlcMeta">0 oz net fluid &bull; +6 oz dedicated plain recovery water</span>
                 </div>
                 <div class="num-input-wrap">
@@ -1734,98 +1961,20 @@
               </div>
             </div>
             <div class="bev-summary-strip" id="bevSummaryStrip"></div>
-
-            <!-- Sub-block B: Training, Creatine & Cost -->
-            <h3 class="sub-block-title" data-i18n="trainSubTitle">Training, Supplements &amp; Cost</h3>
-
-            <div class="control-group">
-              <div class="control-label-row">
-                <label class="control-label" data-i18n="offShiftReserveLabel">Off-Shift / After-Work Water Reserve</label>
-              </div>
-              <div class="pill-group cols-3" id="offShiftPills">
-                <button type="button" class="pill-btn" data-val="32" data-i18n-html="reserve32">32 oz<small>Light</small></button>
-                <button type="button" class="pill-btn active" data-val="48" data-i18n-html="reserve48">48 oz<small>Standard</small></button>
-                <button type="button" class="pill-btn" data-val="64" data-i18n-html="reserve64">64 oz<small>Heavy</small></button>
-              </div>
-              <div class="helper-note" data-i18n="offShiftReserveSub">Protected for morning, dinner &amp; evening &mdash; not erased by daytime coffee/sodas.</div>
-            </div>
-
-            <div class="control-group">
-              <div class="control-label-row">
-                <label class="control-label" data-i18n="liftLabel">Post-Shift Lifting / Workout</label>
-              </div>
-              <div class="pill-group cols-4" id="liftPills">
-                <button type="button" class="pill-btn active" data-val="0">0 min</button>
-                <button type="button" class="pill-btn" data-val="30">30 min</button>
-                <button type="button" class="pill-btn" data-val="45">45 min</button>
-                <button type="button" class="pill-btn" data-val="60">60 min</button>
-              </div>
-            </div>
-
-            <div class="control-group">
-              <label class="toggle-row">
-                <span>
-                  <span class="toggle-text" data-i18n="creatineLabel">Daily Creatine (5&ndash;10 g/day)</span>
-                  <span class="toggle-sub" data-i18n="creatineSub">Adds +16 oz daily baseline fluid</span>
-                </span>
-                <span class="switch">
-                  <input type="checkbox" id="creatineToggle" />
-                  <span class="slider-toggle"></span>
-                </span>
-              </label>
-            </div>
-
-            <div class="control-group">
-              <label class="toggle-row">
-                <span>
-                  <span class="toggle-text" data-i18n="forceCoolLabel">Include Shift Electrolytes on Cool Days (&lt;80&deg;F)</span>
-                  <span class="toggle-sub" data-i18n="forceCoolSub">OFF by default (meals cover cool-day sweat)</span>
-                </span>
-                <span class="switch">
-                  <input type="checkbox" id="forceCoolToggle" />
-                  <span class="slider-toggle"></span>
-                </span>
-              </label>
-            </div>
-
-            <div class="control-group">
-              <div class="control-label-row">
-                <label class="control-label" for="dietSlider" data-i18n="dietLabel">Diet Sodium Coverage</label>
-                <span class="mono" style="font-size:0.82rem; color:var(--blue); font-weight:800;" id="dietPctLabel">40% meals / 60% drinks</span>
-              </div>
-              <input type="range" id="dietSlider" min="20" max="60" step="5" value="40" />
-            </div>
-
-            <div class="inline-2col">
-              <div class="control-group" style="margin-bottom:0;">
-                <label class="control-label" for="workdaysNum" style="display:block; margin-bottom:5px;" data-i18n="workdaysLabel">Workdays / Mo</label>
-                <div class="num-input-wrap" style="width:100%; justify-content:space-between;">
-                  <input type="number" id="workdaysNum" min="1" max="31" value="22" style="width:100%; text-align:left;" />
-                  <span class="num-unit" data-i18n="unitDays">days</span>
-                </div>
-              </div>
-              <div class="control-group" style="margin-bottom:0;">
-                <label class="control-label" for="hotMonthsNum" style="display:block; margin-bottom:5px;" data-i18n="hotMonthsLabel">Hot Months / Yr</label>
-                <div class="num-input-wrap" style="width:100%; justify-content:space-between;">
-                  <input type="number" id="hotMonthsNum" min="1" max="12" value="6" style="width:100%; text-align:left;" />
-                  <span class="num-unit" data-i18n="unitMos">mos</span>
-                </div>
-              </div>
-            </div>
           </div>
         </details>
       </div>
 
-      <!-- RIGHT COLUMN: LIVE OUTPUT DASHBOARD -->
+      <!-- RIGHT COLUMN: LIVE OUTPUT DASHBOARD (TODAY'S 6 AM MIX) -->
       <div class="col-stack">
         <!-- Top Status Banner -->
         <section class="status-banner tier-high" id="statusBanner">
           <div class="status-top">
             <div>
-              <div class="hi-label" data-i18n="effHiLabel">Effective Heat Index</div>
+              <div class="hi-label" data-i18n="effHiLabel">Peak Effective Heat Index</div>
               <div class="hi-readout">
                 <span class="hi-value" id="effHiVal">--&deg;F</span>
-                <span class="mono" style="font-size:0.82rem; color:var(--ink-muted);" id="baseHiSub">Base --</span>
+                <span class="mono" style="font-size:0.8rem; color:var(--ink-muted);" id="baseHiSub">Base --</span>
               </div>
             </div>
             <span class="tier-badge badge-high" id="riskTierBadge">CALCULATING</span>
@@ -1843,7 +1992,6 @@
           </div>
 
           <!-- Dynamic Alerts -->
-          <div class="alert-box alert-amber" id="acclimAlert"></div>
           <div class="alert-box alert-red" id="hourlyCapAlert"></div>
           <div class="alert-box alert-red" id="dailyCapAlert"></div>
           <div class="alert-box alert-amber" id="highSodiumAlert"></div>
@@ -1909,65 +2057,100 @@
             <span class="mono" style="font-size:0.78rem; font-weight:800; color:var(--blue);" id="jugCountBadge">-- jugs</span>
           </div>
           <div class="jug-list" id="jugListContainer"></div>
-          <button type="button" class="action-btn" id="copyPlanBtn">
-            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
-            <span id="copyPlanText">Copy Shift Mix Plan</span>
-          </button>
+          <div class="btn-row-2">
+            <button type="button" class="action-btn" id="copyPlanBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+              <span id="copyPlanText">Copy Today's Mix Plan</span>
+            </button>
+            <button type="button" class="action-btn secondary" id="downloadTxtBtn">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
+              <span data-i18n="btnDownload">Download Today's .TXT</span>
+            </button>
+          </div>
         </section>
       </div>
     </div>
 
-    <!-- FULL-WIDTH BOTTOM SECTIONS -->
-    <div class="full-width-section">
-      <!-- DIY BULK MIX VS COMMERCIAL PACKETS -->
-      <section class="card output-panel" id="costSection">
-        <div class="card-header">
-          <h2 class="card-title" data-i18n="costCardTitle">DIY Bulk Mix vs. Commercial Electrolyte Cost</h2>
-          <span class="mono" style="font-size:0.76rem; color:var(--ink-muted);" id="costBasisLabel">Based on -- mg Na/day</span>
-        </div>
-
-        <div class="savings-banner" id="savingsBanner"></div>
-
-        <div id="costZeroNotice" style="display:none; padding:12px; background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-sm); text-align:center; color:var(--ink-muted); font-size:0.86rem; font-weight:600;" data-i18n="costZeroText">
-          $0.00 &mdash; Plain water, meals, and logged beverages cover today's shift.
-        </div>
-
-        <div id="costDataWrap">
-          <div class="table-wrap">
-            <table class="cost-table">
-              <thead>
-                <tr>
-                  <th data-i18n="colOption">Electrolyte Option</th>
-                  <th class="num-col" data-i18n="colPerShift">Cost / Shift</th>
-                  <th class="num-col" data-i18n="colMonthly">Monthly</th>
-                  <th class="num-col" id="seasonColHead">Seasonal (6 mo)</th>
-                </tr>
-              </thead>
-              <tbody id="costTableBody"></tbody>
-            </table>
-          </div>
-          <p class="cost-footnote" data-i18n="costFootnote">
-            Commercial costs are normalized to match your daily DIY drink sodium target (e.g., ~2 packs of Liquid I.V. or ~3 packs of DripDrop per 1,000 mg Na).
-          </p>
-          <div class="bar-chart" id="costBarChart"></div>
-        </div>
-      </section>
-
-      <!-- DIRECT PRINT & EXPORT CARD -->
-      <section class="card no-print">
+    <!-- FULL-WIDTH BOTTOM SECTIONS (no-print on screen) -->
+    <div class="full-width-section no-print">
+      <!-- SECTION A: 1-PAGE ALL-SEASON PRINTABLE VISOR / KITCHEN CHART CARD -->
+      <section class="card output-panel">
         <div class="export-card-inner">
-          <div>
-            <h2 class="card-title" style="margin-bottom:4px;" data-i18n="exportTitle">1-Page Printable Jobsite Heat &amp; Mix Cheat Sheet</h2>
-            <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);" data-i18n="exportSub">
-              Print a clean 1-page truck-visor reference or download your exact jug measurements as a plain text file.
+          <div style="max-width:720px;">
+            <h2 class="card-title" style="margin-bottom:4px;" data-i18n="visorTitle">1-Page All-Season Printable Visor &amp; Kitchen Chart</h2>
+            <p style="margin:0; font-size:0.84rem; color:var(--ink-muted);" data-i18n="visorSub">
+              Print once for the whole summer. Generates a 4-tier heat reference chart customized to your jug size, salt brand, body size, and active outdoor hours &mdash; plus heat-illness emergency protocols.
             </p>
           </div>
-          <div class="export-btn-row">
-            <button type="button" class="action-btn green" id="printCheatBtn" style="width:auto; margin-top:0;" data-i18n="btnPrint">Print 1-Page Cheat Sheet</button>
-            <button type="button" class="action-btn secondary" id="downloadTxtBtn" style="width:auto; margin-top:0;" data-i18n="btnDownload">Download .TXT Mix Plan</button>
-          </div>
+          <button type="button" class="action-btn green" id="printVisorBtn" style="width:auto;" data-i18n="btnPrintVisor">Print 1-Page Summer Visor Chart</button>
         </div>
       </section>
+
+      <!-- SECTION B: OPTIONAL DIY VS COMMERCIAL PACKET COST COMPARISON (Collapsed by Default) -->
+      <details class="card output-panel" id="costDetails">
+        <summary>
+          <div class="summary-left">
+            <span data-i18n="costDrawerTitle">Optional // Compare DIY Bulk vs. Commercial Packet Cost</span>
+            <span class="summary-pill green-pill" id="costSummaryPill">Est. Savings vs. LMNT</span>
+          </div>
+          <svg class="chevron" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg>
+        </summary>
+        <div class="details-body">
+          <!-- Workdays / Mo & Hot Months / Yr live strictly inside this drawer -->
+          <div class="inline-2col" style="margin-bottom:14px;">
+            <div class="control-group" style="margin-bottom:0;">
+              <label class="control-label" for="workdaysNum" style="display:block; margin-bottom:5px;" data-i18n="workdaysLabel">Workdays / Mo</label>
+              <div class="num-input-wrap" style="width:100%; justify-content:space-between;">
+                <input type="number" id="workdaysNum" min="1" max="31" value="22" style="width:100%; text-align:left;" />
+                <span class="num-unit" data-i18n="unitDays">days</span>
+              </div>
+            </div>
+            <div class="control-group" style="margin-bottom:0;">
+              <label class="control-label" for="hotMonthsNum" style="display:block; margin-bottom:5px;" data-i18n="hotMonthsLabel">Hot Months / Yr</label>
+              <div class="num-input-wrap" style="width:100%; justify-content:space-between;">
+                <input type="number" id="hotMonthsNum" min="1" max="12" value="6" style="width:100%; text-align:left;" />
+                <span class="num-unit" data-i18n="unitMos">mos</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Cool-day Preview Bar -->
+          <div class="cost-preview-bar" id="costPreviewBar">
+            <span id="costPreviewText"></span>
+            <button type="button" class="action-btn blue" id="toggleCostPreviewBtn" style="width:auto; padding:6px 12px; font-size:0.78rem;"></button>
+          </div>
+
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-wrap:wrap; gap:6px;">
+            <span class="mono" style="font-size:0.76rem; color:var(--ink-muted);" id="costBasisLabel">Based on -- mg Na/day</span>
+          </div>
+
+          <div class="savings-banner" id="savingsBanner"></div>
+
+          <div id="costZeroNotice" style="display:none; padding:12px; background:var(--bg-subtle); border:1px solid var(--border); border-radius:var(--radius-sm); text-align:center; color:var(--ink-muted); font-size:0.86rem; font-weight:600;" data-i18n="costZeroText">
+            $0.00 &mdash; Plain water, meals, and logged beverages cover today's shift.
+          </div>
+
+          <div id="costDataWrap">
+            <div class="table-wrap">
+              <table class="cost-table">
+                <thead>
+                  <tr>
+                    <th data-i18n="colOption">Electrolyte Option</th>
+                    <th class="num-col" data-i18n="colPerShift">Cost / Shift</th>
+                    <th class="num-col" data-i18n="colMonthly">Monthly</th>
+                    <th class="num-col" id="seasonColHead">Seasonal (6 mo)</th>
+                  </tr>
+                </thead>
+                <tbody id="costTableBody"></tbody>
+              </table>
+            </div>
+            <p class="cost-footnote" data-i18n="costFootnote">
+              Commercial costs are normalized to match your daily DIY drink sodium target (e.g., ~2 packs of Liquid I.V. or ~3 packs of DripDrop per 1,000 mg Na).
+            </p>
+            <div class="bar-chart" id="costBarChart"></div>
+          </div>
+        </div>
+      </details>
     </div>
 
     <!-- TWO-TIER NIOSH/CDC HEAT-ILLNESS CALLOUT (Visible on Screen & 1-Page Print) -->
@@ -1985,11 +2168,11 @@
       </div>
     </section>
 
-    <!-- EVIDENCE & MEDICAL DISCLAIMER FOOTER -->
+    <!-- EVIDENCE & MEDICAL DISCLAIMER FOOTER (Visible on Screen & 1-Page Print) -->
     <footer class="safety-footer" data-i18n-html="safetyFooter">
       <strong>Evidence &amp; Field Safety References:</strong>
       <ul>
-        <li><strong>NIOSH Heat Stress Hydration (Pub. 2017-126):</strong> Drink cool water at regular intervals in hot environments; never exceed <strong>48 oz (1.5 qt) per hour</strong> or <strong>12 quarts (384 oz) per day</strong> to prevent exertional hyponatremia. Avoid raw salt tablets.</li>
+        <li><strong>NIOSH Heat Stress Hydration (Pub. 2017-126):</strong> Drink cool water at regular intervals in hot environments; never exceed <strong>48 oz (1.5 qt) per hour</strong> or <strong>12 quarts (384 oz) per day</strong> to prevent exertional hyponatremia. Avoid raw salt tablets. Note: Brand-new or returning unacclimatized workers face higher heat-illness risk during their first 1&ndash;2 weeks in summer heat.</li>
         <li><strong>OSHA Water-Rest-Shade &amp; 2-Hour Rule:</strong> For shifts &ge; 2 hours in moderate-to-high heat (&ge;80&deg;F HI) or heavy labor, pair plain water with balanced electrolyte replacement and scheduled shade/cooling breaks.</li>
         <li><strong>NWS Heat Index Equation:</strong> Uses the National Weather Service Steadman/Rothfusz regression with radiant sunlight (+15&deg;F) and heavy PPE (+10&deg;F) adjustments.</li>
         <li><strong>Medical Disclaimer:</strong> This calculator provides educational field estimates only and is not medical advice. Consult a clinician before supplementing potassium, magnesium, or high-dose sodium if you have hypertension, kidney or heart disease, or take ACE inhibitors, ARBs (e.g., losartan, telmisartan), or potassium-sparing diuretics (e.g., spironolactone, triamterene).</li>
@@ -2005,7 +2188,7 @@
         <span class="sticky-val" id="stickyHi">--&deg;F</span>
       </div>
       <div class="sticky-stat">
-        <span class="sticky-lbl" data-i18n="stickyOzLbl">Intake</span>
+        <span class="sticky-lbl" data-i18n="stickyOzLbl">Avg Intake</span>
         <span class="sticky-val" style="color:#93c5fd;" id="stickyOz">-- oz/hr</span>
       </div>
       <div class="sticky-stat">
@@ -2019,55 +2202,71 @@
   <script>
     /* ==========================================================================
        EXTENSIBLE MULTI-LANGUAGE DICTIONARY (I18N: EN & ES)
-       Add new languages by dropping another locale object into I18N.
        ========================================================================== */
     const I18N = {
       en: {
         locale: "en-US",
-        pageTitle: "Outdoor-Work Hydration & Electrolyte Calculator (Daylight Edition v1.4)",
+        pageTitle: "Outdoor-Work Hydration & Electrolyte Calculator (Daylight Edition v2.0)",
         txtFilename: "Jobsite_Hydration_Mix_Plan.txt",
         tspUnit: "tsp",
         pinchLabel: "pinch (<1/8 tsp)",
         specTag: "NIOSH / OSHA FIELD HYDRATION SPEC",
-        specRev: "DAYLIGHT EDITION • v1.4",
+        specRev: "DAYLIGHT EDITION • v2.0",
         appTitle: "Outdoor-Work Hydration & Electrolyte Calculator",
-        appSubtitle: "Heat-stress fluid caps (48 oz/hr & 12 qt/day), sweat-rate sodium & potassium targets, exact jug-by-jug kitchen measurements, other daily beverages, and DIY bulk savings.",
+        appSubtitle: "10-second 6 AM daily mix prep using your bookmarked personal setup, plus a 1-page all-season printable visor & kitchen chart.",
 
-        // Presets
-        presetHotTitle: "Standard Hot Shift",
-        presetHotMeta: "88°F / 60% RH • Sun ON • Mod 8h",
-        presetJulyTitle: "Peak July Heat",
-        presetJulyMeta: "96°F / 65% RH • Heavy 10h • Full Na+K",
-        presetCoolTitle: "Cool / Mild Shift",
-        presetCoolMeta: "72°F / 50% RH • Sun OFF • Plain Base",
-        presetGymTitle: "Shift + Gym Stack",
-        presetGymMeta: "88°F • 45m Lift • Creatine • Redmond",
+        // Weather Shortcuts
+        wxCoolTitle: "Cool",
+        wxCoolMeta: "72°F / 50% RH • Sun OFF",
+        wxWarmTitle: "Warm",
+        wxWarmMeta: "84°F / 55% RH • Sun ON",
+        wxHotTitle: "Hot",
+        wxHotMeta: "92°F / 60% RH • Sun ON",
+        wxBrutalTitle: "Brutal",
+        wxBrutalMeta: "98°F / 65% RH • Sun ON",
 
         // Card 1
-        card1Title: "01 // Environmental Heat & Shift",
-        tempLabel: "Ambient Temperature",
-        rhLabel: "Relative Humidity",
+        card1Title: "01 // Today's Forecast & Shift",
+        tempLabel: "Expected Afternoon High",
+        tempHelper: "Use the 1–4 PM hourly forecast, not 6 AM morning air.",
+        rhLabel: "Expected Afternoon Humidity",
+        dayProfileLabel: "Day Profile",
+        dpMorning: "Morning Start<small>Full Day • ~92% ramp</small>",
+        dpPeak: "Peak Heat Only<small>10 AM+ • 100%</small>",
+        dpShort: { morning_ramp: "Morning ramp", peak_only: "Peak block" },
         sunLabel: "Direct Sunlight (+15°F Heat Index)",
         sunSub: "NWS full-sun radiant load adjustment",
         ppeLabel: "Heavy PPE / Non-Breathable Gear (+10°F)",
         ppeSub: "Tyvek, FR layers, chemical or heavy protective gear",
+        shiftLabel: "Hours Actively Outside",
+        shiftHelper: "Count only time working in heat — exclude A/C drive time & indoor breaks.",
+        unitHrs: "hrs",
+        liftLabel: "Post-Shift Lift Today?",
+
+        // Card 2
+        card2Title: "02 // Your Usual Setup",
+        bodySizeLabel: "Body Size",
+        bsLight: "Light<small>&lt;160 lb</small>",
+        bsAvg: "Average<small>160–210 lb</small>",
+        bsLarge: "Large<small>210+ lb</small>",
+        bsShort: { light: "<160 lb", average: "160–210 lb", large: "210+ lb" },
         workloadLabel: "Workload Intensity",
         wlLight: "Light<small>Inspect / Drive</small>",
         wlMod: "Moderate<small>Carpentry / Maint</small>",
         wlHeavy: "Heavy<small>Roofing / Digging</small>",
         wlNames: { light: "LIGHT", moderate: "MODERATE", heavy: "HEAVY" },
-        shiftLabel: "Shift Length",
-        unitHrs: "hrs",
-        acclimLabel: "Acclimatized to Heat?",
-        acclimSub: "Worked in similar heat for 7–14 consecutive days",
-
-        // Card 2
-        card2Title: "02 // Sweat Profile, Container & Mix",
         sweatLabel: "Sweat Salt Profile",
         sweatLow: "Low<small>~500 mg/L</small>",
         sweatAvg: "Average<small>~900 mg/L</small>",
         sweatSalty: "Salty<small>~1,400 mg/L</small>",
-        sweatCue: "Cue: White salt crust on hat/shirt or stinging eyes = <strong>Salty</strong>.",
+        sweatShort: { 500: "Low Na", 900: "Avg", 1400: "Salty" },
+        sweatCheckSummary: "Not sure? 10-second check",
+        sweatCheckBody: `<ul>
+            <li><strong>Low (~500 mg/L):</strong> No white residue on dark hats or shirts even after soaking through them. Sweat tastes nearly like water and rarely stings eyes.</li>
+            <li><strong>Average (~900 mg/L):</strong> Start here if unsure. Faint white streaks only on brutal shifts; mildly salty taste; occasional eye sting.</li>
+            <li><strong>Salty (~1,400 mg/L):</strong> Chalky white salt rings/crust on dark hats, collars, or straps once dry; sweat stings eyes sharply; salty grit on skin/lips; prone to heat cramps.</li>
+            <li><strong>Taste calibration:</strong> If a jug tastes unpleasantly salty mid-shift, drop one tier; if it tastes clean/refreshing and you still cramp or feel flat, bump up one tier.</li>
+          </ul>`,
         jugSizeLabel: "Jug / Bottle Size",
         customJugLabel: "Custom Container Size (8–256 oz)",
         jugStratLabel: "Jug Mixing Strategy",
@@ -2097,8 +2296,8 @@
         },
         kSourceLabel: "Potassium Source",
         kOpts: {
-          k_citrate: "Potassium Citrate (e.g., NOW) — 1,792 mg K/tsp (5.6 g)",
-          k_chloride: "Potassium Chloride (NoSalt / Nu-Salt) — 2,600 mg K/tsp (5.2 g)"
+          k_citrate: "Potassium Citrate (NOW — 1,792 mg K/tsp, 5.6g)",
+          k_chloride: "Potassium Chloride (NoSalt / Nu-Salt — 2,600 mg K/tsp, 5.2g)"
         },
         kNames: {
           k_citrate: "Potassium Citrate",
@@ -2119,47 +2318,53 @@
             <li><strong>Dosing:</strong> Never swap Potassium Chloride (NoSalt/Nu-Salt) 1:1 with Potassium Citrate tsp measurements &mdash; it is ~45% more concentrated per tsp. Keep supplemental magnesium below the 350 mg/day UL.</li>
             <li><strong>Medical / Medications:</strong> Consult a clinician before supplementing potassium or magnesium if you have kidney disease, heart disease, or hypertension, or take ACE inhibitors, ARBs (e.g., losartan, telmisartan), or potassium-sparing diuretics (e.g., spironolactone, triamterene).</li>
           </ul>`,
-        flavorLabel: "+Light Flavor Powder per Salted Container",
-        flavorSub: "Scaled to container size (~1.5 tsp, ~45 mg Na & ~$0.05 per 64 oz)",
+        sportsPowderLabel: "Sports Drink Powder (Per Salted Jug)",
+        spNone: "None<small>0 mg Na</small>",
+        spLight: "Light Splash<small>~50 mg Na</small>",
+        spQuarter: "1/4 Strength<small>~215 mg Na</small>",
+        spHalf: "1/2 Strength<small>~425 mg Na</small>",
+        spNames: { none: "None", light: "Light Splash", quarter: "1/4 Strength", half: "1/2 Strength" },
+        sportsPowderSub: "Scaled to container size; sodium & potassium are automatically deducted from your DIY salt/K.",
+        sportsPowderItemLbl: "Sports Drink Powder",
+        sportsPowderDetailFmt: (spoonStr, na, k) => `${spoonStr} (~${na} mg Na, ~${k} mg K)`,
+        coveredBySportsPowder: "0 tsp (covered by sports drink powder)",
+        offShiftReserveLabel: "Off-Shift / After-Work Water Reserve",
+        offShiftReserveSub: "Protected for morning, dinner & evening — not erased by daytime coffee/sodas.",
+        reserve32: "32 oz<small>Light</small>",
+        reserve48: "48 oz<small>Standard</small>",
+        reserve64: "64 oz<small>Heavy</small>",
+        dietLabel: "Typical Meals (Diet Sodium Coverage)",
+        dietLow: "Low-Salt Meals<small>25% meals</small>",
+        dietNorm: "Normal Meals<small>40% meals</small>",
+        dietSalty: "Salty Meals<small>55% meals</small>",
+        creatineLabel: "Daily Creatine (5–10 g/day)",
+        creatineSub: "Adds +16 oz to protected off-shift water reserve",
+        forceCoolLabel: "Include Shift Electrolytes on Cool Days (<80°F)",
+        forceCoolSub: "OFF by default (meals cover cool-day sweat)",
+        btnCopySetup: "Copy My Setup Link",
+        btnSetupCopied: "Setup Link Copied — Bookmark It!",
+        btnSetupFail: "Copy blocked — copy URL from address bar",
 
         // Card 3
-        card3Title: "03 // Other Beverages, Training & Cost",
-        otherBevTitle: "Other Daily Beverages (Optional)",
+        card3Title: "03 // Typical Daily Beverages (Optional)",
         bevCoffeeName: "Coffee / Tea (8 oz cups)",
-        bevCoffeeMeta: "+8 oz fluid • ~95 mg caffeine",
+        bevCoffeeMeta: "+8 oz fluid • ~95 mg caf",
         bevEnergyName: "Energy Drinks (16 oz cans)",
         bevEnergyMeta: "+16 oz fluid • ~160 mg caf • ~200 mg Na",
         bevSodaName: "Soda / Sweet Tea / Juice (12 oz)",
         bevSodaMeta: "+12 oz fluid • ~35 mg caf • ~45 mg Na",
         bevMilkName: "Milk — Dairy or Soy (8 oz glasses)",
         bevMilkMeta: "+8 oz fluid • ~100 mg Na • ~350 mg dietary K",
-        bevAlcName: "Beer / Alcohol (12 oz drinks)",
+        bevAlcName: "Alcohol (Last Night / Typical Evening — 12 oz)",
         bevAlcMeta: "0 oz net fluid • +6 oz dedicated plain recovery water",
         unitCups: "cups",
         unitCans: "cans",
         unitGl: "gl",
         unitDrk: "drk",
-        trainSubTitle: "Training, Supplements & Cost",
-        offShiftReserveLabel: "Off-Shift / After-Work Water Reserve",
-        offShiftReserveSub: "Protected for morning, dinner & evening — not erased by daytime coffee/sodas.",
-        reserve32: "32 oz<small>Light</small>",
-        reserve48: "48 oz<small>Standard</small>",
-        reserve64: "64 oz<small>Heavy</small>",
-        liftLabel: "Post-Shift Lifting / Workout",
-        creatineLabel: "Daily Creatine (5–10 g/day)",
-        creatineSub: "Adds +16 oz daily baseline fluid",
-        forceCoolLabel: "Include Shift Electrolytes on Cool Days (<80°F)",
-        forceCoolSub: "OFF by default (meals cover cool-day sweat)",
-        dietLabel: "Diet Sodium Coverage",
-        dietPctFmt: (d) => `${d}% meals / ${100 - d}% drinks`,
-        workdaysLabel: "Workdays / Mo",
-        hotMonthsLabel: "Hot Months / Yr",
-        unitDays: "days",
-        unitMos: "mos",
 
         // Dashboard
-        effHiLabel: "Effective Heat Index",
-        baseHiFmt: (v) => `Base ${v}°F`,
+        effHiLabel: "Peak Effective Heat Index",
+        baseHiFmt: (v, dp) => `Base ${v}°F • ${dp}`,
         containerPaceLabel: "Jug / Bottle Pace",
         sipCadenceLabel: "Sip Cadence",
         tiers: {
@@ -2177,11 +2382,10 @@
         paceEveryHrFmt: (u, h) => `1 ${u} every ~${h}h`,
         paceEveryHrMinFmt: (u, h, m) => `1 ${u} every ~${h}h ${m}m`,
         sipThirst: "Drink to baseline / thirst",
-        sipCappedZero: "Daily 384 oz fluid ceiling already reached by logged drinks",
-        sipEveryFmt: (m, cap) => `~8 oz every ${m} min${cap ? " (48 oz/hr ceiling)" : ""}`,
+        sipCappedZero: "Daily 384 oz ceiling reached by logged drinks",
+        sipEveryFmt: (m, cap) => `~8 oz every ${m} min${cap ? " (48 oz/hr cap)" : ""}`,
 
         // Alerts
-        alertAcclim: "<strong>NIOSH ACCLIMATIZATION WARNING:</strong> Unacclimatized worker. Follow NIOSH Rule of 20%: limit heat exposure to 20% on Day 1 and increase by no more than 20% each additional day.",
         alertOsha: "<strong>OSHA 2-HR ELECTROLYTE TRIGGER ACTIVE:</strong> Shift &ge; 2 hrs in heat/heavy labor &mdash; replace electrolytes alongside plain water to prevent hyponatremia.",
         alertHourlyCap: (raw, def) => `<strong>NIOSH 48 oz/hr HYPONATREMIA CAP ACTIVE:</strong> Modeled sweat rate (${raw} oz/hr) exceeds 48 oz/hr ceiling. Hourly deficit of <strong>${def} oz/hr</strong> &mdash; recover gradually post-shift with food.`,
         alertDailyCap: (raw, effShift, effHr) => `<strong>NIOSH 12 QT (384 oz/day) DAILY CAP ACTIVE:</strong> Uncapped demand (${raw} oz) exceeds safe 24-hour absorption. Shift fluid is capped to <strong>${effShift} oz</strong> (${effHr} oz/hr).`,
@@ -2221,7 +2425,7 @@
         jugPlainFill: (v) => `Jug 1 (Fill to ${v} oz) — Plain Water`,
         jugPlainPart: (n, v) => `Final Partial Jug ${n} (Fill to ${v} oz) — Plain Water`,
         jugPlainBevDesc: "Your logged beverages already cover today's shift drink sodium target; drink plain water on shift.",
-        jugPlainCoolDesc: "Cool/mild shift: plain water + normal meals cover your sodium needs. Toggle 'Include Shift Electrolytes on Cool Days' in Section 03 if you prefer salted jugs.",
+        jugPlainCoolDesc: "Cool/mild shift: plain water + normal meals cover your sodium needs. Toggle 'Include Shift Electrolytes on Cool Days' in Card 02 if you prefer salted jugs.",
         jugPlainShortDesc: "Plain water + normal meals cover today's shift.",
         jugPlainTopOff: "Top-off refill to hit your exact shift fluid target.",
         jugPlainBaseTitle: (sz) => `Jug 1 (${sz} oz) — Plain Water Base`,
@@ -2231,8 +2435,6 @@
         jugSaltedRange: (s, e, cnt, sz) => `Jugs ${s}–${e} (${cnt}x ${sz} oz) — Salted Heat Refill`,
         jugSaltedPart: (n, v) => `Final Partial Jug ${n} (Fill to ${v} oz) — Proportional Refill`,
         perContainerAdd: (v) => `Per ${v} oz container, add:`,
-        flavorPowderLbl: "Flavor Powder",
-        flavorIncludedFmt: (tspStr, mg) => `${tspStr} (~${mg} mg Na included)`,
         kSlowSipWarn: "Sip slowly &mdash; aim for &le;300&ndash;400 mg supplemental K/hr to prevent GI upset.",
         palatabilityWarn: "<strong>Palatability Note:</strong> Mix exceeds 55 mg Na/oz. Consider shifting part of your sodium target into salty meals or snacks to keep drinks easy to sip.",
         gymBottleTitle: (v, m) => `Post-Shift Gym Bottle (${v} oz • ${m}m Lift)`,
@@ -2248,13 +2450,27 @@
             : " Protected for morning, dinner, and evening.";
           return `Drink <strong>${tot} oz</strong> plain water off-shift (${parts.join(" ")}).${otherNote}`;
         },
-        btnCopy: "Copy Shift Mix Plan",
-        btnCopied: "Copied Shift Mix Plan!",
+        btnCopy: "Copy Today's Mix Plan",
+        btnCopied: "Copied Today's Mix Plan!",
         btnCopyFail: "Copy blocked — use Download .TXT",
+        btnDownload: "Download Today's .TXT",
 
-        // Cost Section
-        costCardTitle: "DIY Bulk Mix vs. Commercial Electrolyte Cost",
-        costBasisFmt: (na) => `Based on ${na} mg DIY Na/day`,
+        // Bottom Sections
+        visorTitle: "1-Page All-Season Printable Visor & Kitchen Chart",
+        visorSub: "Print once for the whole summer. Generates a 4-tier heat reference chart customized to your jug size, salt brand, body size, and active outdoor hours — plus heat-illness emergency protocols.",
+        btnPrintVisor: "Print 1-Page Summer Visor Chart",
+        costDrawerTitle: "Optional // Compare DIY Bulk vs. Commercial Packet Cost",
+        costTeaserSave: (amt) => `Saves ~$${amt}/season vs. LMNT`,
+        costTeaserZero: "Cool day ($0.00) — tap to preview 90°F summer",
+        workdaysLabel: "Workdays / Mo",
+        hotMonthsLabel: "Hot Months / Yr",
+        unitDays: "days",
+        unitMos: "mos",
+        costPreviewPrompt: "Today's forecast is Cool ($0.00). Want to see summer savings with your setup?",
+        costPreviewActive: "Previewing a standard 90°F / 60% RH (Sun ON) summer shift using your setup.",
+        btnPreviewSummer: "Preview at 90°F / 60% RH Summer Shift",
+        btnBackToday: "Back to Today's Forecast",
+        costBasisFmt: (na, isPrev) => `Based on ${na} mg DIY Na/day${isPrev ? " (90°F Summer Preview)" : ""}`,
         costZeroText: "$0.00 — Plain water, meals, and logged beverages cover today's shift.",
         colOption: "Electrolyte Option",
         colPerShift: "Cost / Shift",
@@ -2264,17 +2480,11 @@
         savingsFmt: (lmnt, liv) => `DIY Bulk Saves You <span class="mono">$${lmnt}/season</span> vs. LMNT and <span class="mono">$${liv}/season</span> vs. Liquid I.V.`,
         costFootnote: "Commercial costs are normalized to match your daily DIY drink sodium target (e.g., ~2 packs of Liquid I.V. or ~3 packs of DripDrop per 1,000 mg Na).",
 
-        // Export & Sticky
-        exportTitle: "1-Page Printable Jobsite Heat & Mix Cheat Sheet",
-        exportSub: "Print a clean 1-page truck-visor reference or download your exact jug measurements as a plain text file.",
-        btnPrint: "Print 1-Page Cheat Sheet",
-        btnDownload: "Download .TXT Mix Plan",
+        // Sticky & Bev Summary
         stickyHiLbl: "Eff HI",
-        stickyOzLbl: "Intake",
+        stickyOzLbl: "Avg Intake",
         stickySaltLbl: "Salt / Jug",
         stickyJump: "View Plan ↓",
-
-        // Bev Summary & Logs
         bevStripFluid: (v) => `Other Fluid: +${v} oz`,
         bevStripCaf: (v) => `Caffeine: ~${v} mg`,
         bevStripNa: (v) => `Bev Na Credited: ${v} mg`,
@@ -2282,21 +2492,29 @@
         bevStripAlc: (v) => `Alcohol Water Penalty: +${v} oz`,
         bevNamesShort: { coffee: "Coffee/Tea", energy: "Energy", soda: "Soda/Juice", milk: "Milk", alc: "Alcohol" },
 
-        // Print & TXT
+        // Print-Only 4-Tier All-Season Visor Matrix
+        printMatrixTitle: "ALL-SEASON JOBSITE HYDRATION & MIX CHART (v2.0)",
+        printLookupRule: "HOW TO USE: Check your weather app's afternoon \"Feels Like\" temp &rarr; add +15&deg;F for direct sun (+10&deg;F for heavy PPE) &rarr; match the Effective Heat Index row below.",
+        printColTier: "Heat Tier (Eff. HI)",
+        printColFluid: "Shift Fluid & Pace",
+        printColRecipe: "Exact Jug-by-Jug Mix Recipe",
+        printColSip: "Sip Cadence & Off-Shift",
+        matrixTiers: [
+          { name: "COOL", range: "<80°F Eff. HI", effHI: 72 },
+          { name: "WARM", range: "80–90°F Eff. HI", effHI: 86 },
+          { name: "HOT", range: "91–103°F Eff. HI", effHI: 98 },
+          { name: "EXTREME", range: ">103°F Eff. HI", effHI: 114 }
+        ],
+        printCapNote48: "48 oz/hr cap active",
+        printCapNote384: "384 oz/day cap active",
+        printStripCaps: "NIOSH SAFETY CAPS: Never exceed 48 oz (1.5 qt)/hr or 384 oz (12 qt)/day.",
+        printStripGymDefault: (saltName) => `Post-Shift Lift: +24 oz &amp; 1/4 tsp ${saltName} per hour of lifting.`,
+        printStripGymActive: (vol, mins, tspStr, g, saltName) => `Post-Shift Lift (${mins}m): ${vol} oz bottle + ${tspStr} (${g} g) ${saltName}.`,
+
+        // TXT Export
         onLabel: "ON",
         offLabel: "OFF",
-        printHeaderFmt: (c, sunStr, ppeStr, bevStr, saveStr) =>
-          `<strong>SHIFT CONDITIONS:</strong> ${c.T}&deg;F, ${c.RH}% RH | Sun: ${sunStr} | PPE: ${ppeStr} | ` +
-          `Workload: ${I18N.en.wlNames[state.workload]} (${c.shiftHrs}h) | Sweat: ${state.sweatNaConc} mg/L | ` +
-          `Jug: ${formatOz(c.jugSize)} oz | Salt: ${I18N.en.saltNames[state.saltType]}` +
-          (state.formula === "full_diy" ? ` + ${I18N.en.kNames[state.kSource]}` : "") +
-          (c.drinkMgTarget > 0 ? ` + Mg Malate (${c.drinkMgTarget} mg)` : "") +
-          ` | Off-Shift Reserve: ${c.protectedOffShiftOz} oz` + bevStr +
-          `<br/><strong>${saveStr}</strong>`,
-        printOtherBevPrefix: " | Other Bev: ",
-        printSaveFmt: (save, mos, days) => `DIY Seasonal Savings: $${save} vs. LMNT (${mos} mos @ ${days} d/mo)`,
-        printSaveZero: "DIY Cost: $0.00 (Plain water & meals)",
-        txtTitle: "OUTDOOR-WORK HYDRATION & ELECTROLYTE PLAN (v1.4)",
+        txtTitle: "OUTDOOR-WORK HYDRATION & ELECTROLYTE PLAN (v2.0)",
         txtTargets: "DAILY TARGETS:",
         txtPlainWater: "Plain water",
 
@@ -2307,7 +2525,7 @@
           Confusion, slurred speech, disorientation, fainting, seizures, or collapse. <strong>Exertional heat stroke frequently occurs while a worker is STILL sweating heavily &mdash; never wait for hot, dry skin.</strong> Cool aggressively right away (cold-water immersion/dousing, ice packs to neck/armpits/groin, active fanning) while waiting for EMS.`,
         safetyFooter: `<strong>Evidence &amp; Field Safety References:</strong>
           <ul>
-            <li><strong>NIOSH Heat Stress Hydration (Pub. 2017-126):</strong> Drink cool water at regular intervals in hot environments; never exceed <strong>48 oz (1.5 qt) per hour</strong> or <strong>12 quarts (384 oz) per day</strong> to prevent exertional hyponatremia. Avoid raw salt tablets.</li>
+            <li><strong>NIOSH Heat Stress Hydration (Pub. 2017-126):</strong> Drink cool water at regular intervals in hot environments; never exceed <strong>48 oz (1.5 qt) per hour</strong> or <strong>12 quarts (384 oz) per day</strong> to prevent exertional hyponatremia. Avoid raw salt tablets. Note: Brand-new or returning unacclimatized workers face higher heat-illness risk during their first 1&ndash;2 weeks in summer heat.</li>
             <li><strong>OSHA Water-Rest-Shade &amp; 2-Hour Rule:</strong> For shifts &ge; 2 hours in moderate-to-high heat (&ge;80&deg;F HI) or heavy labor, pair plain water with balanced electrolyte replacement and scheduled shade/cooling breaks.</li>
             <li><strong>NWS Heat Index Equation:</strong> Uses the National Weather Service Steadman/Rothfusz regression with radiant sunlight (+15&deg;F) and heavy PPE (+10&deg;F) adjustments.</li>
             <li><strong>Medical Disclaimer:</strong> This calculator provides educational field estimates only and is not medical advice. Consult a clinician before supplementing potassium, magnesium, or high-dose sodium if you have hypertension, kidney or heart disease, or take ACE inhibitors, ARBs (e.g., losartan, telmisartan), or potassium-sparing diuretics (e.g., spironolactone, triamterene).</li>
@@ -2316,50 +2534,67 @@
 
       es: {
         locale: "es-US",
-        pageTitle: "Calculadora de Hidratación y Electrolitos para Trabajo Exterior (v1.4)",
+        pageTitle: "Calculadora de Hidratación y Electrolitos para Trabajo Exterior (v2.0)",
         txtFilename: "Plan_Hidratacion_Obra.txt",
         tspUnit: "cdta",
         pinchLabel: "pizca (<1/8 cdta)",
         specTag: "ESPEC. HIDRATACIÓN NIOSH / OSHA",
-        specRev: "EDICIÓN DIURNA • v1.4",
+        specRev: "EDICIÓN DIURNA • v2.0",
         appTitle: "Calculadora de Hidratación y Electrolitos para Trabajo Exterior",
-        appSubtitle: "Límites de líquido por calor (48 oz/hr y 12 qt/día), metas de sodio y potasio según sudoración, medidas exactas de cocina por termo, otras bebidas diarias y ahorro casero.",
+        appSubtitle: "Preparación rápida a las 6 AM usando tu configuración guardada, más una hoja imprimible de 1 página para toda la temporada.",
 
-        // Presets
-        presetHotTitle: "Turno Caluroso Estándar",
-        presetHotMeta: "88°F / 60% HR • Sol SÍ • Mod 8h",
-        presetJulyTitle: "Calor Extremo de Julio",
-        presetJulyMeta: "96°F / 65% HR • Pesado 10h • Na+K",
-        presetCoolTitle: "Turno Fresco / Templado",
-        presetCoolMeta: "72°F / 50% HR • Sol NO • Agua sola",
-        presetGymTitle: "Turno + Gimnasio",
-        presetGymMeta: "88°F • 45m Pesas • Creatina • Redmond",
+        // Weather Shortcuts
+        wxCoolTitle: "Fresco",
+        wxCoolMeta: "72°F / 50% HR • Sol NO",
+        wxWarmTitle: "Templado",
+        wxWarmMeta: "84°F / 55% HR • Sol SÍ",
+        wxHotTitle: "Caluroso",
+        wxHotMeta: "92°F / 60% HR • Sol SÍ",
+        wxBrutalTitle: "Extremo",
+        wxBrutalMeta: "98°F / 65% HR • Sol SÍ",
 
         // Card 1
-        card1Title: "01 // Calor Ambiental y Turno",
-        tempLabel: "Temperatura Ambiente",
-        rhLabel: "Humedad Relativa",
+        card1Title: "01 // Pronóstico y Turno de Hoy",
+        tempLabel: "Máxima Esperada en la Tarde",
+        tempHelper: "Usa el pronóstico de 1–4 PM, no el aire fresco de las 6 AM.",
+        rhLabel: "Humedad Esperada en la Tarde",
+        dayProfileLabel: "Perfil del Día",
+        dpMorning: "Inicio Mañana<small>Día Completo • ~92%</small>",
+        dpPeak: "Solo Calor Pico<small>10 AM+ • 100%</small>",
+        dpShort: { morning_ramp: "Rampa mañana", peak_only: "Bloque pico" },
         sunLabel: "Sol Directo (+15°F Índice de Calor)",
         sunSub: "Ajuste NWS por radiación solar directa",
         ppeLabel: "EPP Pesado / Ropa No Transpirable (+10°F)",
         ppeSub: "Tyvek, ropa ignífuga (FR), equipo químico o pesado",
+        shiftLabel: "Horas Activas al Exterior",
+        shiftHelper: "Cuenta solo el tiempo trabajando en el calor — excluye manejo con A/C y descansos bajo techo.",
+        unitHrs: "hrs",
+        liftLabel: "¿Pesas / Gym Hoy Post-Turno?",
+
+        // Card 2
+        card2Title: "02 // Tu Configuración Habitual",
+        bodySizeLabel: "Tamaño Corporal",
+        bsLight: "Ligero<small>&lt;160 lb</small>",
+        bsAvg: "Promedio<small>160–210 lb</small>",
+        bsLarge: "Grande<small>210+ lb</small>",
+        bsShort: { light: "<160 lb", average: "160–210 lb", large: "210+ lb" },
         workloadLabel: "Intensidad del Trabajo",
         wlLight: "Ligero<small>Inspección / Manejar</small>",
         wlMod: "Moderado<small>Carpintería / Mant.</small>",
         wlHeavy: "Pesado<small>Techo / Excavación</small>",
         wlNames: { light: "LIGERO", moderate: "MODERADO", heavy: "PESADO" },
-        shiftLabel: "Duración del Turno",
-        unitHrs: "hrs",
-        acclimLabel: "¿Aclimatado al Calor?",
-        acclimSub: "Trabajó en calor similar 7–14 días seguidos",
-
-        // Card 2
-        card2Title: "02 // Perfil de Sudor, Termo y Mezcla",
         sweatLabel: "Nivel de Sal en el Sudor",
         sweatLow: "Bajo<small>~500 mg/L</small>",
         sweatAvg: "Promedio<small>~900 mg/L</small>",
         sweatSalty: "Salado<small>~1,400 mg/L</small>",
-        sweatCue: "Señal: Manchas blancas de sal en gorra/camisa o ardor en ojos = <strong>Salado</strong>.",
+        sweatShort: { 500: "Sal Baja", 900: "Prom.", 1400: "Salado" },
+        sweatCheckSummary: "¿No estás seguro? Prueba de 10 segundos",
+        sweatCheckBody: `<ul>
+            <li><strong>Bajo (~500 mg/L):</strong> Sin manchas blancas en gorras o camisas oscuras aunque las empapes. El sudor sabe casi a agua y rara vez arde en los ojos.</li>
+            <li><strong>Promedio (~900 mg/L):</strong> Empieza aqu&iacute; si no est&aacute;s seguro. Rayas blancas leves solo en turnos brutales; sabor ligeramente salado; ardor ocasional en ojos.</li>
+            <li><strong>Salado (~1,400 mg/L):</strong> Aros o costra blanca de sal en gorras, cuellos o correas oscuras al secarse; el sudor arde fuerte en los ojos; textura salada en piel/labios; propenso a calambres.</li>
+            <li><strong>Calibraci&oacute;n por sabor:</strong> Si el termo te sabe demasiado salado a mitad del turno, baja un nivel; si sabe limpio y refrescante pero sigues con calambres o sin energ&iacute;a, sube un nivel.</li>
+          </ul>`,
         jugSizeLabel: "Tamaño de Termo / Botella",
         customJugLabel: "Tamaño Personalizado (8–256 oz)",
         jugStratLabel: "Estrategia de Mezcla",
@@ -2389,8 +2624,8 @@
         },
         kSourceLabel: "Fuente de Potasio",
         kOpts: {
-          k_citrate: "Citrato de Potasio (p. ej., NOW) — 1,792 mg K/cdta (5.6 g)",
-          k_chloride: "Cloruro de Potasio (NoSalt / Nu-Salt) — 2,600 mg K/cdta (5.2 g)"
+          k_citrate: "Citrato de Potasio (NOW — 1,792 mg K/cdta, 5.6g)",
+          k_chloride: "Cloruro de Potasio (NoSalt / Nu-Salt — 2,600 mg K/cdta, 5.2g)"
         },
         kNames: {
           k_citrate: "Citrato de Potasio",
@@ -2411,47 +2646,53 @@
             <li><strong>Dosis:</strong> Nunca sustituyas Cloruro de Potasio (NoSalt/Nu-Salt) 1:1 usando las cucharaditas de Citrato de Potasio &mdash; es ~45% m&aacute;s concentrado por cdta. Mant&eacute;n el magnesio suplementario debajo del l&iacute;mite de 350 mg/d&iacute;a.</li>
             <li><strong>M&eacute;dico / Medicamentos:</strong> Consulta a un m&eacute;dico antes de suplementar potasio o magnesio si tienes enfermedad renal, enfermedad card&iacute;aca o hipertensi&oacute;n, o si tomas inhibidores de la ECA, ARA-II (p. ej., losart&aacute;n, telmisart&aacute;n) o diur&eacute;ticos ahorradores de potasio (p. ej., espironolactona, triamtereno).</li>
           </ul>`,
-        flavorLabel: "+Polvo de Sabor Ligero por Termo Salado",
-        flavorSub: "Ajustado al tamaño (~1.5 cdta, ~45 mg Na y ~$0.05 por 64 oz)",
+        sportsPowderLabel: "Polvo de Bebida Deportiva (Por Termo Salado)",
+        spNone: "Ninguno<small>0 mg Na</small>",
+        spLight: "Toque Ligero<small>~50 mg Na</small>",
+        spQuarter: "1/4 Fuerza<small>~215 mg Na</small>",
+        spHalf: "1/2 Fuerza<small>~425 mg Na</small>",
+        spNames: { none: "Ninguno", light: "Toque Ligero", quarter: "1/4 Fuerza", half: "1/2 Fuerza" },
+        sportsPowderSub: "Ajustado al tamaño del envase; el sodio y potasio se descuentan automáticamente de tu sal/K casera.",
+        sportsPowderItemLbl: "Polvo de Bebida Deportiva",
+        sportsPowderDetailFmt: (spoonStr, na, k) => `${spoonStr} (~${na} mg Na, ~${k} mg K)`,
+        coveredBySportsPowder: "0 cdta (cubierto por polvo deportivo)",
+        offShiftReserveLabel: "Reserva de Agua Fuera de Turno",
+        offShiftReserveSub: "Protegida para mañana, cena y noche — no la borran cafés ni refrescos.",
+        reserve32: "32 oz<small>Ligera</small>",
+        reserve48: "48 oz<small>Estándar</small>",
+        reserve64: "64 oz<small>Alta</small>",
+        dietLabel: "Comidas Típicas (Cobertura de Sodio)",
+        dietLow: "Poca Sal<small>25% comidas</small>",
+        dietNorm: "Normales<small>40% comidas</small>",
+        dietSalty: "Saladas<small>55% comidas</small>",
+        creatineLabel: "Creatina Diaria (5–10 g/día)",
+        creatineSub: "Agrega +16 oz a tu reserva de agua fuera de turno",
+        forceCoolLabel: "Incluir Electrolitos en Días Frescos (<80°F)",
+        forceCoolSub: "Apagado por defecto (las comidas cubren sudor ligero)",
+        btnCopySetup: "Copiar Mi Enlace de Configuración",
+        btnSetupCopied: "¡Enlace Copiado — Guárdalo en Favoritos!",
+        btnSetupFail: "Copia bloqueada — copia el URL arriba",
 
         // Card 3
-        card3Title: "03 // Otras Bebidas, Entrenamiento y Costo",
-        otherBevTitle: "Otras Bebidas Diarias (Opcional)",
+        card3Title: "03 // Otras Bebidas Típicas (Opcional)",
         bevCoffeeName: "Café / Té (tazas de 8 oz)",
-        bevCoffeeMeta: "+8 oz líquido • ~95 mg cafeína",
+        bevCoffeeMeta: "+8 oz líquido • ~95 mg caf",
         bevEnergyName: "Bebidas Energéticas (latas 16 oz)",
         bevEnergyMeta: "+16 oz líquido • ~160 mg caf • ~200 mg Na",
         bevSodaName: "Refresco / Té Dulce / Jugo (12 oz)",
         bevSodaMeta: "+12 oz líquido • ~35 mg caf • ~45 mg Na",
         bevMilkName: "Leche — Vaca o Soya (vasos 8 oz)",
         bevMilkMeta: "+8 oz líquido • ~100 mg Na • ~350 mg K dietético",
-        bevAlcName: "Cerveza / Alcohol (bebidas 12 oz)",
+        bevAlcName: "Alcohol (Anoche / Tarde Típica — 12 oz)",
         bevAlcMeta: "0 oz neto • +6 oz agua pura extra de recuperación",
         unitCups: "tz",
         unitCans: "lat",
         unitGl: "vas",
         unitDrk: "beb",
-        trainSubTitle: "Entrenamiento, Suplementos y Costo",
-        offShiftReserveLabel: "Reserva de Agua Fuera de Turno",
-        offShiftReserveSub: "Protegida para mañana, cena y noche — no la borran cafés ni refrescos.",
-        reserve32: "32 oz<small>Ligera</small>",
-        reserve48: "48 oz<small>Estándar</small>",
-        reserve64: "64 oz<small>Alta</small>",
-        liftLabel: "Pesas / Entrenamiento Post-Turno",
-        creatineLabel: "Creatina Diaria (5–10 g/día)",
-        creatineSub: "Agrega +16 oz de agua base diaria",
-        forceCoolLabel: "Incluir Electrolitos en Días Frescos (<80°F)",
-        forceCoolSub: "Apagado por defecto (las comidas cubren sudor ligero)",
-        dietLabel: "Cobertura de Sodio en Comidas",
-        dietPctFmt: (d) => `${d}% comidas / ${100 - d}% bebidas`,
-        workdaysLabel: "Días Lab. / Mes",
-        hotMonthsLabel: "Meses Calor / Año",
-        unitDays: "días",
-        unitMos: "mes",
 
         // Dashboard
-        effHiLabel: "Índice de Calor Efectivo",
-        baseHiFmt: (v) => `Base ${v}°F`,
+        effHiLabel: "Índice de Calor Efectivo Pico",
+        baseHiFmt: (v, dp) => `Base ${v}°F • ${dp}`,
         containerPaceLabel: "Ritmo por Termo / Botella",
         sipCadenceLabel: "Ritmo de Hidratación",
         tiers: {
@@ -2469,11 +2710,10 @@
         paceEveryHrFmt: (u, h) => `1 ${u} cada ~${h}h`,
         paceEveryHrMinFmt: (u, h, m) => `1 ${u} cada ~${h}h ${m}m`,
         sipThirst: "Beber según base / sed",
-        sipCappedZero: "El límite diario de 384 oz ya se cubrió con bebidas registradas",
+        sipCappedZero: "El tope diario de 384 oz ya se cubrió con bebidas registradas",
         sipEveryFmt: (m, cap) => `~8 oz cada ${m} min${cap ? " (tope 48 oz/hr)" : ""}`,
 
         // Alerts
-        alertAcclim: "<strong>ADVERTENCIA DE ACLIMATACIÓN NIOSH:</strong> Trabajador no aclimatado. Sigue la Regla del 20% de NIOSH: limita la exposición al calor al 20% el Día 1 y sube máximo 20% por día.",
         alertOsha: "<strong>REGLA OSHA DE 2 HORAS ACTIVA:</strong> Turno &ge; 2 hrs con calor o trabajo pesado &mdash; repón electrolitos junto con agua pura para evitar hiponatremia.",
         alertHourlyCap: (raw, def) => `<strong>TOPE NIOSH 48 oz/hr POR HIPONATREMIA ACTIVO:</strong> Sudoración estimada (${raw} oz/hr) supera el tope de 48 oz/hr. Déficit de <strong>${def} oz/hr</strong> &mdash; recupéralo gradualmente después del turno con comida.`,
         alertDailyCap: (raw, effShift, effHr) => `<strong>TOPE DIARIO NIOSH 12 QT (384 oz/día) ACTIVO:</strong> La demanda (${raw} oz) supera la absorción segura en 24h. El líquido del turno se limita a <strong>${effShift} oz</strong> (${effHr} oz/hr).`,
@@ -2513,7 +2753,7 @@
         jugPlainFill: (v) => `Termo 1 (Llenar a ${v} oz) — Agua Pura`,
         jugPlainPart: (n, v) => `Último Termo Parcial ${n} (Llenar a ${v} oz) — Agua Pura`,
         jugPlainBevDesc: "Tus bebidas registradas ya cubren la meta de sodio del turno; toma agua pura durante el trabajo.",
-        jugPlainCoolDesc: "Turno fresco/templado: agua pura y comidas normales cubren tu sodio. Activa 'Incluir Electrolitos en Días Frescos' en la Sección 03 si prefieres salar.",
+        jugPlainCoolDesc: "Turno fresco/templado: agua pura y comidas normales cubren tu sodio. Activa 'Incluir Electrolitos en Días Frescos' en la Tarjeta 02 si prefieres salar.",
         jugPlainShortDesc: "Agua pura y comidas normales cubren el turno de hoy.",
         jugPlainTopOff: "Relleno final para completar tu meta exacta del turno.",
         jugPlainBaseTitle: (sz) => `Termo 1 (${sz} oz) — Base de Agua Pura`,
@@ -2523,8 +2763,6 @@
         jugSaltedRange: (s, e, cnt, sz) => `Termos ${s}–${e} (${cnt}x ${sz} oz) — Recarga Salada`,
         jugSaltedPart: (n, v) => `Último Termo Parcial ${n} (Llenar a ${v} oz) — Recarga Proporcional`,
         perContainerAdd: (v) => `Por cada envase de ${v} oz, agrega:`,
-        flavorPowderLbl: "Polvo de Sabor",
-        flavorIncludedFmt: (tspStr, mg) => `${tspStr} (~${mg} mg Na incluidos)`,
         kSlowSipWarn: "Bebe despacio &mdash; apunta a &le;300&ndash;400 mg de potasio suplementario/hr para evitar malestar estomacal.",
         palatabilityWarn: "<strong>Nota de Sabor:</strong> La mezcla supera 55 mg Na/oz. Considera pasar parte del sodio a comidas o botanas saladas para beberlo más fácil.",
         gymBottleTitle: (v, m) => `Botella de Gimnasio (${v} oz • ${m}m Pesas)`,
@@ -2540,13 +2778,27 @@
             : " Protegida para mañana, cena y noche.";
           return `Toma <strong>${tot} oz</strong> de agua pura fuera de turno (${parts.join(" ")}).${otherNote}`;
         },
-        btnCopy: "Copiar Plan de Mezcla",
-        btnCopied: "¡Plan Copiado!",
+        btnCopy: "Copiar Plan de Hoy",
+        btnCopied: "¡Plan de Hoy Copiado!",
         btnCopyFail: "Copia bloqueada — usa Descargar .TXT",
+        btnDownload: "Descargar .TXT de Hoy",
 
-        // Cost Section
-        costCardTitle: "Costo Mezcla Casera vs. Sobres Comerciales",
-        costBasisFmt: (na) => `Basado en ${na} mg Na casero/día`,
+        // Bottom Sections
+        visorTitle: "Hoja Imprimible de 1 Página para Toda la Temporada",
+        visorSub: "Imprímela una vez para todo el verano. Genera una tabla de 4 niveles de calor personalizada a tu termo, tipo de sal, tamaño corporal y horas activas al exterior — más protocolos de emergencia.",
+        btnPrintVisor: "Imprimir Tabla de Verano (1 Página)",
+        costDrawerTitle: "Opcional // Comparar Costo Casero vs. Sobres Comerciales",
+        costTeaserSave: (amt) => `Ahorra ~$${amt}/temporada vs. LMNT`,
+        costTeaserZero: "Día fresco ($0.00) — toca para ver ejemplo a 90°F",
+        workdaysLabel: "Días Lab. / Mes",
+        hotMonthsLabel: "Meses Calor / Año",
+        unitDays: "días",
+        unitMos: "mes",
+        costPreviewPrompt: "El pronóstico de hoy es Fresco ($0.00). ¿Quieres ver el ahorro en verano con tu configuración?",
+        costPreviewActive: "Mostrando vista previa de un turno de verano estándar (90°F / 60% HR, Sol SÍ) con tu configuración.",
+        btnPreviewSummer: "Ver Ejemplo a 90°F / 60% HR",
+        btnBackToday: "Volver al Pronóstico de Hoy",
+        costBasisFmt: (na, isPrev) => `Basado en ${na} mg Na casero/día${isPrev ? " (Vista Previa 90°F)" : ""}`,
         costZeroText: "$0.00 — El agua pura, comidas y bebidas registradas cubren el turno de hoy.",
         colOption: "Opción de Electrolitos",
         colPerShift: "Costo / Turno",
@@ -2556,17 +2808,11 @@
         savingsFmt: (lmnt, liv) => `La Mezcla Casera te Ahorra <span class="mono">$${lmnt}/temporada</span> vs. LMNT y <span class="mono">$${liv}/temporada</span> vs. Liquid I.V.`,
         costFootnote: "Los costos comerciales están normalizados a tu meta diaria de sodio casero (p. ej., ~2 sobres de Liquid I.V. o ~3 de DripDrop por cada 1,000 mg de Na).",
 
-        // Export & Sticky
-        exportTitle: "Hoja Imprimible de 1 Página para el Trabajo",
-        exportSub: "Imprime una guía limpia de 1 página para la visera de la troca o descarga tus medidas exactas en texto.",
-        btnPrint: "Imprimir Hoja (1 Página)",
-        btnDownload: "Descargar Plan .TXT",
+        // Sticky & Bev Summary
         stickyHiLbl: "IC Efec.",
         stickyOzLbl: "Ingesta",
         stickySaltLbl: "Sal / Termo",
         stickyJump: "Ver Plan ↓",
-
-        // Bev Summary & Logs
         bevStripFluid: (v) => `Otras Beb.: +${v} oz`,
         bevStripCaf: (v) => `Cafeína: ~${v} mg`,
         bevStripNa: (v) => `Na Acreditado: ${v} mg`,
@@ -2574,21 +2820,29 @@
         bevStripAlc: (v) => `Agua Extra Alcohol: +${v} oz`,
         bevNamesShort: { coffee: "Café/Té", energy: "Energética", soda: "Refresco/Jugo", milk: "Leche", alc: "Alcohol" },
 
-        // Print & TXT
+        // Print-Only 4-Tier All-Season Visor Matrix
+        printMatrixTitle: "TABLA DE HIDRATACIÓN Y MEZCLA PARA TODA LA TEMPORADA (v2.0)",
+        printLookupRule: "C&Oacute;MO USAR: Revisa la &quot;Sensaci&oacute;n T&eacute;rmica&quot; de la tarde en tu app del clima &rarr; suma +15&deg;F si trabajas al sol directo (+10&deg;F con EPP pesado) &rarr; busca la fila abajo.",
+        printColTier: "Nivel de Calor (IC Efec.)",
+        printColFluid: "Líquido y Ritmo",
+        printColRecipe: "Receta Exacta por Termo",
+        printColSip: "Sorbos y Fuera de Turno",
+        matrixTiers: [
+          { name: "FRESCO", range: "<80°F IC Efec.", effHI: 72 },
+          { name: "TEMPLADO", range: "80–90°F IC Efec.", effHI: 86 },
+          { name: "CALUROSO", range: "91–103°F IC Efec.", effHI: 98 },
+          { name: "EXTREMO", range: ">103°F IC Efec.", effHI: 114 }
+        ],
+        printCapNote48: "Tope 48 oz/hr activo",
+        printCapNote384: "Tope 384 oz/día activo",
+        printStripCaps: "TOPES DE SEGURIDAD NIOSH: Nunca excedas 48 oz (1.5 qt)/hr ni 384 oz (12 qt)/día.",
+        printStripGymDefault: (saltName) => `Pesas Post-Turno: +24 oz y 1/4 cdta de ${saltName} por hora de entrenamiento.`,
+        printStripGymActive: (vol, mins, tspStr, g, saltName) => `Pesas Post-Turno (${mins}m): botella de ${vol} oz + ${tspStr} (${g} g) de ${saltName}.`,
+
+        // TXT Export
         onLabel: "SÍ",
         offLabel: "NO",
-        printHeaderFmt: (c, sunStr, ppeStr, bevStr, saveStr) =>
-          `<strong>CONDICIONES DEL TURNO:</strong> ${c.T}&deg;F, ${c.RH}% HR | Sol: ${sunStr} | EPP: ${ppeStr} | ` +
-          `Trabajo: ${I18N.es.wlNames[state.workload]} (${c.shiftHrs}h) | Sudor: ${state.sweatNaConc} mg/L | ` +
-          `Termo: ${formatOz(c.jugSize)} oz | Sal: ${I18N.es.saltNames[state.saltType]}` +
-          (state.formula === "full_diy" ? ` + ${I18N.es.kNames[state.kSource]}` : "") +
-          (c.drinkMgTarget > 0 ? ` + Malato Mg (${c.drinkMgTarget} mg)` : "") +
-          ` | Reserva Fuera de Turno: ${c.protectedOffShiftOz} oz` + bevStr +
-          `<br/><strong>${saveStr}</strong>`,
-        printOtherBevPrefix: " | Otras Beb.: ",
-        printSaveFmt: (save, mos, days) => `Ahorro Casero Temporada: $${save} vs. LMNT (${mos} meses @ ${days} d/mes)`,
-        printSaveZero: "Costo Casero: $0.00 (Agua pura y comidas)",
-        txtTitle: "PLAN DE HIDRATACIÓN Y ELECTROLITOS PARA OBRA (v1.4)",
+        txtTitle: "PLAN DE HIDRATACIÓN Y ELECTROLITOS PARA OBRA (v2.0)",
         txtTargets: "METAS DIARIAS:",
         txtPlainWater: "Agua pura",
 
@@ -2599,7 +2853,7 @@
           Confusi&oacute;n, dificultad para hablar, desorientaci&oacute;n, desmayo, convulsiones o colapso. <strong>El golpe de calor por esfuerzo ocurre con frecuencia mientras el trabajador TODAV&Iacute;A est&aacute; sudando abundantemente &mdash; nunca esperes a ver piel caliente y seca.</strong> Enfr&iacute;a agresivamente de inmediato (agua fr&iacute;a, hielo en cuello, axilas e ingles, y ventilaci&oacute;n activa) mientras llega el 911.`,
         safetyFooter: `<strong>Referencias de Evidencia y Seguridad en Obra:</strong>
           <ul>
-            <li><strong>Hidrataci&oacute;n por Calor NIOSH (Pub. 2017-126):</strong> Bebe agua fresca a intervalos regulares en ambientes calurosos; nunca excedas <strong>48 oz (1.5 qt) por hora</strong> ni <strong>12 cuartos (384 oz) por d&iacute;a</strong> para prevenir hiponatremia por esfuerzo. Evita tabletas de sal pura.</li>
+            <li><strong>Hidrataci&oacute;n por Calor NIOSH (Pub. 2017-126):</strong> Bebe agua fresca a intervalos regulares en ambientes calurosos; nunca excedas <strong>48 oz (1.5 qt) por hora</strong> ni <strong>12 cuartos (384 oz) por d&iacute;a</strong> para prevenir hiponatremia por esfuerzo. Evita tabletas de sal pura. Nota: Trabajadores nuevos o que regresan sin aclimataci&oacute;n tienen mayor riesgo de golpe de calor en sus primeras 1&ndash;2 semanas de verano.</li>
             <li><strong>Regla OSHA Agua-Descanso-Sombra y 2 Horas:</strong> En turnos &ge; 2 horas con calor moderado a alto (&ge;80&deg;F IC) o trabajo pesado, combina agua pura con reposici&oacute;n balanceada de electrolitos y pausas programadas en sombra.</li>
             <li><strong>Ecuaci&oacute;n de &Iacute;ndice de Calor NWS:</strong> Usa la regresi&oacute;n Steadman/Rothfusz del Servicio Meteorol&oacute;gico Nacional con ajustes por sol directo (+15&deg;F) y EPP pesado (+10&deg;F).</li>
             <li><strong>Aviso M&eacute;dico:</strong> Esta calculadora ofrece estimaciones educativas de campo y no sustituye consejo m&eacute;dico. Consulta a un m&eacute;dico antes de suplementar potasio, magnesio o dosis altas de sodio si tienes hipertensi&oacute;n, enfermedad renal o card&iacute;aca, o si tomas inhibidores de la ECA, ARA-II (p. ej., losart&aacute;n, telmisart&aacute;n) o diur&eacute;ticos ahorradores de potasio (p. ej., espironolactona, triamtereno).</li>
@@ -2613,7 +2867,7 @@
     }
 
     /* ==========================================================================
-       INGREDIENT DENSITY & COST TABLES (Zero External Dependencies)
+       INGREDIENT DENSITY, SPORTS DRINK POWDER & WEATHER SHORTCUT TABLES
        ========================================================================== */
     const SALT_TYPES = {
       fine_sea:       { mgPerTsp: 2300, gPerTsp: 6.0, costPer1000Mg: 0.006 },
@@ -2629,54 +2883,65 @@
 
     const MG_MALATE = { mgPerTsp: 675, gPerTsp: 4.5, costPer60Mg: 0.032 };
 
-    /* ==========================================================================
-       APPLICATION STATE & NEUTRAL PUBLIC PRESETS
-       ========================================================================== */
-    const PRESETS = {
-      hot: {
-        temp: 88, rh: 60, sun: true, ppe: false, workload: "moderate",
-        shiftHrs: 8, acclimatized: true, sweatNaConc: 900, jugSize: 64,
-        jugStrategy: "plain_first", formula: "na_only",
-        saltType: "fine_sea", kSource: "k_citrate", includeMg: false, flavor: false,
-        coffeeCups: 0, energyCans: 0, sodaCans: 0, milkGlasses: 0, alcoholDrinks: 0,
-        offShiftReserveOz: 48, liftMins: 0, creatine: false, dietCoverage: 40, forceCoolElectrolytes: false
-      },
-      july: {
-        temp: 96, rh: 65, sun: true, ppe: false, workload: "heavy",
-        shiftHrs: 10, acclimatized: true, sweatNaConc: 1400, jugSize: 64,
-        jugStrategy: "all_salted", formula: "full_diy",
-        saltType: "fine_sea", kSource: "k_citrate", includeMg: false, flavor: false,
-        coffeeCups: 0, energyCans: 0, sodaCans: 0, milkGlasses: 0, alcoholDrinks: 0,
-        offShiftReserveOz: 48, liftMins: 0, creatine: false, dietCoverage: 40, forceCoolElectrolytes: false
-      },
-      cool: {
-        temp: 72, rh: 50, sun: false, ppe: false, workload: "moderate",
-        shiftHrs: 8, acclimatized: true, sweatNaConc: 900, jugSize: 64,
-        jugStrategy: "plain_first", formula: "na_only",
-        saltType: "fine_sea", kSource: "k_citrate", includeMg: false, flavor: false,
-        coffeeCups: 0, energyCans: 0, sodaCans: 0, milkGlasses: 0, alcoholDrinks: 0,
-        offShiftReserveOz: 48, liftMins: 0, creatine: false, dietCoverage: 40, forceCoolElectrolytes: false
-      },
-      shiftgym: {
-        temp: 88, rh: 60, sun: true, ppe: false, workload: "moderate",
-        shiftHrs: 8, acclimatized: true, sweatNaConc: 900, jugSize: 64,
-        jugStrategy: "plain_first", formula: "na_only",
-        saltType: "redmond", kSource: "k_citrate", includeMg: false, flavor: false,
-        coffeeCups: 0, energyCans: 0, sodaCans: 0, milkGlasses: 0, alcoholDrinks: 0,
-        offShiftReserveOz: 48, liftMins: 45, creatine: true, dietCoverage: 40, forceCoolElectrolytes: false
-      }
+    // Brand-free Sports Drink Powder reference per 64 oz (scaled by volOz / 64)
+    const SPORTS_DRINK = {
+      none:    { tspPer64: 0,    naPer64: 0,   kPer64: 0,   costPer64: 0 },
+      light:   { tspPer64: 1.5,  naPer64: 50,  kPer64: 15,  costPer64: 0.07 },
+      quarter: { tspPer64: 6.0,  naPer64: 215, kPer64: 60,  costPer64: 0.29 },
+      half:    { tspPer64: 12.0, naPer64: 425, kPer64: 120, costPer64: 0.59 }
+    };
+
+    // Weather shortcuts ONLY update Card 01 weather controls
+    const WEATHER_SHORTCUTS = {
+      cool:   { temp: 72, rh: 50, sun: false },
+      warm:   { temp: 84, rh: 55, sun: true },
+      hot:    { temp: 92, rh: 60, sun: true },
+      brutal: { temp: 98, rh: 65, sun: true }
     };
 
     const state = {
-      ...PRESETS.hot,
+      // Card 01: Today's Forecast & Shift
+      temp: 92,
+      rh: 60,
+      dayProfile: "morning_ramp",
+      sun: true,
+      ppe: false,
+      shiftHrs: 8,
+      liftMins: 0,
+
+      // Card 02: Your Usual Setup
+      bodySize: "average",
+      workload: "moderate",
+      sweatNaConc: 900,
+      jugSize: 64,
+      jugStrategy: "plain_first",
+      formula: "na_only",
+      saltType: "fine_sea",
+      kSource: "k_citrate",
+      includeMg: false,
+      sportsPowder: "none",
+      offShiftReserveOz: 48,
+      dietCoverage: 40,
+      creatine: false,
+      forceCoolElectrolytes: false,
+
+      // Card 03: Typical Daily Beverages
+      coffeeCups: 0,
+      energyCans: 0,
+      sodaCans: 0,
+      milkGlasses: 0,
+      alcoholDrinks: 0,
+
+      // Cost Drawer
       workdaysMo: 22,
-      hotMonthsYr: 6
+      hotMonthsYr: 6,
+      costPreviewSummer: false
     };
 
     let lastCalc = null;
 
     /* ==========================================================================
-       1. EXACT NWS HEAT INDEX & RISK PROFILE
+       1. EXACT NWS HEAT INDEX, RISK PROFILE & KITCHEN FORMATTING
        ========================================================================== */
     function computeBaseHeatIndex(T, RH) {
       const simpleHI = 0.5 * (T + 61.0 + ((T - 68.0) * 1.2) + (RH * 0.094));
@@ -2704,18 +2969,10 @@
 
     function getRiskProfile(effHI) {
       const t = tr();
-      if (effHI < 80) {
-        return { tier: t.tiers.normal, cls: "normal", stickyColor: "#86efac" };
-      }
-      if (effHI <= 90) {
-        return { tier: t.tiers.caution, cls: "caution", stickyColor: "#fde047" };
-      }
-      if (effHI <= 103) {
-        return { tier: t.tiers.high, cls: "high", stickyColor: "#fdba74" };
-      }
-      if (effHI <= 115) {
-        return { tier: t.tiers.veryHigh, cls: "very-high", stickyColor: "#fca5a5" };
-      }
+      if (effHI < 80)  return { tier: t.tiers.normal,   cls: "normal",    stickyColor: "#86efac" };
+      if (effHI <= 90) return { tier: t.tiers.caution,  cls: "caution",   stickyColor: "#fde047" };
+      if (effHI <= 103) return { tier: t.tiers.high,    cls: "high",      stickyColor: "#fdba74" };
+      if (effHI <= 115) return { tier: t.tiers.veryHigh, cls: "very-high", stickyColor: "#fca5a5" };
       return { tier: t.tiers.extreme, cls: "extreme", stickyColor: "#fca5a5" };
     }
 
@@ -2753,6 +3010,22 @@
       return `${whole} ${best.label} ${t.tspUnit}`;
     }
 
+    function formatKitchenSpoon(tsp) {
+      if (tsp < 3) return formatKitchenTsp(tsp);
+      const tbsp = tsp / 3;
+      const snapped = Math.round(tbsp * 4) / 4;
+      const whole = Math.floor(snapped);
+      const rem = snapped - whole;
+      const fracMap = { 0: "", 0.25: "1/4", 0.5: "1/2", 0.75: "3/4" };
+      const fracStr = fracMap[rem] || "";
+      const isEs = currentLang === "es";
+      const unit = isEs ? (snapped === 1 ? "cda" : "cdas") : "Tbsp";
+
+      if (fracStr === "") return `${whole} ${unit}`;
+      if (whole === 0) return `${fracStr} ${unit}`;
+      return `${whole} ${fracStr} ${unit}`;
+    }
+
     function formatOz(val) {
       return Number.isInteger(val) ? String(val) : val.toFixed(1);
     }
@@ -2762,55 +3035,65 @@
     }
 
     /* ==========================================================================
-       2. CORE CALCULATION ENGINE (v1.4)
+       2. SHARED CORE CALCULATION ENGINE (Used by Live Dashboard, 90°F Preview,
+          and all 4 Rows of the Printable All-Season Visor Matrix)
        ========================================================================== */
-    function calculateAll() {
+    function calculateScenario(overrides = {}) {
       const t = tr();
-      const T = Math.min(115, Math.max(55, Number(state.temp) || 88));
-      const RH = Math.min(95, Math.max(10, Number(state.rh) || 60));
-      const shiftHrs = Math.min(14, Math.max(2, Number(state.shiftHrs) || 8));
-      const jugSize = Math.min(256, Math.max(8, Number(state.jugSize) || 64));
+      const s = { ...state, ...overrides };
+
+      const T = Math.min(115, Math.max(55, Number(s.temp) || 92));
+      const RH = Math.min(95, Math.max(10, Number(s.rh) || 60));
+      const shiftHrs = Math.min(14, Math.max(1, Number(s.shiftHrs) || 8));
+      const jugSize = Math.min(256, Math.max(8, Number(s.jugSize) || 64));
 
       const saltInfo = {
-        ...(SALT_TYPES[state.saltType] || SALT_TYPES.fine_sea),
-        name: t.saltNames[state.saltType] || t.saltNames.fine_sea,
-        shortName: t.saltShort[state.saltType] || t.saltShort.fine_sea
+        ...(SALT_TYPES[s.saltType] || SALT_TYPES.fine_sea),
+        name: t.saltNames[s.saltType] || t.saltNames.fine_sea,
+        shortName: t.saltShort[s.saltType] || t.saltShort.fine_sea
       };
       const kInfo = {
-        ...(K_SOURCES[state.kSource] || K_SOURCES.k_citrate),
-        name: t.kNames[state.kSource] || t.kNames.k_citrate
+        ...(K_SOURCES[s.kSource] || K_SOURCES.k_citrate),
+        name: t.kNames[s.kSource] || t.kNames.k_citrate
       };
+      const sdSpec = SPORTS_DRINK[s.sportsPowder] || SPORTS_DRINK.none;
 
       const baseHI = computeBaseHeatIndex(T, RH);
-      const effHI = baseHI + (state.sun ? 15 : 0) + (state.ppe ? 10 : 0);
+      const effHI = (overrides.effHI !== undefined)
+        ? overrides.effHI
+        : (baseHI + (s.sun ? 15 : 0) + (s.ppe ? 10 : 0));
       const risk = getRiskProfile(effHI);
 
-      // Strictly monotonic smooth sweat rate
-      const baseSweat = { light: 0.35, moderate: 0.58, heavy: 0.95 }[state.workload] || 0.58;
-      const hiDelta = Math.max(0, effHI - 65);
-      const sweatRateL = Math.min(1.85, baseSweat * (0.55 + (1.80 * hiDelta) / (hiDelta + 50)));
+      // Sweat rate with Body Size + Day Profile multipliers
+      const baseSweat = { light: 0.35, moderate: 0.58, heavy: 0.95 }[s.workload] || 0.58;
+      const bodyMult  = { light: 0.85, average: 1.00, large: 1.15 }[s.bodySize] || 1.00;
+      const dayMult   = (s.dayProfile === "morning_ramp") ? 0.92 : 1.00;
+      const hiDelta   = Math.max(0, effHI - 65);
+
+      const sweatRateL = Math.min(1.95, baseSweat * bodyMult * (0.55 + (1.80 * hiDelta) / (hiDelta + 50)) * dayMult);
       const rawHourlyOz = Math.max(effHI >= 80 ? 12 : 8, sweatRateL * 33.814);
       const safeHourlyOz = Math.min(48, rawHourlyOz);
       const hourlyCapActive = rawHourlyOz > 48;
       const hourlyDeficitOz = hourlyCapActive ? (rawHourlyOz - 48) : 0;
 
-      // Other daily beverages + Protected Off-Shift / After-Work Water Reserve
-      const coffeeCups = Math.min(12, Math.max(0, Math.round(Number(state.coffeeCups) || 0)));
-      const energyCans = Math.min(12, Math.max(0, Math.round(Number(state.energyCans) || 0)));
-      const sodaCans = Math.min(12, Math.max(0, Math.round(Number(state.sodaCans) || 0)));
-      const milkGlasses = Math.min(12, Math.max(0, Math.round(Number(state.milkGlasses) || 0)));
-      const alcoholDrinks = Math.min(12, Math.max(0, Math.round(Number(state.alcoholDrinks) || 0)));
+      // Typical Daily Beverages + Protected Off-Shift Water Reserve
+      const coffeeCups    = Math.min(12, Math.max(0, Math.round(Number(s.coffeeCups) || 0)));
+      const energyCans    = Math.min(12, Math.max(0, Math.round(Number(s.energyCans) || 0)));
+      const sodaCans      = Math.min(12, Math.max(0, Math.round(Number(s.sodaCans) || 0)));
+      const milkGlasses   = Math.min(12, Math.max(0, Math.round(Number(s.milkGlasses) || 0)));
+      const alcoholDrinks = Math.min(12, Math.max(0, Math.round(Number(s.alcoholDrinks) || 0)));
 
-      const offShiftReserveOz = [32, 48, 64].includes(Number(state.offShiftReserveOz)) ? Number(state.offShiftReserveOz) : 48;
-      const creatineOz = state.creatine ? 16 : 0;
+      const offShiftReserveOz = [32, 48, 64].includes(Number(s.offShiftReserveOz)) ? Number(s.offShiftReserveOz) : 48;
+      const creatineOz = s.creatine ? 16 : 0;
       const alcoholPenaltyOz = alcoholDrinks * 6;
       const protectedOffShiftOz = offShiftReserveOz + creatineOz + alcoholPenaltyOz;
       const otherHydratingOz = coffeeCups * 8 + energyCans * 16 + sodaCans * 12 + milkGlasses * 8;
 
-      const liftFluidOz = (state.liftMins / 60) * 24;
-      const liftNaMg = (state.liftMins / 60) * 450;
+      const liftMins = Number(s.liftMins) || 0;
+      const liftFluidOz = (liftMins / 60) * 24;
+      const liftNaMg = (liftMins / 60) * 450;
 
-      // Synchronize 384 oz daily cap while protecting the Off-Shift / After-Work reserve
+      // Synchronize 384 oz daily cap while protecting Off-Shift Reserve
       const rawShiftFluidOz = safeHourlyOz * shiftHrs;
       const rawDailyFluidOz = rawShiftFluidOz + otherHydratingOz + protectedOffShiftOz + liftFluidOz;
       const dailyCapActive = rawDailyFluidOz > 384;
@@ -2853,15 +3136,15 @@
       }
 
       // Electrolytes & beverage sodium credit
-      const oshaTrigger = shiftHrs >= 2 && (effHI >= 80 || state.workload === "heavy");
+      const oshaTrigger = shiftHrs >= 2 && (effHI >= 80 || s.workload === "heavy");
       const totalShiftSweatL = sweatRateL * shiftHrs;
-      const totalShiftSweatNa = totalShiftSweatL * state.sweatNaConc;
+      const totalShiftSweatNa = totalShiftSweatL * s.sweatNaConc;
       const otherDrinkNaMg = (energyCans * 200) + (sodaCans * 45) + (milkGlasses * 100);
       const otherDrinkKMg = milkGlasses * 350;
       const totalCaffeineMg = (coffeeCups * 95) + (energyCans * 160) + (sodaCans * 35);
 
-      const grossShiftDrinkNa = (oshaTrigger || state.forceCoolElectrolytes)
-        ? Math.max(500, totalShiftSweatNa * (1 - state.dietCoverage / 100))
+      const grossShiftDrinkNa = (oshaTrigger || s.forceCoolElectrolytes)
+        ? Math.max(500, totalShiftSweatNa * (1 - s.dietCoverage / 100))
         : 0;
       const shiftDrinkNa = grossShiftDrinkNa > 0
         ? Math.max(0, grossShiftDrinkNa - otherDrinkNaMg)
@@ -2870,14 +3153,14 @@
       const totalDailyDrinkNa = Math.round(shiftDrinkNa + liftNaMg);
       const highSodiumWarning = (totalDailyDrinkNa + otherDrinkNaMg) > 6000;
       const totalSweatK = Math.round(totalShiftSweatL * 220);
-      const drinkKTarget = (state.formula === "na_only" || shiftDrinkNa === 0)
+      const drinkKTarget = (s.formula === "na_only" || shiftDrinkNa === 0)
         ? 0
         : Math.min(1000, Math.round(shiftDrinkNa * 0.20));
-      const drinkMgTarget = (state.formula === "full_diy" && state.includeMg && shiftDrinkNa > 0)
+      const drinkMgTarget = (s.formula === "full_diy" && s.includeMg && shiftDrinkNa > 0)
         ? Math.min(200, Math.round(shiftDrinkNa * 0.06))
         : 0;
 
-      // Jug-by-Jug Concentration Plan & Salt-Bomb Guard + Volume-Scaled Flavor + Optional Mg Malate
+      // Jug-by-Jug Concentration Plan & Salt-Bomb Guard + Sports Drink Powder Deduction
       const jugPlan = [];
       let saltedFluidOzTotal = 0;
       let stickySaltText = `0 ${t.tspUnit}`;
@@ -2924,11 +3207,11 @@
         }
       } else {
         const candidateSaltedOz = effectiveShiftFluidOz - jugSize;
-        const canUsePlainFirst = state.jugStrategy === "plain_first"
+        const canUsePlainFirst = s.jugStrategy === "plain_first"
           && candidateSaltedOz >= Math.max(24, jugSize * 0.40)
           && (shiftDrinkNa / candidateSaltedOz) <= 55;
 
-        if (state.jugStrategy === "plain_first" && !canUsePlainFirst) {
+        if (s.jugStrategy === "plain_first" && !canUsePlainFirst) {
           autoDistributedNotice = true;
         }
 
@@ -2957,26 +3240,36 @@
         const fullSaltedCount = Math.floor(saltedFluidOz / jugSize);
         const remOz = saltedFluidOz - fullSaltedCount * jugSize;
 
-        const buildFlavor = (volOz) => {
-          if (!state.flavor) return { na: 0, text: null };
-          const fNa = Math.round(45 * (volOz / 64));
-          const fTsp = 1.5 * (volOz / 64);
+        const buildSportsPowder = (volOz) => {
+          if (s.sportsPowder === "none" || sdSpec.tspPer64 <= 0) {
+            return { na: 0, k: 0, spoonStr: "", text: null };
+          }
+          const sdNa = Math.round(sdSpec.naPer64 * (volOz / 64));
+          const sdK = Math.round(sdSpec.kPer64 * (volOz / 64));
+          const sdTsp = sdSpec.tspPer64 * (volOz / 64);
+          const spoonStr = formatKitchenSpoon(sdTsp);
           return {
-            na: fNa,
-            text: t.flavorIncludedFmt(formatKitchenTsp(fTsp), fNa)
+            na: sdNa,
+            k: sdK,
+            spoonStr,
+            text: t.sportsPowderDetailFmt(spoonStr, fmtNum(sdNa), fmtNum(sdK))
           };
         };
 
         if (fullSaltedCount === 0) {
           const vol = Math.round(saltedFluidOz);
-          const naTotal = shiftDrinkNa;
-          const fl = buildFlavor(vol);
-          const saltNa = Math.max(0, naTotal - fl.na);
+          const jugNaTotal = shiftDrinkNa;
+          const sdObj = buildSportsPowder(vol);
+          const saltNa = Math.max(0, jugNaTotal - sdObj.na);
+          const deliveredNa = Math.round(saltNa + sdObj.na);
           const saltTsp = saltNa / saltInfo.mgPerTsp;
           const saltG = saltTsp * saltInfo.gPerTsp;
-          const kMg = drinkKTarget;
-          const kTsp = kMg / kInfo.mgPerTsp;
+
+          const jugKTotal = drinkKTarget;
+          const powderK = (s.formula === "full_diy" && jugKTotal > 0) ? Math.max(0, jugKTotal - sdObj.k) : 0;
+          const kTsp = powderK / kInfo.mgPerTsp;
           const kG = kTsp * kInfo.gPerTsp;
+
           const mgElem = drinkMgTarget;
           const mgTsp = mgElem / MG_MALATE.mgPerTsp;
           const mgG = mgTsp * MG_MALATE.gPerTsp;
@@ -2986,24 +3279,30 @@
           jugPlan.push({
             type: "salted",
             title: t.jugSaltedSingleFill(nextJugNum, vol),
-            badge: `${fmtNum(Math.round(naTotal))} mg Na`,
+            badge: `${fmtNum(deliveredNa)} mg Na`,
             volOz: vol,
             saltTsp, saltG, saltNa: Math.round(saltNa),
-            kMg: Math.round(kMg), kTsp, kG,
+            jugKTotal: Math.round(jugKTotal),
+            powderK: Math.round(powderK), kTsp, kG,
             mgElem: Math.round(mgElem), mgTsp, mgG,
-            flavorText: fl.text
+            sportsPowderSpoon: sdObj.spoonStr,
+            sportsPowderText: sdObj.text
           });
         } else {
           const absorbRem = remOz > 0 && remOz < 6;
           const effVolPerFull = absorbRem ? (saltedFluidOz / fullSaltedCount) : jugSize;
           const fullNaTotal = effVolPerFull * naPerOz;
-          const flFull = buildFlavor(jugSize);
-          const fullSaltNa = Math.max(0, fullNaTotal - flFull.na);
+          const sdFull = buildSportsPowder(jugSize);
+          const fullSaltNa = Math.max(0, fullNaTotal - sdFull.na);
+          const fullDeliveredNa = Math.round(fullSaltNa + sdFull.na);
           const fullSaltTsp = fullSaltNa / saltInfo.mgPerTsp;
           const fullSaltG = fullSaltTsp * saltInfo.gPerTsp;
-          const fullKMg = effVolPerFull * kPerOz;
-          const fullKTsp = fullKMg / kInfo.mgPerTsp;
+
+          const fullKTotal = effVolPerFull * kPerOz;
+          const fullPowderK = (s.formula === "full_diy" && fullKTotal > 0) ? Math.max(0, fullKTotal - sdFull.k) : 0;
+          const fullKTsp = fullPowderK / kInfo.mgPerTsp;
           const fullKG = fullKTsp * kInfo.gPerTsp;
+
           const fullMgElem = effVolPerFull * mgPerOz;
           const fullMgTsp = fullMgElem / MG_MALATE.mgPerTsp;
           const fullMgG = fullMgTsp * MG_MALATE.gPerTsp;
@@ -3017,24 +3316,30 @@
           jugPlan.push({
             type: "salted",
             title: titleStr,
-            badge: `${fmtNum(Math.round(fullNaTotal))} mg Na / ${currentLang === "es" ? "termo" : "jug"}`,
+            badge: `${fmtNum(fullDeliveredNa)} mg Na / ${currentLang === "es" ? "termo" : "jug"}`,
             volOz: formatOz(jugSize),
             saltTsp: fullSaltTsp, saltG: fullSaltG, saltNa: Math.round(fullSaltNa),
-            kMg: Math.round(fullKMg), kTsp: fullKTsp, kG: fullKG,
+            jugKTotal: Math.round(fullKTotal),
+            powderK: Math.round(fullPowderK), kTsp: fullKTsp, kG: fullKG,
             mgElem: Math.round(fullMgElem), mgTsp: fullMgTsp, mgG: fullMgG,
-            flavorText: flFull.text
+            sportsPowderSpoon: sdFull.spoonStr,
+            sportsPowderText: sdFull.text
           });
 
           if (remOz >= 6) {
             const pVol = Math.round(remOz);
             const pNaTotal = remOz * naPerOz;
-            const flPart = buildFlavor(remOz);
-            const pSaltNa = Math.max(0, pNaTotal - flPart.na);
+            const sdPart = buildSportsPowder(remOz);
+            const pSaltNa = Math.max(0, pNaTotal - sdPart.na);
+            const pDeliveredNa = Math.round(pSaltNa + sdPart.na);
             const pSaltTsp = pSaltNa / saltInfo.mgPerTsp;
             const pSaltG = pSaltTsp * saltInfo.gPerTsp;
-            const pKMg = remOz * kPerOz;
-            const pKTsp = pKMg / kInfo.mgPerTsp;
+
+            const pKTotal = remOz * kPerOz;
+            const pPowderK = (s.formula === "full_diy" && pKTotal > 0) ? Math.max(0, pKTotal - sdPart.k) : 0;
+            const pKTsp = pPowderK / kInfo.mgPerTsp;
             const pKG = pKTsp * kInfo.gPerTsp;
+
             const pMgElem = remOz * mgPerOz;
             const pMgTsp = pMgElem / MG_MALATE.mgPerTsp;
             const pMgG = pMgTsp * MG_MALATE.gPerTsp;
@@ -3042,12 +3347,14 @@
             jugPlan.push({
               type: "partial",
               title: t.jugSaltedPart(endNum + 1, pVol),
-              badge: `${fmtNum(Math.round(pNaTotal))} mg Na`,
+              badge: `${fmtNum(pDeliveredNa)} mg Na`,
               volOz: pVol,
               saltTsp: pSaltTsp, saltG: pSaltG, saltNa: Math.round(pSaltNa),
-              kMg: Math.round(pKMg), kTsp: pKTsp, kG: pKG,
+              jugKTotal: Math.round(pKTotal),
+              powderK: Math.round(pPowderK), kTsp: pKTsp, kG: pKG,
               mgElem: Math.round(pMgElem), mgTsp: pMgTsp, mgG: pMgG,
-              flavorText: flPart.text
+              sportsPowderSpoon: sdPart.spoonStr,
+              sportsPowderText: sdPart.text
             });
           }
         }
@@ -3055,7 +3362,7 @@
 
       // Post-Shift Gym Bottle
       let liftBottle = null;
-      if (state.liftMins > 0) {
+      if (liftMins > 0) {
         const lSaltTsp = liftNaMg / saltInfo.mgPerTsp;
         const lSaltG = lSaltTsp * saltInfo.gPerTsp;
         liftBottle = {
@@ -3066,22 +3373,26 @@
         };
       }
 
-      // Cost Comparison Math (volume-scaled flavor cost: $0.05 per 64 oz salted fluid)
+      // Cost Comparison Math
       const naK = totalDailyDrinkNa / 1000;
-      const workdays = Math.min(31, Math.max(1, Number(state.workdaysMo) || 22));
-      const hotMonths = Math.min(12, Math.max(1, Number(state.hotMonthsYr) || 6));
+      const workdays = Math.min(31, Math.max(1, Number(s.workdaysMo) || 22));
+      const hotMonths = Math.min(12, Math.max(1, Number(s.hotMonthsYr) || 6));
 
-      const diySaltCost = naK * saltInfo.costPer1000Mg;
-      const diyKCost = (state.formula === "full_diy" && drinkKTarget > 0)
-        ? (drinkKTarget / 200) * kInfo.costPer200Mg
+      const totalSportsNa = (saltedFluidOzTotal / 64) * sdSpec.naPer64;
+      const totalSportsK = (s.formula === "full_diy" && drinkKTarget > 0)
+        ? (saltedFluidOzTotal / 64) * sdSpec.kPer64
+        : 0;
+      const diySaltCost = (Math.max(0, totalDailyDrinkNa - totalSportsNa) / 1000) * saltInfo.costPer1000Mg;
+      const diyKCost = (s.formula === "full_diy" && drinkKTarget > 0)
+        ? (Math.max(0, drinkKTarget - totalSportsK) / 200) * kInfo.costPer200Mg
         : 0;
       const diyMgCost = (drinkMgTarget > 0)
         ? (drinkMgTarget / 60) * MG_MALATE.costPer60Mg
         : 0;
-      const diyFlavorCost = (state.flavor && saltedFluidOzTotal > 0)
-        ? (saltedFluidOzTotal / 64) * 0.05
+      const diySportsCost = (sdSpec.costPer64 > 0 && saltedFluidOzTotal > 0)
+        ? (saltedFluidOzTotal / 64) * sdSpec.costPer64
         : 0;
-      const diyPerShift = diySaltCost + diyKCost + diyMgCost + diyFlavorCost;
+      const diyPerShift = diySaltCost + diyKCost + diyMgCost + diySportsCost;
 
       const costs = [
         { name: t.diyRowFmt(saltInfo.shortName), perShift: diyPerShift, isDiy: true, color: "var(--green)" },
@@ -3096,14 +3407,14 @@
       }));
 
       return {
-        T, RH, shiftHrs, jugSize, saltInfo, kInfo,
+        T, RH, shiftHrs, jugSize, saltInfo, kInfo, dayProfile: s.dayProfile,
         baseHI, effHI, risk, containerPace, sipCadence,
         sweatRateL, rawHourlyOz, safeHourlyOz, effectiveHourlyOz,
         hourlyCapActive, hourlyDeficitOz,
         coffeeCups, energyCans, sodaCans, milkGlasses, alcoholDrinks,
         offShiftReserveOz, creatineOz, alcoholPenaltyOz, protectedOffShiftOz, otherHydratingOz,
         otherDrinkNaMg, otherDrinkKMg, totalCaffeineMg,
-        rawShiftFluidOz, effectiveShiftFluidOz, liftFluidOz, liftNaMg,
+        rawShiftFluidOz, effectiveShiftFluidOz, liftMins, liftFluidOz, liftNaMg,
         rawDailyFluidOz, dailyFluidOz, dailyCapActive, oshaTrigger,
         totalShiftSweatNa: Math.round(totalShiftSweatNa),
         shiftDrinkNa: Math.round(shiftDrinkNa),
@@ -3116,30 +3427,26 @@
     }
 
     /* ==========================================================================
-       3. STATIC TRANSLATION APPLIER & DOM RENDERING
+       3. STATIC TRANSLATION APPLIER, PRINT MATRIX & DOM RENDERING
        ========================================================================== */
     function applyTranslations() {
       const t = tr();
       document.documentElement.lang = currentLang;
       document.title = t.pageTitle;
 
-      // Update EN | ES toggle highlight
       document.getElementById("langEnBtn").classList.toggle("active", currentLang === "en");
       document.getElementById("langEsBtn").classList.toggle("active", currentLang === "es");
 
-      // Plain text nodes
       document.querySelectorAll("[data-i18n]").forEach(el => {
         const key = el.getAttribute("data-i18n");
         if (t[key] !== undefined) el.textContent = t[key];
       });
 
-      // Rich HTML nodes
       document.querySelectorAll("[data-i18n-html]").forEach(el => {
         const key = el.getAttribute("data-i18n-html");
         if (t[key] !== undefined) el.innerHTML = t[key];
       });
 
-      // Select options
       const saltSel = document.getElementById("saltTypeSelect");
       Array.from(saltSel.options).forEach(opt => {
         if (t.saltOpts[opt.value]) opt.textContent = t.saltOpts[opt.value];
@@ -3150,41 +3457,168 @@
         if (t.kOpts[opt.value]) opt.textContent = t.kOpts[opt.value];
       });
 
-      // Dynamic labels
-      document.getElementById("dietPctLabel").textContent = t.dietPctFmt(state.dietCoverage);
       document.getElementById("copyPlanText").textContent = t.btnCopy;
+      document.getElementById("copySetupText").textContent = t.btnCopySetup;
+    }
+
+    function getBevLogParts(c) {
+      const b = tr().bevNamesShort;
+      const parts = [];
+      if (c.coffeeCups > 0) parts.push(`${c.coffeeCups} ${b.coffee}`);
+      if (c.energyCans > 0) parts.push(`${c.energyCans} ${b.energy}`);
+      if (c.sodaCans > 0) parts.push(`${c.sodaCans} ${b.soda}`);
+      if (c.milkGlasses > 0) parts.push(`${c.milkGlasses} ${b.milk}`);
+      if (c.alcoholDrinks > 0) parts.push(`${c.alcoholDrinks} ${b.alc}`);
+      return parts;
+    }
+
+    function renderPrintMatrix(c) {
+      const t = tr();
+      const isEs = currentLang === "es";
+      const bevParts = getBevLogParts(c);
+
+      const setupBits = [
+        `${isEs ? "Cuerpo" : "Body"}: ${t.bsShort[state.bodySize]}`,
+        `${isEs ? "Trabajo" : "Workload"}: ${t.wlNames[state.workload]}`,
+        `${c.shiftHrs}h ${isEs ? "activas" : "active"} (${t.dpShort[state.dayProfile]})`,
+        `${isEs ? "Termo" : "Jug"}: ${formatOz(c.jugSize)} oz`,
+        `${isEs ? "Sal" : "Salt"}: ${c.saltInfo.shortName}`,
+        `${isEs ? "Sudor" : "Sweat"}: ${state.sweatNaConc} mg/L`
+      ];
+      if (state.formula === "full_diy") {
+        setupBits.push(c.kInfo.name + (state.includeMg ? " + Mg Malate" : ""));
+      }
+      if (state.sportsPowder !== "none") {
+        setupBits.push(`${t.sportsPowderItemLbl}: ${t.spNames[state.sportsPowder]}`);
+      }
+      setupBits.push(`${t.mDailyOffShift}: ${c.protectedOffShiftOz} oz`);
+      if (bevParts.length > 0) {
+        setupBits.push(`${isEs ? "Beb. Típicas" : "Typical Bev"}: ${bevParts.join(", ")}`);
+      }
+
+      const rowsHtml = t.matrixTiers.map(tier => {
+        const sc = calculateScenario({ effHI: tier.effHI });
+        const recipeItems = sc.jugPlan.map(j => {
+          if (j.type === "plain" || j.saltTsp === undefined) {
+            return `<li><strong>${j.title}</strong></li>`;
+          }
+          const parts = [];
+          if (j.saltNa === 0 && j.sportsPowderText) {
+            parts.push(`${t.coveredBySportsPowder}`);
+          } else {
+            parts.push(`${formatKitchenTsp(j.saltTsp)} (${j.saltG.toFixed(1)} g) ${sc.saltInfo.shortName}`);
+          }
+          if (state.formula === "full_diy" && j.jugKTotal > 0) {
+            if (j.powderK === 0 && j.sportsPowderText) {
+              parts.push(`0 ${t.tspUnit} K`);
+            } else if (j.powderK > 0) {
+              parts.push(`${formatKitchenTsp(j.kTsp)} (${j.kG.toFixed(1)} g) K`);
+            }
+          }
+          if (state.formula === "full_diy" && j.mgElem > 0) {
+            const mgGStr = j.mgG < 1 ? j.mgG.toFixed(2) : j.mgG.toFixed(1);
+            parts.push(`${formatKitchenTsp(j.mgTsp)} (${mgGStr} g) Mg`);
+          }
+          if (j.sportsPowderSpoon) {
+            parts.push(`${j.sportsPowderSpoon} ${isEs ? "polvo dep." : "sports pwd"}`);
+          }
+          return `<li><strong>${j.title}:</strong> ${parts.join(" + ")}</li>`;
+        }).join("");
+
+        const capNotes = [];
+        if (sc.hourlyCapActive) capNotes.push(t.printCapNote48);
+        if (sc.dailyCapActive) capNotes.push(t.printCapNote384);
+        const capHtml = capNotes.length > 0
+          ? `<div style="margin-top:3px; font-weight:700;">[${capNotes.join(" • ")}]</div>`
+          : "";
+
+        return `
+          <tr>
+            <td>
+              <span class="matrix-tier-name">${tier.name}</span>
+              <span class="matrix-tier-range">${tier.range}</span>
+            </td>
+            <td class="mono">
+              <strong>${Math.round(sc.effectiveShiftFluidOz)} oz</strong> (${sc.shiftJugsExact.toFixed(1)}x)<br/>
+              ${sc.containerPace}
+            </td>
+            <td>
+              <ul class="matrix-recipe-list">${recipeItems}</ul>
+            </td>
+            <td>
+              <strong>${sc.sipCadence}</strong><br/>
+              ${t.mDailyOffShift}: <strong>+${sc.protectedOffShiftOz} oz</strong>
+              ${capHtml}
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      const gymStrip = c.liftBottle
+        ? t.printStripGymActive(c.liftBottle.volOz, state.liftMins, formatKitchenTsp(c.liftBottle.saltTsp), c.liftBottle.saltG.toFixed(1), c.saltInfo.shortName)
+        : t.printStripGymDefault(c.saltInfo.shortName);
+
+      document.getElementById("printMatrixSheet").innerHTML = `
+        <div class="print-matrix-header">
+          <h2 class="print-matrix-title">${t.printMatrixTitle}</h2>
+          <div class="print-setup-line">${setupBits.join(" &bull; ")}</div>
+        </div>
+        <div class="print-lookup-rule">${t.printLookupRule}</div>
+        <table class="matrix-table">
+          <thead>
+            <tr>
+              <th style="width:16%;">${t.printColTier}</th>
+              <th style="width:20%;">${t.printColFluid}</th>
+              <th style="width:42%;">${t.printColRecipe}</th>
+              <th style="width:22%;">${t.printColSip}</th>
+            </tr>
+          </thead>
+          <tbody>${rowsHtml}</tbody>
+        </table>
+        <div class="print-strip">
+          <strong>${t.printStripCaps}</strong> &bull; ${gymStrip}
+        </div>
+      `;
     }
 
     function render() {
       const t = tr();
-      const c = calculateAll();
+      const c = calculateScenario();
       lastCalc = c;
+
+      // Setup Summary Pill (visible even when Card 02 is collapsed)
+      document.getElementById("setupSummaryPill").textContent =
+        `${formatOz(c.jugSize)} oz • ${c.saltInfo.shortName} • ${t.sweatShort[state.sweatNaConc]} • ${t.bsShort[state.bodySize]}`;
 
       document.getElementById("kSourceGroup").style.display =
         state.formula === "full_diy" ? "block" : "none";
 
-      // Other Beverages Live Summary Strip
+      // Other Beverages Live Summary Strip & Collapsed Pill
       const bevStrip = document.getElementById("bevSummaryStrip");
-      const anyBev = c.coffeeCups + c.energyCans + c.sodaCans + c.milkGlasses + c.alcoholDrinks > 0;
-      if (anyBev) {
+      const bevPill = document.getElementById("bevSummaryPill");
+      const bevPartsLog = getBevLogParts(c);
+      if (bevPartsLog.length > 0) {
         const parts = [
           t.bevStripFluid(c.otherHydratingOz),
-          t.bevStripCaf(c.totalCaffeineMg),
-          t.bevStripNa(c.otherDrinkNaMg)
+          t.bevStripCaf(fmtNum(c.totalCaffeineMg)),
+          t.bevStripNa(fmtNum(c.otherDrinkNaMg))
         ];
-        if (c.otherDrinkKMg > 0) parts.push(t.bevStripK(c.otherDrinkKMg));
+        if (c.otherDrinkKMg > 0) parts.push(t.bevStripK(fmtNum(c.otherDrinkKMg)));
         if (c.alcoholPenaltyOz > 0) parts.push(t.bevStripAlc(c.alcoholPenaltyOz));
         bevStrip.textContent = parts.join("  |  ");
         bevStrip.style.display = "block";
+        bevPill.textContent = bevPartsLog.join(" • ");
+        bevPill.style.display = "inline-block";
       } else {
         bevStrip.style.display = "none";
+        bevPill.style.display = "none";
       }
 
       // 1. Status Banner
       const banner = document.getElementById("statusBanner");
       banner.className = `status-banner tier-${c.risk.cls}`;
       document.getElementById("effHiVal").innerHTML = `${Math.round(c.effHI)}&deg;F`;
-      document.getElementById("baseHiSub").textContent = t.baseHiFmt(Math.round(c.baseHI));
+      document.getElementById("baseHiSub").textContent = t.baseHiFmt(Math.round(c.baseHI), t.dpShort[state.dayProfile]);
 
       const badge = document.getElementById("riskTierBadge");
       badge.className = `tier-badge badge-${c.risk.cls}`;
@@ -3193,11 +3627,7 @@
       document.getElementById("containerPaceVal").textContent = c.containerPace;
       document.getElementById("sipCadenceVal").textContent = c.sipCadence;
 
-      // Alerts
-      const acclimEl = document.getElementById("acclimAlert");
-      acclimEl.innerHTML = t.alertAcclim;
-      acclimEl.classList.toggle("show", !state.acclimatized);
-
+      // Dynamic Alerts
       const oshaEl = document.getElementById("oshaTriggerAlert");
       oshaEl.innerHTML = t.alertOsha;
       oshaEl.classList.toggle("show", c.oshaTrigger);
@@ -3228,7 +3658,7 @@
 
       const cafEl = document.getElementById("caffeineAlert");
       if ((c.energyCans >= 1 && c.effHI >= 80) || c.totalCaffeineMg > 400) {
-        cafEl.innerHTML = t.alertCaffeine(c.totalCaffeineMg);
+        cafEl.innerHTML = t.alertCaffeine(fmtNum(c.totalCaffeineMg));
         cafEl.classList.add("show");
       } else {
         cafEl.classList.remove("show");
@@ -3281,7 +3711,7 @@
 
       document.getElementById("mDrinkNa").textContent = `${fmtNum(c.totalDailyDrinkNa)} mg`;
       document.getElementById("mSweatNaSub").textContent = c.otherDrinkNaMg > 0
-        ? t.mSweatNaBev(fmtNum(c.totalShiftSweatNa), c.otherDrinkNaMg)
+        ? t.mSweatNaBev(fmtNum(c.totalShiftSweatNa), fmtNum(c.otherDrinkNaMg))
         : t.mSweatNaOnly(fmtNum(c.totalShiftSweatNa));
 
       document.getElementById("mDrinkK").textContent = `${fmtNum(c.drinkKTarget)} mg`;
@@ -3310,13 +3740,27 @@
             </div>
           `;
         } else {
-          const kWarn = j.kMg > 400
+          const kWarn = j.powderK > 400
             ? `<div class="jug-note">${t.kSlowSipWarn}</div>`
             : "";
           const mgGStr = j.mgG !== undefined ? (j.mgG < 1 ? j.mgG.toFixed(2) : j.mgG.toFixed(1)) : "0.0";
           const mgTinyWarn = (state.formula === "full_diy" && j.mgElem > 0 && j.mgTsp < 0.125)
             ? `<div class="jug-note">${t.mgTinyTip}</div>`
             : "";
+
+          const saltLine = j.saltNa === 0 && j.sportsPowderText
+            ? `<li><strong>${c.saltInfo.name}:</strong> <span class="mono">${t.coveredBySportsPowder}</span></li>`
+            : `<li><strong>${c.saltInfo.name}:</strong> <span class="mono">${formatKitchenTsp(j.saltTsp)}</span> (${j.saltTsp.toFixed(2)} ${t.tspUnit} / ${j.saltG.toFixed(1)} g &bull; ${fmtNum(j.saltNa)} mg Na)</li>`;
+
+          let kLine = "";
+          if (state.formula === "full_diy" && j.jugKTotal > 0) {
+            if (j.powderK === 0 && j.sportsPowderText) {
+              kLine = `<li><strong>${c.kInfo.name}:</strong> <span class="mono">${t.coveredBySportsPowder}</span></li>`;
+            } else if (j.powderK > 0) {
+              kLine = `<li><strong>${c.kInfo.name}:</strong> <span class="mono">${formatKitchenTsp(j.kTsp)}</span> (${j.kTsp.toFixed(2)} ${t.tspUnit} / ${j.kG.toFixed(1)} g &bull; ${fmtNum(j.powderK)} mg K)</li>`;
+            }
+          }
+
           jugHtml += `
             <div class="jug-item ${j.type === "partial" ? "partial" : "salted"}">
               <div class="jug-title">
@@ -3326,10 +3770,10 @@
               <div class="jug-recipe">
                 <strong>${t.perContainerAdd(j.volOz)}</strong>
                 <ul>
-                  <li><strong>${c.saltInfo.name}:</strong> <span class="mono">${formatKitchenTsp(j.saltTsp)}</span> (${j.saltTsp.toFixed(2)} ${t.tspUnit} / ${j.saltG.toFixed(1)} g &bull; ${fmtNum(j.saltNa)} mg Na)</li>
-                  ${state.formula === "full_diy" && j.kMg > 0 ? `<li><strong>${c.kInfo.name}:</strong> <span class="mono">${formatKitchenTsp(j.kTsp)}</span> (${j.kTsp.toFixed(2)} ${t.tspUnit} / ${j.kG.toFixed(1)} g &bull; ${j.kMg} mg K)</li>` : ""}
-                  ${state.formula === "full_diy" && j.mgElem > 0 ? `<li><strong>${t.mgName}:</strong> <span class="mono">${formatKitchenTsp(j.mgTsp)}</span> (${j.mgTsp.toFixed(2)} ${t.tspUnit} / ${mgGStr} g &bull; ${j.mgElem} mg Mg)</li>` : ""}
-                  ${j.flavorText ? `<li><strong>${t.flavorPowderLbl}:</strong> <span class="mono">${j.flavorText}</span></li>` : ""}
+                  ${saltLine}
+                  ${kLine}
+                  ${state.formula === "full_diy" && j.mgElem > 0 ? `<li><strong>${t.mgName}:</strong> <span class="mono">${formatKitchenTsp(j.mgTsp)}</span> (${j.mgTsp.toFixed(2)} ${t.tspUnit} / ${mgGStr} g &bull; ${fmtNum(j.mgElem)} mg Mg)</li>` : ""}
+                  ${j.sportsPowderText ? `<li><strong>${t.sportsPowderItemLbl}:</strong> <span class="mono">${j.sportsPowderText}</span></li>` : ""}
                 </ul>
                 ${kWarn}
                 ${mgTinyWarn}
@@ -3348,7 +3792,7 @@
           <div class="jug-item gym">
             <div class="jug-title">
               <span>${t.gymBottleTitle(c.liftBottle.volOz, state.liftMins)}</span>
-              <span class="mono" style="font-size:0.76rem; color:var(--green);">${c.liftBottle.naMg} mg Na</span>
+              <span class="mono" style="font-size:0.76rem; color:var(--green);">${fmtNum(c.liftBottle.naMg)} mg Na</span>
             </div>
             <div class="jug-recipe">
               ${t.gymBottleDesc(formatKitchenTsp(c.liftBottle.saltTsp), c.liftBottle.saltG.toFixed(1), c.saltInfo.name)}
@@ -3368,31 +3812,53 @@
       `;
       jugList.innerHTML = jugHtml;
 
-      // 5. Cost Comparison Section
-      document.getElementById("costBasisLabel").textContent = t.costBasisFmt(fmtNum(c.totalDailyDrinkNa));
-      document.getElementById("seasonColHead").textContent = t.colSeasonFmt(c.hotMonths);
+      // 5. Optional Cost Drawer (with 90°F / 60% RH Summer Preview on Cool Days)
+      if (c.totalDailyDrinkNa > 0 && state.costPreviewSummer) {
+        state.costPreviewSummer = false;
+      }
+      const isSummerPreview = c.totalDailyDrinkNa === 0 && state.costPreviewSummer;
+      const costCalc = isSummerPreview
+        ? calculateScenario({ temp: 90, rh: 60, sun: true, ppe: false })
+        : c;
+
+      const previewBar = document.getElementById("costPreviewBar");
+      const previewText = document.getElementById("costPreviewText");
+      const previewBtn = document.getElementById("toggleCostPreviewBtn");
+      if (c.totalDailyDrinkNa === 0) {
+        previewBar.style.display = "flex";
+        previewText.textContent = isSummerPreview ? t.costPreviewActive : t.costPreviewPrompt;
+        previewBtn.textContent = isSummerPreview ? t.btnBackToday : t.btnPreviewSummer;
+      } else {
+        previewBar.style.display = "none";
+      }
+
+      document.getElementById("costBasisLabel").textContent = t.costBasisFmt(fmtNum(costCalc.totalDailyDrinkNa), isSummerPreview);
+      document.getElementById("seasonColHead").textContent = t.colSeasonFmt(costCalc.hotMonths);
 
       const costZero = document.getElementById("costZeroNotice");
       const costDataWrap = document.getElementById("costDataWrap");
       const savingsBanner = document.getElementById("savingsBanner");
+      const costPill = document.getElementById("costSummaryPill");
 
-      if (c.totalDailyDrinkNa === 0) {
+      if (costCalc.totalDailyDrinkNa === 0) {
         savingsBanner.style.display = "none";
         costDataWrap.style.display = "none";
         costZero.style.display = "block";
+        costPill.textContent = t.costTeaserZero;
       } else {
         savingsBanner.style.display = "block";
         costDataWrap.style.display = "block";
         costZero.style.display = "none";
 
-        const diy = c.costs[0];
-        const lmnt = c.costs[2];
-        const liv = c.costs[3];
+        const diy = costCalc.costs[0];
+        const lmnt = costCalc.costs[2];
+        const liv = costCalc.costs[3];
         const saveLmnt = Math.max(0, lmnt.seasonal - diy.seasonal);
         const saveLiv = Math.max(0, liv.seasonal - diy.seasonal);
         savingsBanner.innerHTML = t.savingsFmt(saveLmnt.toFixed(0), saveLiv.toFixed(0));
+        costPill.textContent = t.costTeaserSave(saveLmnt.toFixed(0));
 
-        document.getElementById("costTableBody").innerHTML = c.costs.map(item => `
+        document.getElementById("costTableBody").innerHTML = costCalc.costs.map(item => `
           <tr class="${item.isDiy ? "diy-row" : ""}">
             <td>${item.name}</td>
             <td class="num-col">$${item.perShift.toFixed(2)}</td>
@@ -3401,8 +3867,8 @@
           </tr>
         `).join("");
 
-        const maxSeasonal = Math.max(1, ...c.costs.map(x => x.seasonal));
-        document.getElementById("costBarChart").innerHTML = c.costs.map(item => {
+        const maxSeasonal = Math.max(1, ...costCalc.costs.map(x => x.seasonal));
+        document.getElementById("costBarChart").innerHTML = costCalc.costs.map(item => {
           const pct = Math.max(2, (item.seasonal / maxSeasonal) * 100);
           return `
             <div class="bar-row">
@@ -3423,54 +3889,31 @@
       document.getElementById("stickyOz").textContent = `${c.effectiveHourlyOz.toFixed(1)} oz/hr`;
       document.getElementById("stickySalt").textContent = c.stickySaltText;
 
-      // 7. Print-Only Shift Conditions Header
-      const bevLogParts = getBevLogParts(c);
-      const bevPrintStr = bevLogParts.length > 0 ? `${t.printOtherBevPrefix}${bevLogParts.join(", ")}` : "";
-      const saveLmntStr = c.totalDailyDrinkNa > 0
-        ? t.printSaveFmt(Math.max(0, c.costs[2].seasonal - c.costs[0].seasonal).toFixed(0), c.hotMonths, c.workdays)
-        : t.printSaveZero;
-
-      document.getElementById("printConditionsBox").innerHTML = t.printHeaderFmt(
-        c,
-        state.sun ? t.onLabel : t.offLabel,
-        state.ppe ? t.onLabel : t.offLabel,
-        bevPrintStr,
-        saveLmntStr
-      );
-    }
-
-    function getBevLogParts(c) {
-      const b = tr().bevNamesShort;
-      const parts = [];
-      if (c.coffeeCups > 0) parts.push(`${c.coffeeCups} ${b.coffee}`);
-      if (c.energyCans > 0) parts.push(`${c.energyCans} ${b.energy}`);
-      if (c.sodaCans > 0) parts.push(`${c.sodaCans} ${b.soda}`);
-      if (c.milkGlasses > 0) parts.push(`${c.milkGlasses} ${b.milk}`);
-      if (c.alcoholDrinks > 0) parts.push(`${c.alcoholDrinks} ${b.alc}`);
-      return parts;
+      // 7. Print-Only 1-Page All-Season 4-Tier Visor Matrix
+      renderPrintMatrix(c);
     }
 
     /* ==========================================================================
-       4. SUMMARY TEXT GENERATOR (Clipboard & .TXT Download, Localized)
+       4. SUMMARY TEXT GENERATOR & BOOKMARKABLE SETUP URL BUILDER
        ========================================================================== */
     function buildSummaryText() {
       const t = tr();
-      const c = lastCalc || calculateAll();
+      const c = lastCalc || calculateScenario();
       const bevLogParts = getBevLogParts(c);
       const isEs = currentLang === "es";
 
       const lines = [
         t.txtTitle,
         "==================================================",
-        `${isEs ? "Condiciones" : "Conditions"}: ${c.T}°F, ${c.RH}% ${isEs ? "HR" : "RH"} | ${isEs ? "Sol" : "Sun"}: ${state.sun ? t.onLabel : t.offLabel} | ${isEs ? "EPP" : "PPE"}: ${state.ppe ? t.onLabel : t.offLabel}`,
-        `${isEs ? "Trabajo" : "Workload"}: ${t.wlNames[state.workload]} (${c.shiftHrs}h) | ${isEs ? "Sudor" : "Sweat"}: ${state.sweatNaConc} mg/L`,
+        `${isEs ? "Pronóstico" : "Forecast"}: ${c.T}°F, ${c.RH}% ${isEs ? "HR" : "RH"} | ${isEs ? "Sol" : "Sun"}: ${state.sun ? t.onLabel : t.offLabel} | ${isEs ? "EPP" : "PPE"}: ${state.ppe ? t.onLabel : t.offLabel} | ${t.dpShort[state.dayProfile]}`,
+        `${isEs ? "Perfil" : "Profile"}: ${t.bsShort[state.bodySize]} | ${t.wlNames[state.workload]} (${c.shiftHrs}h ${isEs ? "activas" : "active"}) | ${isEs ? "Sudor" : "Sweat"}: ${state.sweatNaConc} mg/L`,
         `${t.effHiLabel}: ${Math.round(c.effHI)}°F (${c.risk.tier})`,
         `${t.containerPaceLabel}: ${c.containerPace} | ${t.sipCadenceLabel}: ${c.sipCadence}`
       ];
 
       if (bevLogParts.length > 0) {
-        const bevMeta = [t.bevStripFluid(c.otherHydratingOz), t.bevStripCaf(c.totalCaffeineMg), t.bevStripNa(c.otherDrinkNaMg)];
-        if (c.otherDrinkKMg > 0) bevMeta.push(t.bevStripK(c.otherDrinkKMg));
+        const bevMeta = [t.bevStripFluid(c.otherHydratingOz), t.bevStripCaf(fmtNum(c.totalCaffeineMg)), t.bevStripNa(fmtNum(c.otherDrinkNaMg))];
+        if (c.otherDrinkKMg > 0) bevMeta.push(t.bevStripK(fmtNum(c.otherDrinkKMg)));
         if (c.alcoholPenaltyOz > 0) bevMeta.push(t.bevStripAlc(c.alcoholPenaltyOz));
         lines.push(`${isEs ? "Otras Bebidas" : "Other Beverages"}: ${bevLogParts.join(", ")} (${bevMeta.join(" | ")})`);
       }
@@ -3481,7 +3924,7 @@
         `- ${t.mHourlyLabel}: ${c.effectiveHourlyOz.toFixed(1)} oz/hr (${isEs ? "Tope NIOSH" : "NIOSH Cap"}: 48 oz/hr)`,
         `- ${t.mDailyLabel}: ${Math.round(c.dailyFluidOz)} oz (${(c.dailyFluidOz/128).toFixed(2)} gal | ${t.mDailyShift} ${Math.round(c.effectiveShiftFluidOz)} oz + ${t.mDailyOffShift} ${c.protectedOffShiftOz} oz${c.otherHydratingOz > 0 ? ` + ${t.mDailyOther} ${c.otherHydratingOz} oz` : ""}${c.liftFluidOz > 0 ? ` + ${t.mDailyLift} ${Math.round(c.liftFluidOz)} oz` : ""})`,
         `- ${t.mDrinkNaLabel}: ${fmtNum(c.totalDailyDrinkNa)} mg/${isEs ? "día" : "day"} (${isEs ? "Sudor" : "Shift sweat"}: ${fmtNum(c.totalShiftSweatNa)} mg)`,
-        `- ${t.mDrinkKLabel}: ${fmtNum(c.drinkKTarget)} mg/${isEs ? "día" : "day"}${c.drinkMgTarget > 0 ? ` + ${c.drinkMgTarget} mg Mg` : ""}`,
+        `- ${t.mDrinkKLabel}: ${fmtNum(c.drinkKTarget)} mg/${isEs ? "día" : "day"}${c.drinkMgTarget > 0 ? ` + ${fmtNum(c.drinkMgTarget)} mg Mg` : ""}`,
         "",
         `${t.jugCardTitle.toUpperCase()} (${formatOz(c.jugSize)} oz | ${c.saltInfo.name}):`
       );
@@ -3490,15 +3933,21 @@
         if (j.type === "plain" || j.saltTsp === undefined) {
           lines.push(`- ${j.title}: ${t.txtPlainWater}`);
         } else {
-          let row = `- ${j.title}: ${formatKitchenTsp(j.saltTsp)} (${j.saltG.toFixed(1)} g) ${c.saltInfo.name}`;
-          if (state.formula === "full_diy" && j.kMg > 0) {
-            row += ` + ${formatKitchenTsp(j.kTsp)} (${j.kG.toFixed(1)} g) ${c.kInfo.name}`;
+          let row = j.saltNa === 0 && j.sportsPowderText
+            ? `- ${j.title}: ${t.coveredBySportsPowder} (${c.saltInfo.name})`
+            : `- ${j.title}: ${formatKitchenTsp(j.saltTsp)} (${j.saltG.toFixed(1)} g) ${c.saltInfo.name}`;
+          if (state.formula === "full_diy" && j.jugKTotal > 0) {
+            if (j.powderK === 0 && j.sportsPowderText) {
+              row += ` + ${t.coveredBySportsPowder} (${c.kInfo.name})`;
+            } else if (j.powderK > 0) {
+              row += ` + ${formatKitchenTsp(j.kTsp)} (${j.kG.toFixed(1)} g) ${c.kInfo.name}`;
+            }
           }
           if (state.formula === "full_diy" && j.mgElem > 0) {
             const mgGStr = j.mgG < 1 ? j.mgG.toFixed(2) : j.mgG.toFixed(1);
             row += ` + ${formatKitchenTsp(j.mgTsp)} (${mgGStr} g) ${t.mgName}`;
           }
-          if (j.flavorText) row += ` + ${t.flavorPowderLbl} ${j.flavorText}`;
+          if (j.sportsPowderText) row += ` + ${t.sportsPowderItemLbl}: ${j.sportsPowderText}`;
           lines.push(row);
         }
       }
@@ -3511,19 +3960,94 @@
       if (c.alcoholPenaltyOz > 0) resParts.push(`+${c.alcoholPenaltyOz} oz ${isEs ? "recuperación por alcohol" : "alcohol recovery"}`);
       lines.push(`- ${t.offShiftTitle}: +${c.protectedOffShiftOz} oz (${resParts.join(" ")})`);
 
-      if (c.totalDailyDrinkNa > 0) {
-        lines.push(
-          "",
-          `${isEs ? "COSTO DE TEMPORADA" : "SEASONAL COST"} (${c.hotMonths} ${t.unitMos} @ ${c.workdays} ${t.unitDays}/${isEs ? "mes" : "mo"}):`,
-          `- ${c.costs[0].name}: $${c.costs[0].seasonal.toFixed(2)} vs LMNT: $${c.costs[2].seasonal.toFixed(2)} vs Liquid I.V.: $${c.costs[3].seasonal.toFixed(2)}`
-        );
-      }
-
       return lines.join("\n");
     }
 
+    function buildSetupUrl() {
+      const p = new URLSearchParams();
+      p.set("setup", "1");
+      p.set("lang", currentLang);
+      p.set("bs", state.bodySize);
+      p.set("wl", state.workload);
+      p.set("sw", String(state.sweatNaConc));
+      p.set("jug", String(state.jugSize));
+      p.set("strat", state.jugStrategy);
+      p.set("form", state.formula);
+      p.set("salt", state.saltType);
+      if (state.formula === "full_diy") {
+        p.set("ks", state.kSource);
+        if (state.includeMg) p.set("mg", "1");
+      }
+      if (state.sportsPowder !== "none") p.set("sd", state.sportsPowder);
+      p.set("res", String(state.offShiftReserveOz));
+      p.set("diet", String(state.dietCoverage));
+      if (state.creatine) p.set("cr", "1");
+      if (state.forceCoolElectrolytes) p.set("fc", "1");
+      p.set("hrs", String(state.shiftHrs));
+      p.set("dp", state.dayProfile);
+      if (state.liftMins > 0) p.set("lift", String(state.liftMins));
+      if (state.coffeeCups > 0) p.set("cof", String(state.coffeeCups));
+      if (state.energyCans > 0) p.set("eng", String(state.energyCans));
+      if (state.sodaCans > 0) p.set("sod", String(state.sodaCans));
+      if (state.milkGlasses > 0) p.set("mlk", String(state.milkGlasses));
+      if (state.alcoholDrinks > 0) p.set("alc", String(state.alcoholDrinks));
+      const base = `${window.location.origin}${window.location.pathname}`;
+      return `${base}?${p.toString()}`;
+    }
+
+    function loadSetupFromUrl(params) {
+      if (["light", "average", "large"].includes(params.get("bs"))) state.bodySize = params.get("bs");
+      if (["light", "moderate", "heavy"].includes(params.get("wl"))) state.workload = params.get("wl");
+      if (["500", "900", "1400"].includes(params.get("sw"))) state.sweatNaConc = Number(params.get("sw"));
+      const jugVal = Number(params.get("jug"));
+      if (!Number.isNaN(jugVal) && jugVal >= 8 && jugVal <= 256) state.jugSize = jugVal;
+      if (["plain_first", "all_salted"].includes(params.get("strat"))) state.jugStrategy = params.get("strat");
+      if (["na_only", "full_diy"].includes(params.get("form"))) state.formula = params.get("form");
+      if (SALT_TYPES[params.get("salt")]) state.saltType = params.get("salt");
+      if (K_SOURCES[params.get("ks")]) state.kSource = params.get("ks");
+      if (params.get("mg") === "1") state.includeMg = true;
+      if (SPORTS_DRINK[params.get("sd")]) state.sportsPowder = params.get("sd");
+      if (["32", "48", "64"].includes(params.get("res"))) state.offShiftReserveOz = Number(params.get("res"));
+      if (["25", "40", "55"].includes(params.get("diet"))) state.dietCoverage = Number(params.get("diet"));
+      if (params.get("cr") === "1") state.creatine = true;
+      if (params.get("fc") === "1") state.forceCoolElectrolytes = true;
+      const hrsVal = Number(params.get("hrs"));
+      if (!Number.isNaN(hrsVal) && hrsVal >= 1 && hrsVal <= 14) state.shiftHrs = Math.round(hrsVal);
+      if (["morning_ramp", "peak_only"].includes(params.get("dp"))) state.dayProfile = params.get("dp");
+      if (["0", "30", "45", "60"].includes(params.get("lift"))) state.liftMins = Number(params.get("lift"));
+
+      const parseBev = (k) => {
+        const v = Number(params.get(k));
+        return (!Number.isNaN(v) && v >= 0 && v <= 12) ? Math.round(v) : 0;
+      };
+      if (params.has("cof")) state.coffeeCups = parseBev("cof");
+      if (params.has("eng")) state.energyCans = parseBev("eng");
+      if (params.has("sod")) state.sodaCans = parseBev("sod");
+      if (params.has("mlk")) state.milkGlasses = parseBev("mlk");
+      if (params.has("alc")) state.alcoholDrinks = parseBev("alc");
+    }
+
+    async function copyToClipboard(text) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        try {
+          await navigator.clipboard.writeText(text);
+          return true;
+        } catch (_) {}
+      }
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (_) {}
+      document.body.removeChild(ta);
+      return ok;
+    }
+
     /* ==========================================================================
-       5. UI BINDINGS, LANGUAGE SWITCH & URL PRESETS
+       5. UI BINDINGS, LANGUAGE SWITCH & INITIALIZATION
        ========================================================================== */
     function setLanguage(lang) {
       currentLang = I18N[lang] ? lang : "en";
@@ -3540,12 +4064,12 @@
       document.getElementById("ppeToggle").checked = state.ppe;
       document.getElementById("shiftSlider").value = state.shiftHrs;
       document.getElementById("shiftNum").value = state.shiftHrs;
-      document.getElementById("acclimToggle").checked = state.acclimatized;
       document.getElementById("customJugNum").value = state.jugSize;
       document.getElementById("saltTypeSelect").value = state.saltType;
       document.getElementById("kSourceSelect").value = state.kSource;
       document.getElementById("mgToggle").checked = state.includeMg;
-      document.getElementById("flavorToggle").checked = state.flavor;
+      document.getElementById("creatineToggle").checked = state.creatine;
+      document.getElementById("forceCoolToggle").checked = state.forceCoolElectrolytes;
 
       document.getElementById("coffeeNum").value = state.coffeeCups;
       document.getElementById("energyNum").value = state.energyCans;
@@ -3553,20 +4077,20 @@
       document.getElementById("milkNum").value = state.milkGlasses;
       document.getElementById("alcoholNum").value = state.alcoholDrinks;
 
-      document.getElementById("creatineToggle").checked = state.creatine;
-      document.getElementById("forceCoolToggle").checked = state.forceCoolElectrolytes;
-      document.getElementById("dietSlider").value = state.dietCoverage;
-      document.getElementById("dietPctLabel").textContent = tr().dietPctFmt(state.dietCoverage);
       document.getElementById("workdaysNum").value = state.workdaysMo;
       document.getElementById("hotMonthsNum").value = state.hotMonthsYr;
 
+      setActivePill("dayProfilePills", state.dayProfile);
+      setActivePill("liftPills", String(state.liftMins));
+      setActivePill("bodySizePills", state.bodySize);
       setActivePill("workloadPills", state.workload);
       setActivePill("sweatPills", String(state.sweatNaConc));
       syncJugPills(state.jugSize);
       setActivePill("jugStrategyPills", state.jugStrategy);
       setActivePill("formulaPills", state.formula);
+      setActivePill("sportsDrinkPills", state.sportsPowder);
       setActivePill("offShiftPills", String(state.offShiftReserveOz));
-      setActivePill("liftPills", String(state.liftMins));
+      setActivePill("dietPills", String(state.dietCoverage));
     }
 
     function setActivePill(groupId, val) {
@@ -3583,17 +4107,34 @@
       });
     }
 
-    function clearPresetHighlight() {
-      document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+    function clearWeatherShortcutHighlight() {
+      document.querySelectorAll(".shortcut-btn").forEach(b => b.classList.remove("active"));
     }
 
-    function bindRangeAndNum(sliderId, numId, key, min, max, fallback) {
+    function applyWeatherShortcut(key) {
+      const wx = WEATHER_SHORTCUTS[key];
+      if (!wx) return;
+      state.temp = wx.temp;
+      state.rh = wx.rh;
+      state.sun = wx.sun;
+      document.getElementById("tempSlider").value = wx.temp;
+      document.getElementById("tempNum").value = wx.temp;
+      document.getElementById("rhSlider").value = wx.rh;
+      document.getElementById("rhNum").value = wx.rh;
+      document.getElementById("sunToggle").checked = wx.sun;
+      document.querySelectorAll(".shortcut-btn").forEach(b => {
+        b.classList.toggle("active", b.dataset.wx === key);
+      });
+      render();
+    }
+
+    function bindRangeAndNum(sliderId, numId, key, min, max, fallback, isWeather = false) {
       const slider = document.getElementById(sliderId);
       const num = document.getElementById(numId);
       slider.addEventListener("input", () => {
         state[key] = Number(slider.value);
         num.value = slider.value;
-        clearPresetHighlight();
+        if (isWeather) clearWeatherShortcutHighlight();
         render();
       });
       num.addEventListener("input", () => {
@@ -3602,7 +4143,7 @@
           const clamped = Math.min(max, Math.max(min, v));
           state[key] = clamped;
           slider.value = clamped;
-          clearPresetHighlight();
+          if (isWeather) clearWeatherShortcutHighlight();
           render();
         }
       });
@@ -3625,7 +4166,6 @@
           if (isInt) clamped = Math.round(clamped);
           state[key] = clamped;
           if (onSync) onSync(clamped);
-          clearPresetHighlight();
           render();
         }
       });
@@ -3646,34 +4186,15 @@
         btn.addEventListener("click", () => {
           state[key] = isNumber ? Number(btn.dataset.val) : btn.dataset.val;
           setActivePill(groupId, btn.dataset.val);
-          clearPresetHighlight();
           render();
         });
       });
     }
 
-    function applyPreset(key) {
-      const p = PRESETS[key];
-      if (!p) return;
-      Object.assign(state, p);
-      document.querySelectorAll(".preset-btn").forEach(b => {
-        b.classList.toggle("active", b.dataset.preset === key);
-      });
-      syncInputsFromState();
-      render();
-    }
-
     function init() {
-      // Collapse Card 3 on mobile (< 760px), open on desktop
-      const advDetails = document.getElementById("advancedDetails");
-      if (window.innerWidth >= 760) {
-        advDetails.setAttribute("open", "");
-      } else {
-        advDetails.removeAttribute("open");
-      }
+      const params = new URLSearchParams(window.location.search);
 
       // 1. Language initialization: URL ?lang=es|en -> Browser auto-detect -> EN
-      const params = new URLSearchParams(window.location.search);
       const urlLang = (params.get("lang") || "").toLowerCase();
       if (I18N[urlLang]) {
         currentLang = urlLang;
@@ -3683,137 +4204,118 @@
         currentLang = "en";
       }
 
-      // 2. Optional URL query param preset (?preset=shiftgym | hot | july | cool)
-      const urlPreset = (params.get("preset") || "").toLowerCase();
-      applyTranslations();
-      if (PRESETS[urlPreset]) {
-        applyPreset(urlPreset);
-      } else {
-        syncInputsFromState();
-        render();
+      // 2. Load bookmarked setup if present; auto-collapse Card 02 when ?setup=1
+      if (params.get("setup") === "1") {
+        loadSetupFromUrl(params);
+        document.getElementById("setupDetails").removeAttribute("open");
       }
 
-      // Language toggle buttons
+      applyTranslations();
+      syncInputsFromState();
+      render();
+
+      // Language toggle
       document.getElementById("langEnBtn").addEventListener("click", () => setLanguage("en"));
       document.getElementById("langEsBtn").addEventListener("click", () => setLanguage("es"));
 
-      // Preset clicks
-      document.querySelectorAll(".preset-btn").forEach(btn => {
-        btn.addEventListener("click", () => applyPreset(btn.dataset.preset));
+      // Weather shortcuts (ONLY change Card 01 weather)
+      document.querySelectorAll(".shortcut-btn").forEach(btn => {
+        btn.addEventListener("click", () => applyWeatherShortcut(btn.dataset.wx));
       });
 
-      bindRangeAndNum("tempSlider", "tempNum", "temp", 55, 115, 88);
-      bindRangeAndNum("rhSlider", "rhNum", "rh", 10, 95, 60);
-      bindRangeAndNum("shiftSlider", "shiftNum", "shiftHrs", 2, 14, 8);
+      bindRangeAndNum("tempSlider", "tempNum", "temp", 55, 115, 92, true);
+      bindRangeAndNum("rhSlider", "rhNum", "rh", 10, 95, 60, true);
+      bindRangeAndNum("shiftSlider", "shiftNum", "shiftHrs", 1, 14, 8, false);
 
-      // Jug pills + custom jug input sync
+      // Jug pills + custom input
       document.getElementById("jugSizePills").querySelectorAll(".pill-btn").forEach(btn => {
         btn.addEventListener("click", () => {
           const val = Number(btn.dataset.val);
           state.jugSize = val;
           document.getElementById("customJugNum").value = val;
           syncJugPills(val);
-          clearPresetHighlight();
           render();
         });
       });
       bindClampedNum("customJugNum", "jugSize", 8, 256, 64, false, syncJugPills);
 
-      // Other Beverages inputs
+      // Beverages & Cost inputs
       bindClampedNum("coffeeNum", "coffeeCups", 0, 12, 0, true);
       bindClampedNum("energyNum", "energyCans", 0, 12, 0, true);
       bindClampedNum("sodaNum", "sodaCans", 0, 12, 0, true);
       bindClampedNum("milkNum", "milkGlasses", 0, 12, 0, true);
       bindClampedNum("alcoholNum", "alcoholDrinks", 0, 12, 0, true);
-
       bindClampedNum("workdaysNum", "workdaysMo", 1, 31, 22, true);
       bindClampedNum("hotMonthsNum", "hotMonthsYr", 1, 12, 6, true);
 
+      // Pill groups
+      bindPills("dayProfilePills", "dayProfile", false);
+      bindPills("liftPills", "liftMins", true);
+      bindPills("bodySizePills", "bodySize", false);
       bindPills("workloadPills", "workload", false);
       bindPills("sweatPills", "sweatNaConc", true);
       bindPills("jugStrategyPills", "jugStrategy", false);
       bindPills("formulaPills", "formula", false);
+      bindPills("sportsDrinkPills", "sportsPowder", false);
       bindPills("offShiftPills", "offShiftReserveOz", true);
-      bindPills("liftPills", "liftMins", true);
+      bindPills("dietPills", "dietCoverage", true);
 
       document.getElementById("saltTypeSelect").addEventListener("change", (e) => {
         state.saltType = e.target.value;
-        clearPresetHighlight();
         render();
       });
 
       document.getElementById("kSourceSelect").addEventListener("change", (e) => {
         state.kSource = e.target.value;
-        clearPresetHighlight();
         render();
       });
 
       const toggles = [
-        ["sunToggle", "sun"],
-        ["ppeToggle", "ppe"],
-        ["acclimToggle", "acclimatized"],
-        ["mgToggle", "includeMg"],
-        ["flavorToggle", "flavor"],
-        ["creatineToggle", "creatine"],
-        ["forceCoolToggle", "forceCoolElectrolytes"]
+        ["sunToggle", "sun", true],
+        ["ppeToggle", "ppe", false],
+        ["mgToggle", "includeMg", false],
+        ["creatineToggle", "creatine", false],
+        ["forceCoolToggle", "forceCoolElectrolytes", false]
       ];
-      toggles.forEach(([id, key]) => {
+      toggles.forEach(([id, key, isWeather]) => {
         document.getElementById(id).addEventListener("change", (e) => {
           state[key] = e.target.checked;
-          clearPresetHighlight();
+          if (isWeather) clearWeatherShortcutHighlight();
           render();
         });
       });
 
-      document.getElementById("dietSlider").addEventListener("input", (e) => {
-        state.dietCoverage = Number(e.target.value);
-        document.getElementById("dietPctLabel").textContent = tr().dietPctFmt(state.dietCoverage);
-        clearPresetHighlight();
+      // Copy My Setup Link
+      document.getElementById("copySetupBtn").addEventListener("click", async () => {
+        const t = tr();
+        const url = buildSetupUrl();
+        const label = document.getElementById("copySetupText");
+        const ok = await copyToClipboard(url);
+        label.textContent = ok ? t.btnSetupCopied : t.btnSetupFail;
+        setTimeout(() => { label.textContent = tr().btnCopySetup; }, 2600);
+      });
+
+      // Cost 90°F Summer Preview toggle
+      document.getElementById("toggleCostPreviewBtn").addEventListener("click", () => {
+        state.costPreviewSummer = !state.costPreviewSummer;
         render();
       });
 
+      // Sticky Jump
       document.getElementById("stickyJumpBtn").addEventListener("click", () => {
         document.getElementById("statusBanner").scrollIntoView({ behavior: "smooth", block: "start" });
       });
 
-      // Copy Shift Mix Plan (navigator.clipboard with execCommand fallback)
+      // Copy Today's Mix Plan
       document.getElementById("copyPlanBtn").addEventListener("click", async () => {
         const t = tr();
-        const text = buildSummaryText();
         const label = document.getElementById("copyPlanText");
-        let copied = false;
-
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          try {
-            await navigator.clipboard.writeText(text);
-            copied = true;
-          } catch (_) {
-            // Fall through to execCommand fallback
-          }
-        }
-
-        if (!copied) {
-          const ta = document.createElement("textarea");
-          ta.value = text;
-          ta.style.position = "fixed";
-          ta.style.opacity = "0";
-          document.body.appendChild(ta);
-          ta.select();
-          try { copied = document.execCommand("copy"); } catch (_) {}
-          document.body.removeChild(ta);
-        }
-
-        if (copied) {
-          label.textContent = t.btnCopied;
-          setTimeout(() => { label.textContent = tr().btnCopy; }, 2000);
-        } else {
-          label.textContent = t.btnCopyFail;
-          setTimeout(() => { label.textContent = tr().btnCopy; }, 2500);
-        }
+        const ok = await copyToClipboard(buildSummaryText());
+        label.textContent = ok ? t.btnCopied : t.btnCopyFail;
+        setTimeout(() => { label.textContent = tr().btnCopy; }, 2200);
       });
 
-      document.getElementById("printCheatBtn").addEventListener("click", () => window.print());
-
+      // Download Today's .TXT
       document.getElementById("downloadTxtBtn").addEventListener("click", () => {
         const blob = new Blob([buildSummaryText()], { type: "text/plain" });
         const url = URL.createObjectURL(blob);
@@ -3825,9 +4327,11 @@
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
       });
+
+      // Print 1-Page Summer Visor Chart
+      document.getElementById("printVisorBtn").addEventListener("click", () => window.print());
     }
 
-    // Immediate initialization guard so all listeners bind reliably
     if (document.readyState === "loading") {
       document.addEventListener("DOMContentLoaded", init);
     } else {
